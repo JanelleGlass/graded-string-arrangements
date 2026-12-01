@@ -763,6 +763,11 @@ on iPhone and iPad), the site opens like an app. After one visit every song work
   it; tapping inside moves the start within it. At the loop end: stop, rest one beat, slide back so
   the first note is at the playing spot, count in if count-in is on, and go again. Nothing sounds
   or lights up past the loop end. There is no separate practice-loop panel.
+- Chords (Janelle, 2026-12-01: "I would like to be able to toggle chords on and off"): a "Chords: On" / "Chords: Off" button
+  in the strip after Counting, words only, as Counting. It shows or hides the chord names a score carries (MusicXML
+  `<harmony>`, alphaTab's chord-name element) on every part on the page at once; on unless switched off, kept as last
+  left. On a piece with no chord names it is greyed out in its place and a tap says "This piece has no chord names".
+  The Butterfly and The First Noel have them.
 - Counting: one straight row of counts under the staff, soft grey, "&" the same as the numbers,
   the current count in teal bold, no circles or pops. Held notes join their counts with a line
   (ties too, rests not). Dynamics sit below the count row. The counts are switched on and off by a

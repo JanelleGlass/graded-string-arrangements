@@ -738,6 +738,7 @@ body.following .host-only { display: none !important; }
     <button class="fab-btn cyc" id="g-colors" type="button"></button>
     <button class="fab-btn cyc" id="g-look" type="button"></button>
     <button class="fab-btn cyc" id="g-count" type="button"></button>
+    <button class="fab-btn cyc" id="g-chords" type="button"></button>
     <button class="fab-btn" id="g-point" type="button" aria-pressed="true"></button>
     <button class="fab-btn cyc" id="g-ahead" type="button" hidden></button>
     </div>
@@ -983,6 +984,9 @@ body.following .host-only { display: none !important; }
     fingers: saved.fingers === 'inside' ? 'inside' : 'left',
     // The counts under the notes: off on a first visit (Janelle, 2026-11-19; they were on), then as last left.
     countAlong: saved.counts === 'on',
+    // Chord names above the music (Janelle, 2026-12-01: "toggle chords on and off"): shown unless switched off, as they
+    // always were on The Butterfly; the button is greyed out on a piece with no chord names.
+    chords: saved.chords !== 'off',
     // The bouncing ball: on unless switched off (Janelle, 2026-11-05), bouncing on the beat (every count) or on the
     // rhythm (every note; Janelle, 2026-11-12). Saved as 'beat', 'rhythm' or 'off' ('on', from before, is the beat).
     pointer: saved.pointer !== 'off',
@@ -1041,7 +1045,7 @@ body.following .host-only { display: none !important; }
   // device passes each change on to the class (classChanged). Both are with Play together, further down (and safe to
   // call before it starts: classOn).
   const save = () => { const s = savedView();
-    store.set({ zoom: s.zoom, parts: savedId(), partsFull: layout, seen: s.seen, heard: s.heard, hearOpen: s.hearOpen, colorMode: s.colorMode, fingerMode: s.fingerMode, tempo: s.tempo, follow: s.follow, countBy: s.unit, fingers: s.fingers, counts: s.countAlong ? 'on' : 'off', pointer: s.pointer ? s.ballBy : 'off', layout: printing ? printing.layout : s.layout, letterMode: s.letterMode, lettersBig: s.letterModeBig, metro: s.metro, ahead: s.ahead });
+    store.set({ zoom: s.zoom, parts: savedId(), partsFull: layout, seen: s.seen, heard: s.heard, hearOpen: s.hearOpen, colorMode: s.colorMode, fingerMode: s.fingerMode, tempo: s.tempo, follow: s.follow, countBy: s.unit, fingers: s.fingers, counts: s.countAlong ? 'on' : 'off', chords: s.chords ? 'on' : 'off', pointer: s.pointer ? s.ballBy : 'off', layout: printing ? printing.layout : s.layout, letterMode: s.letterMode, lettersBig: s.letterModeBig, metro: s.metro, ahead: s.ahead });
     if (partsReady) keepParts(s);
     classChanged(); };
 
@@ -1162,6 +1166,7 @@ body.following .host-only { display: none !important; }
     return `<svg class="cyc-ico" viewBox="0 0 24 24" style="width:22px;height:22px" aria-hidden="true"><path d="M2 12c2.6-4.2 5.9-6.3 10-6.3s7.4 2.1 10 6.3c-2.6 4.2-5.9 6.3-10 6.3S4.6 16.2 2 12z" fill="none" stroke="${c}" stroke-width="1.8" stroke-linejoin="round"/><circle cx="15" cy="12" r="3" fill="${c}"/></svg>`; };
   const BALL_WORD = { beat: 'on the beat (a bounce on every count)', rhythm: 'on the rhythm (a bounce on every note)',
     both: 'on the rhythm and the beat (a bounce on every note, and a small one on each count of a long note)' };
+  var hasChords = false; // the score has chord names (<harmony>): read as it loads
   function renderCycles() {
     $('g-metro').innerHTML = metroIco(state.metro !== 'off') + stackBadge(Object.values(METRO_BADGE), METRO_BADGE[state.metro]);
     $('g-metro').setAttribute('aria-label', METRO_WORD[state.metro] + '. Tap to change.');
@@ -1176,6 +1181,10 @@ body.following .host-only { display: none !important; }
     const cOn = state.countAlong;
     $('g-count').innerHTML = stackBadge(['Counting: On', 'Counting: Off'], cOn ? 'Counting: On' : 'Counting: Off');
     $('g-count').setAttribute('aria-label', 'Counts under the notes: ' + (cOn ? 'on' : 'off') + '. Tap to change.');
+    const hOn = state.chords && hasChords;
+    $('g-chords').innerHTML = stackBadge(['Chords: On', 'Chords: Off'], hOn ? 'Chords: On' : 'Chords: Off');
+    $('g-chords').setAttribute('aria-label', hasChords ? 'Chord names above the music: ' + (hOn ? 'on' : 'off') + '. Tap to change.' : 'Chord names: this piece has none.');
+    $('g-chords').setAttribute('aria-disabled', String(!hasChords));
     const pOn = state.pointer;
     // The bouncing ball's switch: a round button in the strip, stepping through the beat, the rhythm, both and off.
     $('g-point').innerHTML = pointIco(pOn, state.ballBy);
@@ -1190,7 +1199,7 @@ body.following .host-only { display: none !important; }
     $('g-ahead').classList.toggle('on', !!ah.say);
     // Look ahead with the ball off: the cursor shows where the hands are, over the vanished notes.
     $('sheet').classList.toggle('look-cursor', !!ah.say && !state.pointer);
-    for (const id of ['g-metro', 'g-colors', 'g-look', 'g-layout', 'g-count', 'g-point', 'g-ahead']) $(id).title = $(id).getAttribute('aria-label').replace(/\. Tap to change\.$/, '');
+    for (const id of ['g-metro', 'g-colors', 'g-look', 'g-layout', 'g-count', 'g-chords', 'g-point', 'g-ahead']) $(id).title = $(id).getAttribute('aria-label').replace(/\. Tap to change\.$/, '');
   }
   function toast(text, ms = 1700) {
     const el = $('toast');
@@ -3806,6 +3815,15 @@ body.following .host-only { display: none !important; }
     if (!api || !score || !state.countAlong) showCounting();
     toast(state.countAlong ? 'Counting: on' : 'Counting: off');
   });
+  // Chord names above the music, on or off; greyed out on a piece that has none (a tap says so).
+  $('g-chords').addEventListener('click', () => {
+    setPop(null);
+    if (!hasChords) { toast('This piece has no chord names', 2000); return; }
+    state.chords = !state.chords;
+    save(); renderCycles();
+    if (api && score) { holdPlace(); api.settings.notation.elements.set(alphaTab.NotationElement.EffectChordNames, state.chords); api.updateSettings(); api.render(); }
+    toast(state.chords ? 'Chords: on' : 'Chords: off');
+  });
   // The lowest ink of this staff across its whole line of music (low notes, stems, beams, ledger lines),
   // so the counts sit in one level row just below it. alphaTab's bounds stop at the staff lines, so this
   // measures the drawing itself.
@@ -5168,7 +5186,7 @@ body.following .host-only { display: none !important; }
   const MODEL_LAYOUT = typeof alphaTab !== 'undefined' && alphaTab.SystemsLayoutMode ? alphaTab.SystemsLayoutMode.UseModelLayout : 1;
   let printTimer = 0, paperKey = null, printOpened = false;
   // What the copy for paper shows; a copy made for other choices than the page has now is not printed.
-  const paperChoices = () => JSON.stringify([state.seen, state.colorMode, lookNow().id, state.countAlong]);
+  const paperChoices = () => JSON.stringify([state.seen, state.colorMode, lookNow().id, state.countAlong, state.chords]);
   function showPrintCover(msg, ask) {
     $('printCover').hidden = !msg;
     $('printMsg').textContent = msg || '';
@@ -5758,6 +5776,7 @@ body.following .host-only { display: none !important; }
       const [xr, fr] = await Promise.all([made ? null : fetch(SCORE_URL), fetch(FONT_URL)]);
       if ((xr && !xr.ok) || !fr.ok) throw new Error('missing');
       xmlBuf = made ? await made() : await xr.arrayBuffer();
+      hasChords = /<harmony[\s>]/.test(new TextDecoder().decode(xmlBuf)); renderCycles();
       fontUrl = await toDataUrl(new Blob([await fr.arrayBuffer()], { type: 'font/woff2' }));
     } catch { return fail(made ? 'The music could not be made. Reload the page to try again.' : 'The score did not load. Reload the page to try again.'); }
 
@@ -5779,6 +5798,7 @@ body.following .host-only { display: none !important; }
     R.elementFonts.set(alphaTab.NotationElement.EffectText, new alphaTab.model.Font('Figtree, "Segoe UI", Arial, sans-serif', 12, alphaTab.model.FontStyle.Plain, alphaTab.model.FontWeight.Bold));
     const N = alphaTab.NotationElement;
     for (const el of [N.ScoreTitle, N.ScoreSubTitle, N.ScoreArtist, N.ScoreAlbum, N.ScoreWords, N.ScoreMusic, N.ScoreWordsAndMusic, N.ScoreCopyright, N.EffectTempo]) s.notation.elements.set(el, false);
+    s.notation.elements.set(N.EffectChordNames, state.chords); // the Chords button
     s.player.playerMode = alphaTab.PlayerMode.EnabledSynthesizer;
     s.player.outputMode = alphaTab.PlayerOutputMode.WebAudioScriptProcessor;
     s.player.enableCursor = true;
