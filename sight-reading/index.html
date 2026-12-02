@@ -1552,12 +1552,12 @@ body.following .host-only { display: none !important; }
     state.times = t;
     if (pass >= t) setPass(t - 1);
     applyLoopMode(); save(); renderRep();
-    toast(t === 1 ? 'Repeat off: the song plays once' : 'Plays ' + TIMES_WORD[t] + '. Choose the parts for each time on its tab');
+    toast(t === 1 ? 'The song plays once' : 'The song plays ' + TIMES_WORD[t] + '. Choose the parts for each time on its tab');
   }
   const repBtns = [1, 2, 3, 4].map((t) => {
     const b = document.createElement('button');
     b.type = 'button'; b.setAttribute('role', 'radio');
-    b.textContent = t === 1 ? 'Off' : String(t - 1);
+    b.textContent = t + '×'; // times through the song (Janelle, 2026-12-02: "repeat 1x, 2x, 3x, 4x"; it was Off, 1, 2, 3)
     b.addEventListener('click', () => setTimes(t));
     repTimesEl.append(b);
     return b;
@@ -1595,7 +1595,7 @@ body.following .host-only { display: none !important; }
     repBtns.forEach((b, i) => {
       const t = i + 1;
       b.setAttribute('aria-checked', String(t === n));
-      b.setAttribute('aria-label', t === 1 ? 'No repeat' : 'Repeat ' + (t === 2 ? 'once' : t - 1 + ' times') + ': play the song ' + TIMES_WORD[t]);
+      b.setAttribute('aria-label', 'Play the song ' + TIMES_WORD[t]);
       if (following) b.setAttribute('aria-disabled', 'true'); else b.removeAttribute('aria-disabled');
       b.title = following ? 'Your teacher sets the repeats' : b.getAttribute('aria-label');
     });

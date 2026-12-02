@@ -656,7 +656,8 @@ on iPhone and iPad), the site opens like an app. After one visit every song work
   press the button to go back before playing ... choose different parts each time around ... save it as a setting for
   another time"; her choices: in the Parts panel, straight on with no gap, kept per song, and in class the teacher's
   repeat with each student's own parts). At the top of the Parts table (it scrolls away with the rows, so an iPhone SE
-  turned sideways keeps its rows): "Repeat" Off · 1 · 2 · 3, and with a repeat a tab for each time through ("1st time",
+  turned sideways keeps its rows): "Repeat" 1× · 2× · 3× · 4× (times through the song; Janelle, 2026-12-02: "options for repeat 1x, 2x, 3x, 4x", it
+  was Off · 1 · 2 · 3), and from 2× a tab for each time through ("1st time",
   "2nd time" ...; "1st", "2nd" on phones), each with its own eyes and Hear speakers. The tab chosen is the time on the
   page (`pass`; `plan[k]` holds each time's `{seen, heard}`, `state.seen` / `state.heard` are the shown time's); a time
   not chosen yet starts as a copy of the one before. Play starts on the chosen tab; at the end of the song the player's
