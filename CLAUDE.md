@@ -662,7 +662,12 @@ on iPhone and iPad), the site opens like an app. After one visit every song work
   not chosen yet starts as a copy of the one before. Play starts on the chosen tab; at the end of the song the player's
   own looping (`api.isLooping`, set by `applyLoopMode` only while another time is to come) goes straight back to the
   top, and `playerFinished` brings on the next time's parts (`nextPass`, toast "2nd time through"); after the last time
-  it stops and goes back to the 1st. A drag-loop goes round as before, the repeat waiting. Saved per song (`times`,
+  it stops and goes back to the 1st. Half a beat (of the counted beat) before the end, with another time to go, the
+  screen jumps to the top at once and draws the next time's parts there (Janelle, 2026-12-02: "jump to the beginning
+  on the repeats without sliding back because it takes too long ... a half beat early"; `repWatch`, `turnEarly`):
+  the line holds at the top (`repHold`) until the top is heard, and the sound keeps this time's parts until the player
+  goes round (`turning`, `endTurn`). Play together reports the time being heard (`heardPass`). A drag-loop goes round
+  as before, the repeat waiting. Saved per song (`times`,
   and `passes`: the 2nd to 4th times' parts by name); the 1st time's parts are the song's own `seen` and still carry
   to the next song (`gsa-parts`). Play together: the teacher's `play`, `seek` and `pos` carry `rep` and `pass`; a
   follower takes her number of times (its Repeat buttons greyed: "Your teacher sets the repeats"), goes round by
