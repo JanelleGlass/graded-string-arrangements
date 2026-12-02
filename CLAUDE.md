@@ -652,6 +652,23 @@ on iPhone and iPad), the site opens like an app. After one visit every song work
   unticking it again brings back the speakers' mix, which also keeps playing with the panel closed.
   The heading over the eyes is always "See". A first visit shows and plays Violin Melody. A student
   following the teacher sees only the eyes. Phones show whatever the eyes say.
+- Repeat (Janelle, 2026-12-02: "turn on a repeat (1-3 times) so if they want to repeat the song, they don't have to
+  press the button to go back before playing ... choose different parts each time around ... save it as a setting for
+  another time"; her choices: in the Parts panel, straight on with no gap, kept per song, and in class the teacher's
+  repeat with each student's own parts). At the top of the Parts table (it scrolls away with the rows, so an iPhone SE
+  turned sideways keeps its rows): "Repeat" Off · 1 · 2 · 3, and with a repeat a tab for each time through ("1st time",
+  "2nd time" ...; "1st", "2nd" on phones), each with its own eyes and Hear speakers. The tab chosen is the time on the
+  page (`pass`; `plan[k]` holds each time's `{seen, heard}`, `state.seen` / `state.heard` are the shown time's); a time
+  not chosen yet starts as a copy of the one before. Play starts on the chosen tab; at the end of the song the player's
+  own looping (`api.isLooping`, set by `applyLoopMode` only while another time is to come) goes straight back to the
+  top, and `playerFinished` brings on the next time's parts (`nextPass`, toast "2nd time through"); after the last time
+  it stops and goes back to the 1st. A drag-loop goes round as before, the repeat waiting. Saved per song (`times`,
+  and `passes`: the 2nd to 4th times' parts by name); the 1st time's parts are the song's own `seen` and still carry
+  to the next song (`gsa-parts`). Play together: the teacher's `play`, `seek` and `pos` carry `rep` and `pass`; a
+  follower takes her number of times (its Repeat buttons greyed: "Your teacher sets the repeats"), goes round by
+  itself, takes her `pass` when near her place (not across the top of the song), and its own tabs choose its parts;
+  where the class settings hold the parts, the teacher's parts apply each time. Test hooks: `reader.pass()`,
+  `reader.times()`.
 - History of Parts (2026-10-16): it began as an instrument list and a level list, each with an eye,
   plus a speaker per instrument; Janelle dropped the instrument speakers as redundant, then the
   instrument list, because separate eyes forced every chosen instrument at every chosen level; then

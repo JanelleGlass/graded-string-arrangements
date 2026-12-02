@@ -412,6 +412,25 @@ body.following .mix-list, #pop-parts:not(.hearing) .mix-list { grid-template-col
 /* "Hear the parts I see", ticked: the parts on the page are the parts that play. Unticked, the Hear speakers appear
    beside the eyes and choose what plays. */
 .pop .check.hear-same { font-weight: 600; }
+/* Repeat (Janelle, 2026-12-02): Off or 1 to 3 repeats over the table, and a tab for each time through, each with its
+   own eyes. */
+.rep { grid-column: 1 / -1; display: grid; gap: 8px; margin: 0 0 6px; }
+.rep-row { display: flex; align-items: center; gap: 10px; }
+.rep-lbl { font-weight: 600; font-size: 0.92rem; }
+.rep-seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--stand); }
+.rep-seg button { min-width: 40px; height: 32px; padding: 0 10px; border: 0; border-left: 1px solid var(--line); background: none; color: var(--ink); font: inherit; font-size: 0.88rem; font-weight: 600; }
+.rep-seg button:first-child { border-left: 0; }
+.rep-seg button[aria-checked="true"] { background: var(--accent); color: var(--accent-ink); }
+.rep-seg button[aria-disabled="true"] { opacity: 0.55; cursor: default; }
+.rep-tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); }
+.rep-tabs[hidden] { display: none; }
+.rep-tabs button { flex: 1 1 0; min-width: 0; height: 32px; padding: 0 6px; margin-bottom: -1px; border: 1px solid transparent; border-radius: 8px 8px 0 0; background: none; color: var(--muted); font: inherit; font-size: 0.88rem; font-weight: 600; white-space: nowrap; }
+.rep-tabs button[aria-selected="true"] { background: var(--panel); color: var(--accent); border-color: var(--line); border-bottom-color: var(--panel); }
+.rep-tabs button .rt-word { font-weight: 500; }
+html.small .rep-tabs button .rt-word { display: none; }
+html.small .rep { gap: 6px; margin-bottom: 4px; }
+html.small .rep-seg button { min-width: 34px; height: 30px; padding: 0 8px; }
+html.small .rep-tabs button { height: 30px; }
 /* Phones: only the checkbox under the table, so all six levels fit without scrolling */
 html.small #tierNote { display: none; }
 /* Two rows of headings that stay put while the table scrolls: "See" and "Hear" over their four instruments */
@@ -706,6 +725,10 @@ body.following .host-only { display: none !important; }
 </section>
 <section class="pop drawer" id="pop-parts" aria-labelledby="h-parts">
   <div class="pop-head"><h2 id="h-parts">Parts</h2><button class="pop-x drawer-x" id="partsX" type="button" aria-label="Close">×</button></div>
+  <div class="rep" id="rep">
+    <div class="rep-row"><span class="rep-lbl" id="repLbl">Repeat</span><div class="rep-seg" id="repTimes" role="radiogroup" aria-labelledby="repLbl"></div></div>
+    <div class="rep-tabs" id="repTabs" role="tablist" aria-label="Parts for each time through" hidden></div>
+  </div>
   <div class="mix">
     <div class="mix-list" id="mixParts" role="group" aria-label="Parts by level"></div>
   </div>
@@ -1007,7 +1030,13 @@ body.following .host-only { display: none !important; }
     zoom: ZOOMS.includes(deviceZoom()) ? deviceZoom() : ZOOMS.includes(saved.zoom) ? saved.zoom : 1,
     // Look ahead (the sight-reading page only): off, or how far ahead of the music the notes vanish.
     ahead: !LOOK_AHEAD ? 'off' : saved.ahead === 'two' ? 'beat' : AHEAD.some(a => a.id === saved.ahead) ? saved.ahead : 'off', // 2 beats is gone
+    // Repeat (Janelle, 2026-12-02): how many times Play goes through the song, 1 (no repeat) to 4, kept for this song.
+    times: [1, 2, 3, 4].includes(saved.times) ? saved.times : 1,
   };
+  // Which time through the song is playing or chosen (0 = the first), and the parts for each time: plan[k] is
+  // { seen, heard }, and while time k is the one shown, state.seen and state.heard are its parts (see Repeat, below).
+  // (var: save() can run while the page starts)
+  var pass = 0, plan = [], planReady = false;
   // Phones (upright or on their side): one long line.
   const smallMQ = window.matchMedia('(max-width: 600px) and (orientation: portrait), (max-height: 500px) and (orientation: landscape)');
   function smallRules() {
@@ -1045,8 +1074,12 @@ body.following .host-only { display: none !important; }
   // A device following the teacher saves its own choice for anything the teacher holds (classOwn); the teacher's
   // device passes each change on to the class (classChanged). Both are with Play together, further down (and safe to
   // call before it starts: classOn).
-  const save = () => { const s = savedView();
-    store.set({ zoom: s.zoom, parts: savedId(), partsFull: layout, seen: s.seen, heard: s.heard, hearOpen: s.hearOpen, colorMode: s.colorMode, fingerMode: s.fingerMode, tempo: s.tempo, follow: s.follow, countBy: s.unit, fingers: s.fingers, counts: s.countAlong ? 'on' : 'off', chords: s.chords ? 'on' : 'off', pointer: s.pointer ? s.ballBy : 'off', layout: printing ? printing.layout : s.layout, letterMode: s.letterMode, lettersBig: s.letterModeBig, metro: s.metro, ahead: s.ahead });
+  // The parts saved as the song's own (and carried to the next song) are the first time through's; the other times'
+  // are saved beside them, by name.
+  const save = () => { let s = savedView();
+    if (planReady && !partsHeld()) { syncPass(); if (pass && plan[0]) s = { ...s, seen: plan[0].seen, heard: plan[0].heard }; }
+    store.set({ zoom: s.zoom, parts: savedId(), partsFull: layout, seen: s.seen, heard: s.heard, hearOpen: s.hearOpen, colorMode: s.colorMode, fingerMode: s.fingerMode, tempo: s.tempo, follow: s.follow, countBy: s.unit, fingers: s.fingers, counts: s.countAlong ? 'on' : 'off', chords: s.chords ? 'on' : 'off', pointer: s.pointer ? s.ballBy : 'off', layout: printing ? printing.layout : s.layout, letterMode: s.letterMode, lettersBig: s.letterModeBig, metro: s.metro, ahead: s.ahead,
+      times: state.times, passes: planReady ? plan.slice(1).map(p => p ? { seen: partNames(p.seen), heard: p.heard ? partNames(p.heard) : null } : null) : saved.passes });
     if (partsReady) keepParts(s);
     classChanged(); };
 
@@ -1299,6 +1332,7 @@ body.following .host-only { display: none !important; }
   function buildMix() {
     const list = $('mixParts');
     list.replaceChildren();
+    list.append(repBox); // Repeat sits at the top of the table and scrolls away with it, so a short screen keeps its rows
     list.classList.toggle('voices', layout !== 'tiers');
     // Levels and voices: the group rule over the table. It scrolls away with the rows, so a short screen gets the room back.
     if (layout.startsWith('voices')) mixCell(list, 'group-rule', 'One player on Melody, the lowest player on Bass Line, everyone else on Inner');
@@ -1383,6 +1417,108 @@ body.following .host-only { display: none !important; }
     } else state.seen = [...state.seen, ti].sort((a, b) => a - b);
     changed({ parts: true });
   }
+  // ---- Repeat (Janelle, 2026-12-02: "turn on a repeat (1-3 times) so if they want to repeat the song, they don't
+  // have to press the button to go back before playing ... choose different parts each time around ... save it") ----
+  // Over the Parts table: Repeat Off, 1, 2 or 3, and with a repeat a tab for each time through (1st, 2nd ...), each
+  // with its own eyes (and Hear speakers). The tab chosen is the time shown on the page; Play starts on it, and at the
+  // end of the song the music goes straight on from the top (no gap, no count-in: Janelle's choice), the next tab's
+  // parts on the page and playing. After the last time it stops and goes back to the 1st. A drag-loop goes round
+  // as before and the repeat waits. Kept per song (times, passes); the 1st time's parts are the song's own and carry
+  // to the next song as always. In Play together the teacher's repeat counts for everyone, and each student's own
+  // tabs choose their parts (unless the teacher holds the parts for the class).
+  // (Held here: the table is rebuilt when a song's layout of parts is known, and Repeat goes back in at its top.)
+  const repBox = $('rep'), repTabsEl = $('repTabs'), repTimesEl = $('repTimes');
+  const ORDINAL = ['1st', '2nd', '3rd', '4th'];
+  const TIMES_WORD = ['', 'once', 'twice', 'three times', 'four times'];
+  const isFollowing = () => { try { return conductor.following; } catch { return false; } };
+  function repTimes() {
+    if (isFollowing()) return Math.max(1, Math.min(4, conductor.rep || 1));
+    return state.times;
+  }
+  function partsHeld() { return !!classOwn && lockedParts(); }
+  const copyParts = (p) => ({ seen: [...p.seen], heard: p.heard ? [...p.heard] : null });
+  function syncPass() { if (planReady && !partsHeld()) plan[pass] = copyParts(state); }
+  // Once the song's parts are known: the 1st time is the parts on the page, the others as saved for this song.
+  function loadPlan() {
+    if (planReady) return;
+    planReady = true;
+    plan = [copyParts(state)];
+    (Array.isArray(saved.passes) ? saved.passes : []).slice(0, 3).forEach((p, k) => {
+      const seen = p && partIndexes(p.seen);
+      if (!seen || !seen.length) return;
+      const heard = p.heard ? partIndexes(p.heard) : [];
+      plan[k + 1] = { seen, heard: heard.length ? heard : null };
+    });
+    renderRep();
+  }
+  // Show time k: its parts on the page (and playing). A time not chosen yet starts as a copy of the one before it.
+  function setPass(k) {
+    k = Math.max(0, Math.min(k, repTimes() - 1));
+    if (k === pass) { renderRep(); return; }
+    syncPass();
+    pass = k;
+    applyLoopMode();
+    if (!planReady || partsHeld()) { renderRep(); return; }
+    if (!plan[k]) { let j = k; while (j > 0 && !plan[j]) j--; plan[k] = copyParts(plan[j] || state); }
+    const p = plan[k];
+    const same = p.seen.join() === state.seen.join() && (p.heard || []).join() === (state.heard || []).join();
+    state.seen = [...p.seen];
+    state.heard = p.heard ? [...p.heard] : null;
+    if (state.hearOpen && !state.heard) state.heard = [...state.seen];
+    noteTier = null;
+    if (same) { save(); renderMix(); } else changed({ parts: true });
+  }
+  // The song came to its end with another time to go: the player has already gone back to the top.
+  function nextPass() {
+    setPass(pass + 1);
+    toast(ORDINAL[pass] + ' time through');
+  }
+  function setTimes(t) {
+    if (isFollowing()) { toast('Your teacher sets the repeats'); return; }
+    if (t === state.times) return;
+    state.times = t;
+    if (pass >= t) setPass(t - 1);
+    applyLoopMode(); save(); renderRep();
+    toast(t === 1 ? 'Repeat off: the song plays once' : 'Plays ' + TIMES_WORD[t] + '. Choose the parts for each time on its tab');
+  }
+  const repBtns = [1, 2, 3, 4].map((t) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.setAttribute('role', 'radio');
+    b.textContent = t === 1 ? 'Off' : String(t - 1);
+    b.addEventListener('click', () => setTimes(t));
+    repTimesEl.append(b);
+    return b;
+  });
+  const repTabs = ORDINAL.map((o, k) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.setAttribute('role', 'tab');
+    b.innerHTML = o + '<span class="rt-word"> time</span>';
+    b.title = 'The parts for the ' + o + ' time through';
+    b.addEventListener('click', () => {
+      if (k === pass) return;
+      setPass(k);
+      if (!playing) { toast(o + ' time through: choose its parts'); }
+    });
+    repTabsEl.append(b);
+    return b;
+  });
+  function renderRep() {
+    const n = repTimes();
+    if (pass >= n) { setTimeout(() => { if (pass >= repTimes()) setPass(repTimes() - 1); }, 0); }
+    const following = isFollowing();
+    repBtns.forEach((b, i) => {
+      const t = i + 1;
+      b.setAttribute('aria-checked', String(t === n));
+      b.setAttribute('aria-label', t === 1 ? 'No repeat' : 'Repeat ' + (t === 2 ? 'once' : t - 1 + ' times') + ': play the song ' + TIMES_WORD[t]);
+      if (following) b.setAttribute('aria-disabled', 'true'); else b.removeAttribute('aria-disabled');
+      b.title = following ? 'Your teacher sets the repeats' : b.getAttribute('aria-label');
+    });
+    repTabsEl.hidden = n < 2;
+    repTabs.forEach((b, k) => {
+      b.hidden = k >= n;
+      b.setAttribute('aria-selected', String(k === pass));
+    });
+  }
   function hearPart(ti) {
     state.heard = state.heard.includes(ti) ? state.heard.filter(x => x !== ti) : [...state.heard, ti].sort((a, b) => a - b);
     changed({ audio: true });
@@ -1400,6 +1536,7 @@ body.following .host-only { display: none !important; }
     const heard = new Set(state.heard || state.seen);
     $('pop-parts').classList.toggle('hearing', state.hearOpen);
     $('hearSame').checked = !state.hearOpen;
+    renderRep();
     const set = (id, on) => {
       const b = $(id);
       if (b.getAttribute('aria-pressed') === String(on)) return;
@@ -1947,7 +2084,8 @@ body.following .host-only { display: none !important; }
   // A loop never runs straight round: the player stops at the end of the loop, rests for a beat while the music
   // slides back to the first note, then counts in (with the count-in on) or simply starts again (see restartLoop).
   const countInOn = () => (conductor.following ? !!conductor.countIn : countInSet());
-  function applyLoopMode() { if (api) api.isLooping = false; }
+  // (A repeat of the whole song goes straight round: the player's own looping, only while another time is to come.)
+  function applyLoopMode() { if (api) api.isLooping = !loop && pass < repTimes() - 1; }
   // The rest between passes: one beat at the current tempo (a dotted quarter in 6/8), never shorter than the
   // moment the conductor needs to restart every device together.
   function loopRestMs() {
@@ -2280,7 +2418,7 @@ body.following .host-only { display: none !important; }
     centerOnTick(tick, true); revealSheet(true, true);
     const startAt = clock() + LEAD_MS;
     conductor.startingUntil = startAt + 2000;
-    conductSend({ type: 'play', startAt, tick, speed: state.tempo / SPEED_BASE, countIn, loop: !!loop, range: rangeBars(), lag: Math.round(soundLag()) });
+    conductSend({ type: 'play', startAt, tick, speed: state.tempo / SPEED_BASE, countIn, loop: !!loop, range: rangeBars(), lag: Math.round(soundLag()), rep: repTimes(), pass });
     $('playText').textContent = 'Starting';
     conductor.timers.push(setTimeout(() => { if (countIn) beginCountIn(); api.play(); }, LEAD_MS));
   }
@@ -2288,7 +2426,7 @@ body.following .host-only { display: none !important; }
   function hostSeek() {
     if (!conductor.hosting) return;
     const r = rangeBars();
-    conductSend({ type: 'seek', tick: Math.round(playing ? api.tickPosition : markTick), h: clock(), playing, range: r, loop: !!loop, countIn: countInSet(), lag: Math.round(soundLag()) });
+    conductSend({ type: 'seek', tick: Math.round(playing ? api.tickPosition : markTick), h: clock(), playing, range: r, loop: !!loop, countIn: countInSet(), lag: Math.round(soundLag()), rep: repTimes(), pass });
   }
   // What the host's music is doing: 'moving', or 'still' (stopped, paused or finished); nothing while it is about to
   // move (a start scheduled, counting in, resting between passes of a loop), when a report would mislead.
@@ -2306,7 +2444,7 @@ body.following .host-only { display: none !important; }
     if (st === 'moving') conductor.quiet = 0;
     const now = clock();
     conductSend({ type: 'pos', st, h: now, tick: st === 'moving' ? playedTick(now) : Math.round(markTick || 0), speed: state.tempo / SPEED_BASE,
-      range: rangeBars(), countIn: countInSet(), lag: Math.round(soundLag()) });
+      range: rangeBars(), countIn: countInSet(), lag: Math.round(soundLag()), rep: repTimes(), pass });
   }
 
   // A follower's sound is off, so its music keeps time with the host's speaker: it runs this much behind the host's
@@ -2315,6 +2453,13 @@ body.following .host-only { display: none !important; }
   // Follower: apply a command from the host.
   function applyCommand(cmd, late) {
     if (!conductor.following) return;
+    // The teacher's repeat counts here too, and which time through she is on (this device's own tabs choose the
+    // parts). While her music moves, only when this device is near her place: at the top of the song each goes round
+    // by itself, so a report from just before (or after) her turn doesn't switch it early.
+    if (typeof cmd.rep === 'number' && cmd.rep !== conductor.rep) { conductor.rep = cmd.rep; applyLoopMode(); renderRep(); }
+    if (typeof cmd.pass === 'number' && cmd.pass !== pass && cmd.type !== 'tempo') {
+      if (cmd.type !== 'pos' || cmd.st !== 'moving' || Math.abs((api.tickPosition || 0) - cmd.tick) < 7680) setPass(cmd.pass);
+    }
     if (cmd.type !== 'pos') {
       clearTimers(); conductor.errs = []; conductor.startedAt = clock(); conductor.lastFix = 0;
       if (typeof cmd.ver === 'number') conductor.seenVer = cmd.ver;
@@ -2491,6 +2636,7 @@ body.following .host-only { display: none !important; }
     // Wake this device's audio while we have the tap, so a start later on isn't blocked.
     const keep = api.tickPosition; api.play(); api.pause(); api.tickPosition = keep;
     followerControls(true);
+    conductor.rep = 0; renderRep(); // the teacher's repeat, once she says
     conductor.room.presence({ following: true, seat: mySeat() || null }).catch(() => {});
     const cls = conductor.classBy.get(conductor.hostPeer);
     if (cls) applyClass(cls);
@@ -2515,6 +2661,7 @@ body.following .host-only { display: none !important; }
     wakeCard(false);
     if (conductor.room) conductor.room.presence({ following: null, ping: null, t: null }).catch(() => {});
     conductorUi();
+    conductor.rep = 0; applyLoopMode(); renderRep(); // its own repeat again
   }
   // Play together is a single on/off button:
   //   the teacher sees "Conduct" (in the strip) and, once on, "Conducting · 2" next to Play;
@@ -5738,6 +5885,7 @@ body.following .host-only { display: none !important; }
     }
     // The first score on a page: the parts last chosen on this device, where this song has them.
     if (!partsReady && useLastParts()) buildControls();
+    loadPlan();
     const next = alphaTab.importer.ScoreLoader.loadScoreFromBytes(new Uint8Array(xmlBuf), settings);
     score = next; pickupExtra = 0;
     prepareScore();
@@ -5815,7 +5963,7 @@ body.following .host-only { display: none !important; }
     api = new alphaTab.AlphaTabApi($('sheet'), s);
     api.customScrollHandler = scroller;
     holdPictureForSound();
-    window.reader = { api, get score() { return score; }, conductor, seen: () => [...state.seen], partKey, xmap: () => xmap, line: () => lineState, at: () => playedTick(performance.now()), lag: reportLag, newScore,
+    window.reader = { api, get score() { return score; }, conductor, seen: () => [...state.seen], partKey, pass: () => pass, times: () => repTimes(), xmap: () => xmap, line: () => lineState, at: () => playedTick(performance.now()), lag: reportLag, newScore,
       // The parts on the page and the parts that play, from outside (the sight-reading page's "I play" in a duet).
       parts: ({ seen, heard, hearOpen } = {}) => {
         const s = indexList(seen, PARTS.length), h = indexList(heard, PARTS.length);
@@ -5897,7 +6045,13 @@ body.following .host-only { display: none !important; }
     });
     // The end of a pass of a loop: rest a beat and go round again (the conductor restarts everyone, and a follower
     // goes round by itself in case the conductor's word comes late).
-    api.playerFinished.on(() => { if (loop) setTimeout(restartLoop, 40); });
+    // The end of the song with a repeat: the player has gone straight back to the top; the next time's parts come on.
+    // After the last time: back to the 1st time's parts, ready for Play.
+    api.playerFinished.on(() => {
+      if (loop) { setTimeout(restartLoop, 40); return; }
+      if (api.isLooping) { nextPass(); return; }
+      if (pass) setTimeout(() => { if (!playing && !loop) setPass(0); }, 250);
+    });
     api.playerStateChanged.on((e) => {
       const was = playing;
       playing = e.state === 1;
