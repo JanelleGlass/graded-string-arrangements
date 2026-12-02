@@ -667,7 +667,10 @@ on iPhone and iPad), the site opens like an app. After one visit every song work
   on the repeats without sliding back because it takes too long ... a half beat early"; `repWatch`, `turnEarly`):
   the line holds at the top (`repHold`) until the top is heard, and the sound keeps this time's parts until the player
   goes round (`turning`, `endTurn`). Play together reports the time being heard (`heardPass`). A drag-loop goes round
-  as before, the repeat waiting. Saved per song (`times`,
+  as before, the repeat waiting. Beside Play while a repeat is on (Janelle, 2026-12-02: "a quick way to move to the 2nd time or the
+  first time"): a button with the repeat arrows and the time Play starts on ("2nd time"; just "2nd" on phones), and a
+  tap steps to the next time through (from the last back to the 1st), as picking its tab does (`g-pass`). Hidden for a
+  follower, whose time through follows the teacher. Saved per song (`times`,
   and `passes`: the 2nd to 4th times' parts by name); the 1st time's parts are the song's own `seen` and still carry
   to the next song (`gsa-parts`). Play together: the teacher's `play`, `seek` and `pos` carry `rep` and `pass`; a
   follower takes her number of times (its Repeat buttons greyed: "Your teacher sets the repeats"), goes round by

@@ -431,6 +431,9 @@ html.small .rep-tabs button .rt-word { display: none; }
 html.small .rep { gap: 6px; margin-bottom: 4px; }
 html.small .rep-seg button { min-width: 34px; height: 30px; padding: 0 8px; }
 html.small .rep-tabs button { height: 30px; }
+/* Beside Play while a repeat is on: which time through Play starts on; a tap steps to the next (Janelle, 2026-12-02) */
+#g-pass .pass-word { font-weight: 600; }
+html.small #g-pass .pass-word { display: none; }
 /* Phones: only the checkbox under the table, so all six levels fit without scrolling */
 html.small #tierNote { display: none; }
 /* Two rows of headings that stay put while the table scrolls: "See" and "Hear" over their four instruments */
@@ -754,6 +757,7 @@ body.following .host-only { display: none !important; }
       <svg class="i" id="playIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
       <span id="playText">Loading</span>
     </button>
+    <button class="fab-btn cyc host-only" id="g-pass" type="button" hidden></button>
     <button class="fab-btn" id="g-together" type="button" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg><span class="fab-lbl" id="togetherLbl"></span></button>
     <button class="fab-btn" id="moreBtn" type="button" aria-expanded="false" aria-controls="fabMore"><span id="moreIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z"/></svg></span><span class="fab-lbl" id="moreLbl">Settings</span></button>
     </div>
@@ -1546,8 +1550,21 @@ body.following .host-only { display: none !important; }
     repTabsEl.append(b);
     return b;
   });
+  // The button beside Play: "2nd time", a tap steps to the next time through (and from the last back to the 1st).
+  $('g-pass').addEventListener('click', () => {
+    const n = repTimes();
+    if (n < 2 || turning) return;
+    setPass((pass + 1) % n);
+    toast(ORDINAL[pass] + ' time through' + (playing ? '' : ': Play starts here'));
+  });
   function renderRep() {
     const n = repTimes();
+    const gp = $('g-pass');
+    gp.hidden = n < 2;
+    gp.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></svg>'
+      + '<span class="cyc-badge stack">' + ORDINAL.slice(0, Math.max(n, 1)).map((o, k) => '<span' + (k === pass ? ' class="now"' : '') + '>' + o + '<span class="pass-word"> time</span></span>').join('') + '</span>';
+    gp.setAttribute('aria-label', 'Play starts on the ' + ORDINAL[Math.min(pass, 3)] + ' time through, of ' + n + '. Tap for the next.');
+    gp.title = gp.getAttribute('aria-label');
     if (pass >= n) { setTimeout(() => { if (pass >= repTimes()) setPass(repTimes() - 1); }, 0); }
     const following = isFollowing();
     repBtns.forEach((b, i) => {
