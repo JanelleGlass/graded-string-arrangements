@@ -1062,6 +1062,10 @@ body.following .host-only { display: none !important; }
   // { seen, heard }, and while time k is the one shown, state.seen and state.heard are its parts (see Repeat, below).
   // (var: save() can run while the page starts)
   var pass = 0, plan = [], planReady = false;
+  // Half a beat before the end of a time through, the screen turns to the top with the next time's parts (turning),
+  // while the sound finishes the last note with this time's parts; the line holds at the top (repHold) until the top
+  // of the song is heard.
+  var turning = false, repHold = false;
   // Phones (upright or on their side): one long line.
   const smallMQ = window.matchMedia('(max-width: 600px) and (orientation: portrait), (max-height: 500px) and (orientation: landscape)');
   function smallRules() {
@@ -1492,6 +1496,46 @@ body.following .host-only { display: none !important; }
     if (state.hearOpen && !state.heard) state.heard = [...state.seen];
     noteTier = null;
     if (same) { save(); renderMix(); } else changed({ parts: true });
+  }
+  // The time through being heard (one behind the screen while it turns early); what Play together reports.
+  const heardPass = () => (turning ? pass - 1 : pass);
+  // Janelle, 2026-12-02: "the notes need to jump to the beginning on the repeats without sliding back because it
+  // takes too long ... jump back a half beat early". Watched every frame while playing: half a beat (a counted beat:
+  // a dotted quarter in 6/8) before the end of the song, with another time to go, the screen jumps to the top at once
+  // and the next time's parts are drawn there; the sound switches parts when the player goes round (playerFinished).
+  function songEnd() { const mb = score.masterBars[score.masterBars.length - 1]; return mb.start + mb.calculateDuration(); }
+  function halfBeat() {
+    const mb = score.masterBars[score.masterBars.length - 1];
+    const compound = mb.timeSignatureDenominator === 8 && mb.timeSignatureNumerator % 3 === 0;
+    return (compound ? 1440 : 3840 / mb.timeSignatureDenominator) / 2;
+  }
+  let repRaf = 0, turned = false; // turned: already turned at this ending (once per ending, until the top is heard)
+  function repWatch() {
+    repRaf = 0;
+    if (!playing || !score) return;
+    const est = playedTick(performance.now()), end = songEnd();
+    if (est < end / 2) turned = false;
+    if (!turned && !turning && !loop && !counting && api.isLooping && pass < repTimes() - 1
+      && est >= end - halfBeat() && est < end + 10) turnEarly();
+    repRaf = requestAnimationFrame(repWatch);
+  }
+  function turnEarly() {
+    turning = true; repHold = true; turned = true;
+    setTimeout(() => { repHold = false; }, 4000); // never stuck at the top
+    if (pageGlide) { cancelAnimationFrame(pageGlide); pageGlide = 0; }
+    const sheet = $('sheet');
+    if (state.layout === 'line') { if (lineState) { lineState.disp = 0; lineState.cFrom = lineState.cTo = 0; } sheet.scrollLeft = 0; }
+    else centerOnTick(0, false);
+    setPass(pass + 1);
+    if (state.layout === 'line') sheet.scrollLeft = 0;
+    toast(ORDINAL[pass] + ' time through');
+  }
+  // The player went round (or stopped) while turning: the sound catches up with the screen.
+  function endTurn() {
+    if (!turning) return false;
+    turning = false;
+    applyAudio(); applyLoopMode();
+    return true;
   }
   // The song came to its end with another time to go: the player has already gone back to the top.
   function nextPass() {
@@ -2009,7 +2053,7 @@ body.following .host-only { display: none !important; }
   }
 
   function applyAudio() {
-    if (!api || !score) return;
+    if (!api || !score || turning) return; // turning to the next time through: its parts play from the top
     const audible = audibleIndexes();
     const on = score.tracks.filter((_, i) => audible.has(i));
     const off = score.tracks.filter((_, i) => !audible.has(i));
@@ -2110,7 +2154,7 @@ body.following .host-only { display: none !important; }
   // slides back to the first note, then counts in (with the count-in on) or simply starts again (see restartLoop).
   const countInOn = () => (conductor.following ? !!conductor.countIn : countInSet());
   // (A repeat of the whole song goes straight round: the player's own looping, only while another time is to come.)
-  function applyLoopMode() { if (api) api.isLooping = !loop && pass < repTimes() - 1; }
+  function applyLoopMode() { if (api) api.isLooping = !loop && (turning || pass < repTimes() - 1); }
   // The rest between passes: one beat at the current tempo (a dotted quarter in 6/8), never shorter than the
   // moment the conductor needs to restart every device together.
   function loopRestMs() {
@@ -2443,7 +2487,7 @@ body.following .host-only { display: none !important; }
     centerOnTick(tick, true); revealSheet(true, true);
     const startAt = clock() + LEAD_MS;
     conductor.startingUntil = startAt + 2000;
-    conductSend({ type: 'play', startAt, tick, speed: state.tempo / SPEED_BASE, countIn, loop: !!loop, range: rangeBars(), lag: Math.round(soundLag()), rep: repTimes(), pass });
+    conductSend({ type: 'play', startAt, tick, speed: state.tempo / SPEED_BASE, countIn, loop: !!loop, range: rangeBars(), lag: Math.round(soundLag()), rep: repTimes(), pass: heardPass() });
     $('playText').textContent = 'Starting';
     conductor.timers.push(setTimeout(() => { if (countIn) beginCountIn(); api.play(); }, LEAD_MS));
   }
@@ -2451,7 +2495,7 @@ body.following .host-only { display: none !important; }
   function hostSeek() {
     if (!conductor.hosting) return;
     const r = rangeBars();
-    conductSend({ type: 'seek', tick: Math.round(playing ? api.tickPosition : markTick), h: clock(), playing, range: r, loop: !!loop, countIn: countInSet(), lag: Math.round(soundLag()), rep: repTimes(), pass });
+    conductSend({ type: 'seek', tick: Math.round(playing ? api.tickPosition : markTick), h: clock(), playing, range: r, loop: !!loop, countIn: countInSet(), lag: Math.round(soundLag()), rep: repTimes(), pass: heardPass() });
   }
   // What the host's music is doing: 'moving', or 'still' (stopped, paused or finished); nothing while it is about to
   // move (a start scheduled, counting in, resting between passes of a loop), when a report would mislead.
@@ -2469,7 +2513,7 @@ body.following .host-only { display: none !important; }
     if (st === 'moving') conductor.quiet = 0;
     const now = clock();
     conductSend({ type: 'pos', st, h: now, tick: st === 'moving' ? playedTick(now) : Math.round(markTick || 0), speed: state.tempo / SPEED_BASE,
-      range: rangeBars(), countIn: countInSet(), lag: Math.round(soundLag()), rep: repTimes(), pass });
+      range: rangeBars(), countIn: countInSet(), lag: Math.round(soundLag()), rep: repTimes(), pass: heardPass() });
   }
 
   // A follower's sound is off, so its music keeps time with the host's speaker: it runs this much behind the host's
@@ -2482,7 +2526,7 @@ body.following .host-only { display: none !important; }
     // parts). While her music moves, only when this device is near her place: at the top of the song each goes round
     // by itself, so a report from just before (or after) her turn doesn't switch it early.
     if (typeof cmd.rep === 'number' && cmd.rep !== conductor.rep) { conductor.rep = cmd.rep; applyLoopMode(); renderRep(); }
-    if (typeof cmd.pass === 'number' && cmd.pass !== pass && cmd.type !== 'tempo') {
+    if (typeof cmd.pass === 'number' && cmd.pass !== heardPass() && cmd.type !== 'tempo' && !turning) {
       if (cmd.type !== 'pos' || cmd.st !== 'moving' || Math.abs((api.tickPosition || 0) - cmd.tick) < 7680) setPass(cmd.pass);
     }
     if (cmd.type !== 'pos') {
@@ -5222,6 +5266,11 @@ body.following .host-only { display: none !important; }
     }
     const L = lineState, dt = Math.min(100, now - L.last);
     L.last = now;
+    // Turned early to the top for the next time through: hold there until the top is heard (no slide back).
+    if (repHold) {
+      if (est < songEnd() / 2) { repHold = false; L.disp = est; L.cFrom = L.cTo = 0; }
+      else { L.disp = 0; L.cFrom = L.cTo = 0; sheet.scrollLeft = 0; lineRaf = requestAnimationFrame(lineFollow); return; }
+    }
     // The line runs a little off the notes (it keeps an even speed); `ease` is the extra offset that brings it
     // smoothly from one placement to another.
     const ease = () => { const x = Math.min(1, (now - L.t0) / L.dur), k = x * x * (3 - 2 * x); return L.cFrom + (L.cTo - L.cFrom) * k; };
@@ -6074,6 +6123,7 @@ body.following .host-only { display: none !important; }
     // After the last time: back to the 1st time's parts, ready for Play.
     api.playerFinished.on(() => {
       if (loop) { setTimeout(restartLoop, 40); return; }
+      if (endTurn()) return;
       if (api.isLooping) { nextPass(); return; }
       if (pass) setTimeout(() => { if (!playing && !loop) setPass(0); }, 250);
     });
@@ -6084,7 +6134,8 @@ body.following .host-only { display: none !important; }
       keepAwake();
       // The first note reaches the speaker a moment after Play: until then the music waits (pos.at is that moment).
       if (playing && !was) { conductor.startingUntil = 0; clearStalePieces(); lastGrid = null; pos.at = heardAt = performance.now() + soundLag(); requestAnimationFrame(gridTick); lineState = null; revealSheet(true, true); if (state.layout === 'line' && !lineRaf) lineRaf = requestAnimationFrame(lineFollow); }
-      if (!playing) { endCountIn(); clearLook(); }
+      if (!playing) { endCountIn(); clearLook(); if (endTurn()) repHold = false; }
+      if (playing && !repRaf) repRaf = requestAnimationFrame(repWatch);
       if (!playing && e.stopped) { activeBeats = []; trackNotes(); clearNow(); }
       // Stopped or paused: frame the note Play will start from (the player settles on its spot a moment later).
       if (!playing && was) for (const ms of [150, 450]) setTimeout(() => { if (!playing && !conductor.following) { markTick = api.tickPosition || 0; drawStartMark(); } }, ms);
