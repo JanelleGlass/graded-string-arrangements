@@ -668,11 +668,12 @@ on iPhone and iPad), the site opens like an app. After one visit every song work
   on the repeats without sliding back because it takes too long ... a half beat early"; `repWatch`, `turnEarly`):
   the line holds at the top (`repHold`) until the top is heard, and the sound keeps this time's parts until the player
   goes round (`turning`, `endTurn`). Play together reports the time being heard (`heardPass`). A drag-loop goes round
-  as before, the repeat waiting. At the top of the music while a repeat is on, first in the row with Print and the size of the
-  music (so it stays at the top of the window as the page scrolls, and moves beside the Parts panel with them): the
-  repeat arrows and a button for each time through ("1st time" ... ; "1st" on phones and where the row is tight), the
-  one on the page highlighted (`timeSeg`; Janelle, 2026-12-02: "make them persistent so it's easy to see which part we
-  are currently on"); a tap goes to that time, as picking its tab does. It replaced a button beside Play that stepped
+  as before, the repeat waiting. At the top left of the music while a repeat is on (`.left-tools`, in the same sticky band as Print
+  and the size of the music, so it stays at the top of the window as the page scrolls; beside "All songs" on a phone
+  turned sideways): the repeat arrows and a button for each time through ("1st time" ... ; "1st" on phones and where
+  the row is tight), the one on the page highlighted (`timeSeg`; Janelle, 2026-12-02: "make them persistent so it's
+  easy to see which part we are currently on ... on the left of the page"); the Strings key sits just after it
+  (`placeRep`). A tap goes to that time, as picking its tab does. It replaced a button beside Play that stepped
   through the times (same day). A follower sees the teacher's time highlighted; a tap says the teacher chooses. Saved per song (`times`,
   and `passes`: the 2nd to 4th times' parts by name); the 1st time's parts are the song's own `seen` and still carry
   to the next song (`gsa-parts`). Play together: the teacher's `play`, `seek` and `pos` carry `rep` and `pass`; a
