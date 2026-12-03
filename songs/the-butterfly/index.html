@@ -427,6 +427,11 @@ body.following .mix-list, #pop-parts:not(.hearing) .mix-list { grid-template-col
 .rep-seg button:first-child { border-left: 0; }
 .rep-seg button[aria-checked="true"] { background: var(--accent); color: var(--accent-ink); }
 .rep-seg button[aria-disabled="true"] { opacity: 0.55; cursor: default; }
+.tag-line { flex-wrap: wrap; gap: 4px 8px; font-size: 0.86rem; color: var(--muted); }
+.tag-line[hidden] { display: none; }
+.tag-tempo { display: inline-flex; align-items: center; gap: 6px; color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
+.tag-tempo output { min-width: 3.2em; text-align: center; }
+.step.sm { width: 30px; height: 30px; font-size: 1.1rem; }
 .rep-tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); }
 .rep-tabs[hidden] { display: none; }
 .rep-tabs button { flex: 1 1 0; min-width: 0; height: 32px; padding: 0 6px; margin-bottom: -1px; border: 1px solid transparent; border-radius: 8px 8px 0 0; background: none; color: var(--muted); font: inherit; font-size: 0.88rem; font-weight: 600; white-space: nowrap; }
@@ -757,6 +762,8 @@ body.following .host-only { display: none !important; }
   <div class="pop-head"><h2 id="h-parts">Parts</h2><button class="pop-x drawer-x" id="partsX" type="button" aria-label="Close">×</button></div>
   <div class="rep" id="rep">
     <div class="rep-row"><span class="rep-lbl" id="repLbl">Repeat</span><div class="rep-seg" id="repTimes" role="radiogroup" aria-labelledby="repLbl"></div></div>
+    <div class="rep-row"><span class="rep-lbl" id="tagLbl">Ending</span><div class="rep-seg" id="tagBars" role="radiogroup" aria-labelledby="tagLbl"></div></div>
+    <div class="rep-row tag-line" id="tagLine" hidden><span id="tagWords">The last 2 bars again, at</span><span class="tag-tempo"><button class="step sm" id="tagSlower" type="button" aria-label="Ending slower">−</button><output id="tagTempoOut">60</output><button class="step sm" id="tagFaster" type="button" aria-label="Ending faster">+</button></span></div>
     <div class="rep-tabs" id="repTabs" role="tablist" aria-label="Parts for each time through" hidden></div>
   </div>
   <div class="mix">
@@ -1065,7 +1072,13 @@ body.following .host-only { display: none !important; }
     ahead: !LOOK_AHEAD ? 'off' : saved.ahead === 'two' ? 'beat' : AHEAD.some(a => a.id === saved.ahead) ? saved.ahead : 'off', // 2 beats is gone
     // Repeat (Janelle, 2026-12-02): how many times Play goes through the song, 1 (no repeat) to 4, kept for this song.
     times: [1, 2, 3, 4].includes(saved.times) ? saved.times : 1,
+    // Ending (Janelle, 2026-12-03: after the last time through, the last two bars again, slower): how many bars
+    // (0 = none) and their tempo (in the Tempo box's numbers; null until chosen: three quarters of the written tempo).
+    tagBars: [0, 1, 2, 3, 4].includes(saved.tag) ? saved.tag : 0,
+    tagTempo: typeof saved.tagTempo === 'number' ? saved.tagTempo : null,
   };
+  // The ending is playing (tagging), and the tempo to go back to after it (mainTempo). (var: save() can run early)
+  var tagging = false, mainTempo = 0;
   // Which time through the song is playing or chosen (0 = the first), and the parts for each time: plan[k] is
   // { seen, heard }, and while time k is the one shown, state.seen and state.heard are its parts (see Repeat, below).
   // (var: save() can run while the page starts)
@@ -1115,8 +1128,8 @@ body.following .host-only { display: none !important; }
   // are saved beside them, by name.
   const save = () => { let s = savedView();
     if (planReady && !partsHeld()) { syncPass(); if (pass && plan[0]) s = { ...s, seen: plan[0].seen, heard: plan[0].heard }; }
-    store.set({ zoom: s.zoom, parts: savedId(), partsFull: layout, seen: s.seen, heard: s.heard, hearOpen: s.hearOpen, colorMode: s.colorMode, fingerMode: s.fingerMode, tempo: s.tempo, follow: s.follow, countBy: s.unit, fingers: s.fingers, counts: s.countAlong ? 'on' : 'off', chords: s.chords ? 'on' : 'off', rim: s.rim ? 'on' : 'off', pointer: s.pointer ? s.ballBy : 'off', layout: printing ? printing.layout : s.layout, letterMode: s.letterMode, lettersBig: s.letterModeBig, metro: s.metro, ahead: s.ahead,
-      times: state.times, passes: planReady ? plan.slice(1).map(p => p ? { seen: partNames(p.seen), heard: p.heard ? partNames(p.heard) : null } : null) : saved.passes });
+    store.set({ zoom: s.zoom, parts: savedId(), partsFull: layout, seen: s.seen, heard: s.heard, hearOpen: s.hearOpen, colorMode: s.colorMode, fingerMode: s.fingerMode, tempo: tagging ? mainTempo : s.tempo, follow: s.follow, countBy: s.unit, fingers: s.fingers, counts: s.countAlong ? 'on' : 'off', chords: s.chords ? 'on' : 'off', rim: s.rim ? 'on' : 'off', pointer: s.pointer ? s.ballBy : 'off', layout: printing ? printing.layout : s.layout, letterMode: s.letterMode, lettersBig: s.letterModeBig, metro: s.metro, ahead: s.ahead,
+      times: state.times, tag: state.tagBars, tagTempo: state.tagTempo, passes: planReady ? plan.slice(1).map(p => p ? { seen: partNames(p.seen), heard: p.heard ? partNames(p.heard) : null } : null) : saved.passes });
     if (partsReady) keepParts(s);
     classChanged(); };
 
@@ -1558,6 +1571,69 @@ body.following .host-only { display: none !important; }
     applyLoopMode(); save(); renderRep();
     toast(t === 1 ? 'The song plays once' : 'The song plays ' + TIMES_WORD[t] + '. Choose the parts for each time on its tab');
   }
+  // ---- Ending (Janelle, 2026-12-03: "on the second time ... play the last two measures again at a slow tempo";
+  // for anyone, in the reader; when she conducts, everyone does it with her; its tempo can be changed) ----
+  // After the last time through, the music goes straight back to the start of the last bars (1 to 4) and plays them
+  // once more at the ending's own tempo, then stops. While it plays, the Tempo box shows and changes that tempo.
+  // Pausing ends it. A follower does what the teacher's device does (her Play from there, at her tempo).
+  function tagTempoNow() {
+    const t = state.tagTempo ?? Math.round(SPEED_BASE * 0.75 / 5) * 5;
+    return Math.min(Math.max(130, SPEED_BASE), Math.max(Math.min(10, SPEED_BASE), t)); // the Tempo box's range
+  }
+  const tagBtns = [0, 1, 2, 3, 4].map((n) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.setAttribute('role', 'radio');
+    b.textContent = n ? String(n) : 'Off';
+    b.setAttribute('aria-label', n ? 'At the end, the last ' + (n === 1 ? 'bar' : n + ' bars') + ' again' : 'No ending');
+    b.addEventListener('click', () => {
+      if (isFollowing()) { toast('Your teacher sets the ending'); return; }
+      if (n === state.tagBars) return;
+      state.tagBars = n; save(); renderTag();
+      toast(n ? 'At the end: the last ' + (n === 1 ? 'bar' : n + ' bars') + ' again, slower' : 'No ending: the song stops at the end');
+    });
+    $('tagBars').append(b);
+    return b;
+  });
+  function tagTempoStep(d) {
+    if (isFollowing()) { toast('Your teacher sets the ending'); return; }
+    if (tagging) { setTempo(state.tempo + d); return; }
+    state.tagTempo = tagTempoNow() + d; state.tagTempo = tagTempoNow();
+    save(); renderTag();
+  }
+  $('tagSlower').addEventListener('click', () => tagTempoStep(-5));
+  $('tagFaster').addEventListener('click', () => tagTempoStep(5));
+  function renderTag() {
+    const n = state.tagBars, following = isFollowing();
+    tagBtns.forEach((b, k) => {
+      b.setAttribute('aria-checked', String(k === n));
+      if (following) b.setAttribute('aria-disabled', 'true'); else b.removeAttribute('aria-disabled');
+    });
+    $('tagLine').hidden = !n || following;
+    $('tagWords').textContent = 'The last ' + (n === 1 ? 'bar' : n + ' bars') + ' again, at';
+    $('tagTempoOut').innerHTML = TEMPO_PERCENT ? tagTempoNow() + '%' : QN + ' = ' + tagTempoNow();
+  }
+  function tagStartTick() {
+    const bars = score.masterBars;
+    return bars[Math.max(0, bars.length - state.tagBars)].start;
+  }
+  // The last time through has just ended: go back to the last bars and play them at the ending's tempo.
+  function startTag() {
+    tagging = true; mainTempo = state.tempo;
+    state.tempo = tagTempoNow(); showTempo(); playSpeed(state.tempo / SPEED_BASE);
+    const t = tagStartTick();
+    api.tickPosition = t; markTick = t;
+    if (state.layout === 'line') glideToTick(t, 0); else centerOnTick(t, false);
+    if (conductor.hosting) conductSend({ type: 'play', startAt: clock(), tick: t, speed: state.tempo / SPEED_BASE, countIn: false, loop: false, range: null, lag: Math.round(soundLag()), rep: repTimes(), pass: heardPass() });
+    toast('The last ' + (state.tagBars === 1 ? 'bar' : state.tagBars + ' bars') + ' again');
+    setTimeout(() => { if (tagging && !playing) { api.tickPosition = t; api.play(); } }, 20);
+  }
+  // The ending is over (or was paused): the song's own tempo again.
+  function endTag() {
+    if (!tagging) return;
+    tagging = false;
+    setTempo(mainTempo);
+  }
+
   const repBtns = [1, 2, 3, 4].map((t) => {
     const b = document.createElement('button');
     b.type = 'button'; b.setAttribute('role', 'radio');
@@ -1623,6 +1699,7 @@ body.following .host-only { display: none !important; }
       if (following) b.setAttribute('aria-disabled', 'true'); else b.removeAttribute('aria-disabled');
       b.title = following ? 'Your teacher sets the repeats' : b.getAttribute('aria-label');
     });
+    renderTag();
     repTabsEl.hidden = n < 2;
     repTabs.forEach((b, k) => {
       b.hidden = k >= n;
@@ -1720,6 +1797,7 @@ body.following .host-only { display: none !important; }
   function setTempo(v) {
     const r = v === SPEED_BASE ? v : Math.round(v / 5) * 5;
     state.tempo = Math.min(TEMPO_MAX, Math.max(TEMPO_MIN, r));
+    if (tagging) { state.tagTempo = state.tempo; renderTag(); } // during the ending the Tempo box sets its tempo
     showTempo();
     playSpeed(state.tempo / SPEED_BASE);
     save();
@@ -2471,6 +2549,7 @@ body.following .host-only { display: none !important; }
   $('play').addEventListener('click', () => {
     if (!api || conductor.following) return;
     if (cancelLoopGap()) return;
+    if (tagging && playing) { if (conductor.hosting) conductPlayPause(); else api.pause(); endTag(); return; } // pausing ends the ending
     if (conductor.hosting) { conductPlayPause(); return; }
     if (!playing && countInSet()) beginCountIn();
     api.playPause();
@@ -2517,7 +2596,16 @@ body.following .host-only { display: none !important; }
   }
   function countInBeats(tick) {
     const bi = barAtTick(tick), mb = score.masterBars[bi];
-    return bi === 0 && pickupExtra ? mb.timeSignatureNumerator + pickupExtra : mb.timeSignatureNumerator;
+    return bi === 0 && pickupExtra ? pickupCount() : mb.timeSignatureNumerator;
+  }
+  // Clicks before a pickup: a whole bar and then the beats missing from the pickup's bar ("1 2 3 1 2" before a one-beat
+  // pickup in 3/4). In 6/8, 9/8 and 12/8 the clicks are eighths, so that was a bar and five more before What Child Is
+  // This's eighth-note pickup, eleven in all (Janelle, 2026-12-03: too long): there, when at least half the bar is
+  // missing, just the missing beats ("1 2 3 4 5", the pickup on 6).
+  function pickupCount() {
+    const mb = score.masterBars[0], n = mb.timeSignatureNumerator;
+    const compound = mb.timeSignatureDenominator === 8 && n % 3 === 0 && n > 3;
+    return compound && pickupExtra * 2 >= n ? pickupExtra : n + pickupExtra;
   }
   function startTickFor(countIn) {
     let tick = api.tickPosition || 0;
@@ -3456,7 +3544,7 @@ body.following .host-only { display: none !important; }
     markTick = tick;
     const mb = score.masterBars[bi];
     const perBar = mb.timeSignatureNumerator;
-    const left = bi === 0 && pickupExtra ? perBar + pickupExtra : perBar;
+    const left = bi === 0 && pickupExtra ? pickupCount() : perBar;
     counting = { left, perBar, timer: 0, beatMs: clickMs(bi, api.playbackSpeed || 1), made: left };
   }
   // The player keeps the count-in's click volume for the music; with "count-in only" (or when following), silence
@@ -3489,6 +3577,7 @@ body.following .host-only { display: none !important; }
   }
   $('restart').addEventListener('click', () => {
     if (!api || conductor.following) return;
+    endTag();
     const r = api.playbackRange, t = r ? r.startTick : 0;
     api.stop();
     if (conductor.hosting) conductSend({ type: 'stop', tick: t });
@@ -6178,7 +6267,7 @@ body.following .host-only { display: none !important; }
       const ts = pickupExtra && midi.events.find(e => e.type === T.TimeSignature && e.tick === 0);
       if (ts) {
         const original = ts.numerator;
-        ts.numerator = original + pickupExtra;
+        ts.numerator = pickupCount();
         midi.addEvent(new alphaTab.midi.TimeSignatureEvent(ts.track, score.masterBars[1].start, original, ts.denominatorIndex, ts.midiClocksPerMetronomeClick, ts.thirtySecondNodesInQuarter));
       }
       // The count-in takes the tempo and time signature the player has reached at the starting spot, and getting
@@ -6215,6 +6304,8 @@ body.following .host-only { display: none !important; }
       if (loop) { setTimeout(restartLoop, 40); return; }
       if (endTurn()) return;
       if (api.isLooping) { nextPass(); return; }
+      if (tagging) endTag(); // the ending is over
+      else if (state.tagBars && !isFollowing() && !loop) { startTag(); return; } // the last time through: the ending
       if (pass) setTimeout(() => { if (!playing && !loop) setPass(0); }, 250);
     });
     api.playerStateChanged.on((e) => {
