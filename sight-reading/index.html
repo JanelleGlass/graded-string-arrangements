@@ -314,6 +314,11 @@ html.small #g-ahead svg.cyc-ico { display: block; width: 19px !important; height
 #sheet.picking { cursor: col-resize; }
 
 /* Count-in numbers, flashed on each click */
+/* The flashing rim (Janelle, 2026-12-03): a band of colour round the edge of the screen that flashes on every beat
+   heard, stronger on beat 1. Switched on in the Tempo box; never in the way of a tap, never printed. */
+.rim { position: fixed; inset: 0; z-index: 60; pointer-events: none; opacity: 0; box-shadow: inset 0 0 0 var(--rim-w, 10px) var(--rim-c, var(--accent)); }
+.rim.one { --rim-w: 16px; --rim-c: #E8A100; }
+@media print { .rim { display: none; } }
 .count { position: fixed; inset: 0 0 var(--dock-h) 0; z-index: 20; display: grid; place-items: center; pointer-events: none; }
 .count span { display: grid; place-items: center; width: 1.5em; height: 1.5em; border-radius: 50%; font-family: var(--font-display); font-weight: 600; font-size: clamp(5rem, 18vw, 9rem); line-height: 1; color: rgba(29, 91, 114, 0.42); background: rgba(255, 255, 255, 0.55); border: 2px solid rgba(29, 91, 114, 0.12); font-variant-numeric: tabular-nums; }
 
@@ -765,6 +770,7 @@ body.following .host-only { display: none !important; }
 </div>
 
 <div id="topInset" aria-hidden="true" style="position:fixed;left:0;top:0;width:0;height:env(safe-area-inset-top,0px);visibility:hidden;pointer-events:none"></div>
+<div class="rim" id="rim" aria-hidden="true"></div>
 <div class="count" id="count" aria-hidden="true" hidden><span id="countNum"></span></div>
 
 <div class="fab-bar" aria-hidden="true"></div>
@@ -795,6 +801,7 @@ body.following .host-only { display: none !important; }
       <button class="step" id="faster" type="button" aria-label="Faster">+</button>
     </div>
     <div class="pop-line"><button class="link" id="tempoReset" type="button">Back to the written tempo (100)</button></div>
+    <div class="pop-line"><label class="check"><input type="checkbox" id="rimOn"> Flash the beat around the screen</label></div>
   </section>
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
   <div class="fab-row" id="fabRow">
@@ -1060,6 +1067,8 @@ body.following .host-only { display: none !important; }
     // Chord names above the music (Janelle, 2026-12-01: "toggle chords on and off"): shown unless switched off, as they
     // always were on The Butterfly; the button is greyed out on a piece with no chord names.
     chords: saved.chords !== 'off',
+    // The flashing rim on the beat (Janelle, 2026-12-03): off unless switched on in the Tempo box.
+    rim: saved.rim === 'on',
     // The bouncing ball: on unless switched off (Janelle, 2026-11-05), bouncing on the beat (every count) or on the
     // rhythm (every note; Janelle, 2026-11-12). Saved as 'beat', 'rhythm' or 'off' ('on', from before, is the beat).
     pointer: saved.pointer !== 'off',
@@ -1131,7 +1140,7 @@ body.following .host-only { display: none !important; }
   // are saved beside them, by name.
   const save = () => { let s = savedView();
     if (planReady && !partsHeld()) { syncPass(); if (pass && plan[0]) s = { ...s, seen: plan[0].seen, heard: plan[0].heard }; }
-    store.set({ zoom: s.zoom, parts: savedId(), partsFull: layout, seen: s.seen, heard: s.heard, hearOpen: s.hearOpen, colorMode: s.colorMode, fingerMode: s.fingerMode, tempo: s.tempo, follow: s.follow, countBy: s.unit, fingers: s.fingers, counts: s.countAlong ? 'on' : 'off', chords: s.chords ? 'on' : 'off', pointer: s.pointer ? s.ballBy : 'off', layout: printing ? printing.layout : s.layout, letterMode: s.letterMode, lettersBig: s.letterModeBig, metro: s.metro, ahead: s.ahead,
+    store.set({ zoom: s.zoom, parts: savedId(), partsFull: layout, seen: s.seen, heard: s.heard, hearOpen: s.hearOpen, colorMode: s.colorMode, fingerMode: s.fingerMode, tempo: s.tempo, follow: s.follow, countBy: s.unit, fingers: s.fingers, counts: s.countAlong ? 'on' : 'off', chords: s.chords ? 'on' : 'off', rim: s.rim ? 'on' : 'off', pointer: s.pointer ? s.ballBy : 'off', layout: printing ? printing.layout : s.layout, letterMode: s.letterMode, lettersBig: s.letterModeBig, metro: s.metro, ahead: s.ahead,
       times: state.times, passes: planReady ? plan.slice(1).map(p => p ? { seen: partNames(p.seen), heard: p.heard ? partNames(p.heard) : null } : null) : saved.passes });
     if (partsReady) keepParts(s);
     classChanged(); };
@@ -3487,6 +3496,7 @@ body.following .host-only { display: none !important; }
     num.textContent = String(val);
     num.classList.toggle('one', val === 1);
     el.hidden = false;
+    flashRim(val === 1, counting.beatMs);
     num.animate([{ transform: 'scale(1.25)', opacity: 1 }, { transform: 'scale(1)', opacity: 1 }], { duration: 260, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'forwards' });
     clearTimeout(counting.timer);
     counting.left--;
@@ -4673,10 +4683,42 @@ body.following .host-only { display: none !important; }
     toast(state.pointer ? 'Bouncing ball ' + BALL_WORD[state.ballBy] : 'Bouncing ball off', 2200);
   });
 
+  // ---- The flashing rim ----
+  // On every beat heard (the metronome's clicks: quarters in 4/4, eighths in 6/8), beat 1 stronger; during the count-in
+  // with its numbers. On a device following the teacher too, where the clicks are silent.
+  let rimLast = '', rimAnim = null;
+  function flashRim(one, beatMs) {
+    if (!state.rim) return;
+    const el = $('rim');
+    el.classList.toggle('one', one);
+    if (rimAnim) rimAnim.cancel();
+    rimAnim = el.animate([{ opacity: 1 }, { opacity: 1, offset: 0.25 }, { opacity: 0 }], { duration: Math.max(120, Math.min(450, (beatMs || 500) * 0.7)), easing: 'ease-out' });
+  }
+  function rimTick(now) {
+    if (!state.rim || counting || loopGap || now < heardAt || !score) return;
+    const t = playedTick(now);
+    if (!(t >= 0)) return;
+    const bi = barAtTick(t), mb = score.masterBars[bi], click = 3840 / mb.timeSignatureDenominator;
+    const n = Math.floor((t - mb.start) / click + 0.001), key = bi + ':' + n;
+    if (key === rimLast) return;
+    rimLast = key;
+    // A pickup bar counts on from the count-in ("1 2 3 1 2", the pickup on 3).
+    const beat = (n + (bi === 0 ? pickupExtra : 0)) % mb.timeSignatureNumerator;
+    flashRim(beat === 0, click / ticksPerMs(api.playbackSpeed || 1, mb.start));
+  }
+  $('rimOn').checked = state.rim;
+  $('rimOn').addEventListener('change', () => {
+    state.rim = $('rimOn').checked; rimLast = '';
+    save();
+    if (state.rim) flashRim(true, 500); // a flash now, to show what it is
+    toast(state.rim ? 'The screen’s edge flashes on every beat (beat 1 in gold)' : 'Flashing beat off', 2400);
+  });
+
   function gridTick(now) {
     if (!playing) return;
     updatePointer(now);
     updateLook(now);
+    rimTick(now);
     if ((pulseOn() || state.countAlong) && score) {
       const est = playedTick(now);
       if (est >= 0) {
