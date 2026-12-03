@@ -680,7 +680,12 @@ on iPhone and iPad), the site opens like an app. After one visit every song work
   follower takes her number of times (its Repeat buttons greyed: "Your teacher sets the repeats"), goes round by
   itself, takes her `pass` when near her place (not across the top of the song), and its own tabs choose its parts;
   where the class settings hold the parts, the teacher's parts apply each time. Test hooks: `reader.pass()`,
-  `reader.times()`.
+  `reader.times()`. Each player's staff keeps its place on every time through (Janelle, 2026-12-03: "parts for player 1
+  need to stay in the same orientation ... not change positions above or below the other parts"): staves are drawn in
+  the score's order (level by level) on the 1st time; on a later time `drawOrder` gives each staff the 1st time's
+  place: the same part keeps its place, a changed part takes the place of the 1st time's part on the same instrument,
+  anything else fills a free place, then goes below. Only the drawing order changes (`renderTracks` keeps the order it
+  is given); `state.seen` stays in score order for everything else.
 - History of Parts (2026-10-16): it began as an instrument list and a level list, each with an eye,
   plus a speaker per instrument; Janelle dropped the instrument speakers as redundant, then the
   instrument list, because separate eyes forced every chosen instrument at every chosen level; then
