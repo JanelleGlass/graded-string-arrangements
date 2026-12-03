@@ -2106,12 +2106,28 @@ body.following .host-only { display: none !important; }
       t.shortName = name; t.name = name;
     });
   }
+  // The order the staves are drawn in, top to bottom. The score's own order (level by level), except on a later time
+  // through a repeat, where each staff keeps the 1st time's place (Janelle, 2026-12-03: "parts for player 1 need to
+  // stay in the same orientation ... not change positions above or below the other parts"): a part the 1st time had
+  // keeps its place; a changed part takes the place of the 1st time's part on the same instrument (a viola going from
+  // Easy Melody to Advanced Melody to Open Strings stays where the viola was); anything else fills a free place, then
+  // goes below. Everything else keeps state.seen in score order; only the drawing follows this.
+  function drawOrder(idx) {
+    if (!pass || !planReady || !plan[0] || partsHeld()) return idx;
+    const base = plan[0].seen, slots = base.map(() => null), left = [...idx];
+    const take = (s, k) => { slots[s] = left[k]; left.splice(k, 1); };
+    const piano = (ti) => !!ROWS[rowOf(ti)]?.piano;
+    base.forEach((ti, s) => { const k = left.indexOf(ti); if (k >= 0) take(s, k); });
+    base.forEach((ti, s) => { if (slots[s] != null) return; const k = left.findIndex(t => piano(t) === piano(ti) && (piano(t) || instOf(t) === instOf(ti))); if (k >= 0) take(s, k); });
+    base.forEach((ti, s) => { if (slots[s] == null && left.length) take(s, 0); });
+    return [...slots.filter(x => x != null), ...left];
+  }
   function renderParts() {
     $('loading').hidden = false;
     const idx = shownIndexes();
     labelStaves(idx);
     if (nameRoom.part || nameRoom.line || nameRoom.left) { nameRoom = { part: 0, line: 0 }; setSpacing(api.settings.display); api.updateSettings(); } // new names: measure afresh
-    api.renderTracks(idx.map(i => score.tracks[i]));
+    api.renderTracks(drawOrder(idx).map(i => score.tracks[i]));
   }
 
 
@@ -6014,7 +6030,7 @@ body.following .host-only { display: none !important; }
     $('sheet').scrollLeft = 0;
     applySize();
     labelStaves(shownIndexes());
-    api.renderScore(score, shownIndexes());
+    api.renderScore(score, drawOrder(shownIndexes()));
     playSpeed(state.tempo / SPEED_BASE);
     applyAudio();
     return true;
@@ -6174,7 +6190,7 @@ body.following .host-only { display: none !important; }
       drawStartMark();
     });
     labelStaves(shownIndexes());
-    api.renderScore(score, shownIndexes());
+    api.renderScore(score, drawOrder(shownIndexes()));
 
     loadSound();
   }
