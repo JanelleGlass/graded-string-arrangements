@@ -141,8 +141,8 @@ one goes missing.
 - No class code (Janelle: "is it necessary to have to type in a student code?"; she's fine with anyone on the same
   piece seeing it). Every song page is one room and joins it by itself 1.5 s after loading. While a teacher conducts
   that piece, a small "Follow" appears at the top of the music, left of Print ("Following", teal, once on; tap to
-  stop). Nothing follows unless it is tapped. The teacher signs in from the About box ("Teacher? Sign in to
-  conduct", with her violin-studio email and password, her studio app's account); signed in, "Conduct" is in the
+  stop). Nothing follows unless it is tapped. The teacher signs in from the About box ("Sign in to lead"; it said
+  "Teacher? Sign in to conduct" until Janelle, 2026-12-04, since duos sign in there too), with her violin-studio email and password, her studio app's account); signed in, "Conduct" is in the
   strip on her device only, and the box has "Start conducting" and "Sign out". The first version (same day) had a
   class code typed into a "Play together" box; its saved code is cleared.
 - Backend: her Supabase project `violin-studio` (wjzzdiuenlisxueaxqjq), Realtime only. `public.conduct_classes`
@@ -238,12 +238,20 @@ one goes missing.
   leader", "… waiting for …", or "Not connected: check the internet" (the room's channel status); a tap opens the duo
   box: "I lead" / "I follow" (a `swap` message on the site channel makes the other tablet take the other role; both
   reload) and Sign out. `/?duo` opens the duo sign-in; the teacher's box has "Duo logins" (list, make, New password,
-  Remove) and its sign-in has "Practising as a duo? Sign in here". The reader says "Tap to follow the leader" on its tap
+  Remove) and its sign-in ("Sign in to lead") has "Practising at home with a username? Sign in here". The reader says "Tap to follow the leader" on its tap
   card and "Duo practice: this tablet leads" on the About box's button. While following, a dropped connection doesn't
   stop the music (it keeps time by itself, as for a class), but the bar turns red. Checked 2026-11-19 with two separate
   headless browsers on the real project and a throwaway login (deleted after): sign-in, the follower going to the
   leader's song, playing together within about 150 ticks through a count-in, Pause, tempo, each its own part, offline
   and back without a reload, swapping. Two pages in one headless browser can't stand for two tablets there.
+- Groups on one duo login (Janelle, 2026-12-04: "make it work for groups"): any number of tablets, one leading. Each
+  tablet says it's there on the site channel every 2 s (`member`, with its role), so the leader's bar counts ("Duo ·
+  Leading · 3 tablets following") and "I follow" on the leader hands the lead to one follower (`swap` with `to`, the
+  follower heard most recently); "I lead" on a follower makes every other tablet follow. A tablet giving up the lead
+  leaves its room first (a "no longer conducting" beat), so the followers that don't reload take up the new leader at
+  once (they waited 25 s before). Two leaders (a second tablet signs in ticking "This tablet leads"): the one that
+  chose last leads, the other becomes a follower (`giveWay` sets its role and reloads). Test: `SCENARIO=group node
+  tests/together_sim.js http://localhost:8000 wifi` (three tablets, the fake Supabase).
 - A device following the teacher has no count-in or metronome of its own (`applyMetro`, `startFollowing`): its
   play-and-pause to wake the sound, with a count-in set, began the player's own count-in and left it stalled, its music
   barely moving (found 2026-11-19 with "On + count-in" as the first-visit setting). The Claude-preview test's
@@ -837,7 +845,10 @@ on iPhone and iPad), the site opens like an app. After one visit every song work
   2026-10-22): about two staff spaces of paper between one line's lowest notes or counts and the next
   line's bar numbers (before, about four under the counts), more where a long part name written sideways
   ("C Adv. bass line") needs it: the reader measures the names after drawing and, if two would touch,
-  draws again with just enough room.
+  draws again with just enough room. Only the latest drawing's names count (`livePieces`), never more room than the
+  longest name is tall, and a new size of the music measures afresh (Janelle, 2026-12-04: sometimes a huge gap between
+  the staves until Counting was switched off and on; a piece left over from an earlier drawing put a second copy of a
+  name beside it, which read as two names overlapping).
 - Hover (mouse) or tap (touch) explains the clef, each sharp or flat in the key signature, the time
   signature and dynamics.
 - Full screen: a button at the end of the bottom strip, shown only where the browser allows it (Android,

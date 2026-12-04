@@ -74,6 +74,9 @@
       else { sessionStorage.setItem(FOLLOW_KEY, '1'); sessionStorage.removeItem(CONDUCT_KEY); } } catch {}
   } else if (duo && home) tab.set(FOLLOW_KEY, duo.role === 'follow');
   let duoConn = 'connecting', duoOthers = 0; // the room's state, for the duo bar
+  // A duo login may have more than two tablets (Janelle, 2026-12-04): one leads, the rest follow. Each tablet says it is
+  // there on the site channel every BEAT_MS ('member'), so the leader can hand the lead to one of them.
+  const members = new Map(); // tabId -> { role, t }
 
   let sb = null, libLoading = null;
   let teacher = false;                // signed in as a teacher who may conduct
@@ -267,6 +270,9 @@
     const title = song ? document.title : null;
     site.send({ type: 'broadcast', event: 'here', payload: { song, title, from: tabId, since: conductSince() } });
   }
+  function sayMember() {
+    if (duo && site) site.send({ type: 'broadcast', event: 'member', payload: { from: tabId, role: duo.role } });
+  }
   async function startSite() {
     if (site) return;
     try { await client(); } catch { return; }
@@ -274,7 +280,17 @@
     await sb.realtime.setAuth().catch(() => {});
     const ch = sb.channel(duo ? `duo:${duo.room}:site` : `conduct:${TEST}__site`, { config: { private: true, broadcast: { self: false } } });
     // A duo swapped who leads, from the other tablet: take the other role, and open the page afresh in it.
-    ch.on('broadcast', { event: 'swap' }, ({ payload }) => { if (duo && payload && (payload.role === 'lead' || payload.role === 'follow')) setRole(payload.role, false); });
+    // With `to`, only that tablet takes it (the leader handing over to one of several followers).
+    ch.on('broadcast', { event: 'swap' }, ({ payload }) => {
+      if (!duo || !payload || (payload.role !== 'lead' && payload.role !== 'follow')) return;
+      if (payload.to && payload.to !== tabId) return;
+      setRole(payload.role, false);
+    });
+    ch.on('broadcast', { event: 'member' }, ({ payload }) => {
+      if (!duo || !payload || !payload.from || payload.from === tabId) return;
+      members.set(payload.from, { role: payload.role === 'lead' ? 'lead' : 'follow', t: Date.now() });
+      duoUi();
+    });
     ch.on('broadcast', { event: 'here' }, ({ payload }) => {
       if (!payload) return;
       const since = payload.since || 0;
@@ -295,11 +311,11 @@
       if (payload && payload.from && siteHost && siteHost.from && payload.from !== siteHost.from) return; // not the teacher it follows
       siteHost = null; if (!duo) tab.set(FOLLOW_KEY, false); siteChanged(); // a duo's follower waits for its leader
     });
-    ch.subscribe((status) => { if (status === 'SUBSCRIBED') sayHere(); });
+    ch.subscribe((status) => { if (status === 'SUBSCRIBED') { sayHere(); sayMember(); } });
     site = ch;
     clearInterval(siteTimer);
     siteTimer = setInterval(() => {
-      sayHere();
+      sayHere(); sayMember();
       if (siteHost && Date.now() - siteSeen > (tab.get(FOLLOW_KEY) ? SITE_FOLLOWED_GONE_MS : SITE_GONE_MS)) {
         siteHost = null;
         if (!duo) tab.set(FOLLOW_KEY, false);
@@ -321,6 +337,8 @@
   const giveWayCbs = [];
   function giveWay() {
     try { sessionStorage.removeItem(CONDUCT_KEY); } catch {}
+    // A duo has one leader: the tablet that chose to lead last keeps it, and this one follows from now on.
+    if (duo && duo.role === 'lead') { duo.role = 'follow'; saveDuo(); setTimeout(() => { if (current) { current.leave(); current = null; } location.reload(); }, 1500); }
     giveWayCbs.forEach((cb) => { try { cb(); } catch {} });
     if (home) homeUi();
   }
@@ -375,20 +393,31 @@
     const ok = duoConn === 'ok' || (home && !!site);
     let state = !ok && duoConn !== 'connecting' ? 'off' : 'on', words;
     if (!ok && duoConn !== 'connecting') words = 'Not connected: check the internet';
-    else if (lead) words = home ? 'Leading: open a song' : duoOthers ? 'Leading · the other tablet is following' : 'Leading · waiting for the other tablet';
+    else if (lead) {
+      const n = home ? followers().length : duoOthers;
+      words = home ? 'Leading: open a song' : n > 1 ? `Leading · ${n} tablets following` : n ? 'Leading · the other tablet is following' : 'Leading · waiting for a tablet to follow';
+    }
     else words = home && heard && siteHost.song ? 'Following · going to the leader’s song' : heard || duoOthers ? 'Following the leader' : 'Following · waiting for the leader';
-    if (words.startsWith('Leading ·') && !duoOthers) state = 'wait';
     if (words.includes('waiting')) state = 'wait';
     duoBar.dataset.state = state;
     duoBar.replaceChildren(el('span', { class: 'pt-duo-dot', 'aria-hidden': 'true' }), el('span', {}, 'Duo · ' + words));
     if (window.gsaKeepAwake) window.gsaKeepAwake('duo', true); // a duo practising: the screens stay on
   }
-  // This tablet takes a role; told: the other tablet takes the other one.
+  // The followers heard lately, the most recently heard first.
+  const followers = () => [...members].filter(([, m]) => m.role === 'follow' && Date.now() - m.t < SITE_GONE_MS).sort((a, b) => b[1].t - a[1].t).map(([id]) => id);
+  // This tablet takes a role. Told: "I lead" makes every other tablet follow; "I follow" hands the lead to one follower
+  // (with none heard, to whichever tablet hears it, as with two).
   function setRole(role, tell = true) {
     if (!duo || duo.role === role) return;
-    if (tell && site) site.send({ type: 'broadcast', event: 'swap', payload: { role: role === 'lead' ? 'follow' : 'lead' } });
+    if (tell && site) {
+      const to = role === 'follow' ? followers()[0] : undefined;
+      site.send({ type: 'broadcast', event: 'swap', payload: role === 'lead' ? { role: 'follow' } : { role: 'lead', ...(to ? { to } : {}) } });
+    }
     duo.role = role; saveDuo();
     try { sessionStorage.removeItem(CONDUCT_KEY); sessionStorage.removeItem(FOLLOW_KEY); } catch {}
+    // Say "no longer leading" now, while the page is alive (pagehide can be too late), so the tablets that keep following
+    // (with three or more) drop this one at once and take up the new leader.
+    if (current) { current.leave(); current = null; }
     setTimeout(() => location.reload(), tell ? 400 : 0); // opened afresh in the new role (the message goes out first)
   }
   // The gsa-duo function (Supabase): login for anyone, the rest for a signed-in teacher.
@@ -473,9 +502,9 @@
         const role = (r, label, sub) => el('button', { class: 'pt-btn' + (duo.role === r ? ' main' : ''), type: 'button', 'aria-pressed': String(duo.role === r),
           on: () => { if (duo.role !== r) { close(); setRole(r); } } }, label, el('br'), el('small', {}, sub));
         return show(...head('Duo practice'),
-          el('p', {}, 'Signed in as ' + duo.user + '. The leader picks the song and presses Play; the other tablet follows, each with its own part.'),
+          el('p', {}, 'Signed in as ' + duo.user + '. The leader picks the song and presses Play; every other tablet follows, each with its own part.'),
           el('div', { class: 'pt-roles' }, role('lead', 'I lead', 'pick the song, Play'), role('follow', 'I follow', 'my tablet follows')),
-          el('p', {}, 'Tap the other choice to swap: the other tablet swaps too.'),
+          el('p', {}, duo.role === 'lead' ? 'Tap I follow to hand the lead to another tablet.' : 'Tap I lead to take the lead: every other tablet follows.'),
           el('div', { class: 'pt-row' }, el('button', { class: 'pt-btn main', type: 'button', on: close }, 'OK'),
             el('button', { class: 'pt-btn', type: 'button', on: () => { duo = null; saveDuo(); try { sessionStorage.removeItem(CONDUCT_KEY); sessionStorage.removeItem(FOLLOW_KEY); } catch {} location.reload(); } }, 'Sign out')));
       }
@@ -509,12 +538,12 @@
         el('button', { class: 'pt-btn', type: 'button', on: () => teacherView() }, 'Back')));
       form.addEventListener('submit', (e) => { e.preventDefault(); busy(make, async () => { await duoCall({ action: 'create', username: user.value, password: pass.value }); await duoAdmin(); msg.textContent = ''; }); });
       const row = (d) => {
-        const reset = el('button', { class: 'pt-btn', type: 'button', on: (e) => { const p = prompt('New password for ' + d.username + ' (at least 6 characters). Both tablets will need to sign in again.'); if (p) busy(e.currentTarget, async () => { await duoCall({ action: 'reset', username: d.username, password: p }); msg.textContent = 'New password set for ' + d.username + '.'; }); } }, 'New password');
+        const reset = el('button', { class: 'pt-btn', type: 'button', on: (e) => { const p = prompt('New password for ' + d.username + ' (at least 6 characters). Every tablet will need to sign in again.'); if (p) busy(e.currentTarget, async () => { await duoCall({ action: 'reset', username: d.username, password: p }); msg.textContent = 'New password set for ' + d.username + '.'; }); } }, 'New password');
         const remove = el('button', { class: 'pt-btn', type: 'button', on: (e) => { if (confirm('Remove the duo login ' + d.username + '? Its tablets stop connecting.')) busy(e.currentTarget, async () => { await duoCall({ action: 'remove', username: d.username }); await duoAdmin(); }); } }, 'Remove');
         return el('li', {}, el('b', {}, d.username), reset, remove);
       };
       show(...head('Duo logins'),
-        el('p', {}, 'Make a username and password for two people practising together at home, and send it to them with this link: ' + new URL('?duo', root).href + ' . They sign in once on each tablet; one leads, one follows.'),
+        el('p', {}, 'Make a username and password for people practising together at home (two or more tablets), and send it to them with this link: ' + new URL('?duo', root).href + ' . They sign in once on each tablet; one leads, the others follow.'),
         list.length ? el('ul', { class: 'pt-list' }, ...list.map(row)) : el('p', {}, 'No duo logins yet.'),
         form);
     }
@@ -550,9 +579,9 @@
           teacherView();
         });
       });
-      show(...head('Conduct the class'),
-        el('p', {}, 'Sign in with your studio account (the same email and password). Students don’t sign in: a Follow button appears at the top of their music while you conduct this piece.'),
-        form, el('div', { class: 'pt-row' }, el('button', { class: 'pt-btn', type: 'button', on: () => duoView() }, 'Practising as a duo? Sign in here')));
+      show(...head('Sign in to lead'),
+        el('p', {}, 'Teachers: sign in with your studio account (the same email and password). Students don’t sign in: a Follow button appears at the top of their music while you conduct this piece.'),
+        form, el('div', { class: 'pt-row' }, el('button', { class: 'pt-btn', type: 'button', on: () => duoView() }, 'Practising at home with a username? Sign in here')));
     }
 
     if (duo || opts.duo) return duoView();
