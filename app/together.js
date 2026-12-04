@@ -418,7 +418,7 @@
     // Say "no longer leading" now, while the page is alive (pagehide can be too late), so the tablets that keep following
     // (with three or more) drop this one at once and take up the new leader.
     if (current) { current.leave(); current = null; }
-    setTimeout(() => location.reload(), tell ? 400 : 0); // opened afresh in the new role (the message goes out first)
+    setTimeout(() => location.reload(), 400); // opened afresh in the new role, once its messages (the swap, "no longer leading") are out
   }
   // The gsa-duo function (Supabase): login for anyone, the rest for a signed-in teacher.
   async function duoCall(body) {

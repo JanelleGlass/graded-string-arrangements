@@ -224,6 +224,7 @@ async function group(browser) {
     const st = await Promise.all(all.map((d) => d.page.evaluate(STATE)));
     const L = st[all.indexOf(lead)];
     for (const d of fol) { const s = st[all.indexOf(d)]; check(L.playing && s.playing && Math.abs(L.at - s.at) < 960, `${what}: ${d.name} plays with leader ${lead.name} (${Math.round(s.at)} vs ${Math.round(L.at)}, playing ${s.playing}/${L.playing}, following ${s.following}, synced ${s.synced})`); }
+    if (process.env.DEBUG) for (const d of fol) console.log('  ', d.name, JSON.stringify(await d.page.evaluate(() => { const c = reader.conductor; return { host: c.hostPeer, ver: c.seenVer, peers: (c.peers || []).map((p) => [p.peer, p.presence && p.presence.conducting, p.presence && p.presence.since]) }; })), 'leader me', await lead.page.evaluate(() => reader.conductor.me || reader.conductor.selfPeer));
     await lead.page.click('#play');
     await new Promise((r) => setTimeout(r, 1500));
   };
