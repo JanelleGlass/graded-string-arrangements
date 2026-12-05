@@ -11,6 +11,7 @@
 // what was sent meanwhile is lost). SEED=2 gives other freezes; SONG=<slug> another song (default the-first-noel).
 // ALPHATAB_JS=<file> serves alphaTab from a local copy (see CLAUDE.md); TRACE=<file> writes every sample there.
 // SCENARIO=two: the teacher signed in on two iPads instead (see twoTeachers below).
+// SCENARIO=group: one duo login on three tablets (see group below).
 // On good Wi-Fi and the hotspot a student keeps within a quarter of a beat, apart from the second or two it takes to
 // join; on the bad connection a student whose own connection dropped catches up within about a second of it coming back.
 const { chromium } = require('playwright');
@@ -191,9 +192,78 @@ async function twoTeachers(browser) {
   for (const [p, v] of Object.entries(byPhase)) console.log(`${p}: devices conducting ${[...v.hosts].join('/')}; teacher's music moving ${v.moving} of ${v.n} samples; student stopped ${v.stuck}, over a beat off ${v.far}, jumps ${v.jumps}`);
 }
 
+// SCENARIO=group: one duo login signed in on three tablets (Janelle, 2026-12-04: "make it work for groups"). One leads,
+// two follow and keep up; "I follow" on the leader hands the lead to exactly one tablet; "I lead" on a follower makes
+// every other tablet follow; a second tablet that signs in as leader takes over and the old leader follows.
+async function group(browser) {
+  const duo = (role) => new Function(`if (!sessionStorage.getItem('sim-duo')) { sessionStorage.setItem('sim-duo', '1');
+    localStorage.setItem('gsa-duo', JSON.stringify({ user: 'test-group', room: '${'0'.repeat(31)}1', role: '${role}' })); }`);
+  const A = await device(browser, 'A', false, duo('lead'));
+  const B = await device(browser, 'B', false, duo('follow'));
+  const C = await device(browser, 'C', false, duo('follow'));
+  const all = [A, B, C];
+  // A tablet that reloads leaves its channels (the fake server would otherwise keep its old presence).
+  for (const d of all) d.page.on('framenavigated', (f) => { if (f === d.page.mainFrame()) for (const [name, m] of channels) if (m.delete(d)) for (const [o] of m) deliver(o, { op: 'sync', ch: name, state: syncState(name) }, now()); });
+  let fails = 0;
+  const check = (ok, what) => { console.log((ok ? 'ok    ' : 'FAIL  ') + what); if (!ok) fails++; };
+  const roles = () => Promise.all(all.map((d) => d.page.evaluate(() => JSON.parse(localStorage.getItem('gsa-duo')).role)));
+  const bar = (d) => d.page.evaluate(() => (document.querySelector('.pt-duo') || {}).textContent || '');
+  // Ready: the page has its room and has taken its role (a follower's Play is greyed out while it follows).
+  const ready = (d) => d.page.waitForFunction(() => window.reader && reader.conductor.room && (reader.conductor.hosting || (reader.conductor.following && reader.conductor.synced)), null, { timeout: 60000 });
+  const settle = async () => {
+    await new Promise((r) => setTimeout(r, 2500));
+    await Promise.all(all.map((d) => ready(d).catch(async () => console.log(d.name, 'not ready', d.page.url(), await d.page.evaluate(() => ({ room: !!(window.reader && reader.conductor.room), play: document.getElementById('play') && document.getElementById('play').disabled, duo: localStorage.getItem('gsa-duo') })).catch((e) => e.message)))));
+    await new Promise((r) => setTimeout(r, 5000));
+  };
+  const playTogether = async (what) => {
+    const lead = all[(await roles()).indexOf('lead')];
+    const fol = all.filter((d) => d !== lead);
+    await Promise.all(fol.map((d) => d.page.waitForFunction(() => reader.conductor.following && reader.conductor.synced, null, { timeout: 30000 }).catch(() => {})));
+    await lead.page.click('#play');
+    await new Promise((r) => setTimeout(r, 5000));
+    const st = await Promise.all(all.map((d) => d.page.evaluate(STATE)));
+    const L = st[all.indexOf(lead)];
+    for (const d of fol) { const s = st[all.indexOf(d)]; check(L.playing && s.playing && Math.abs(L.at - s.at) < 960, `${what}: ${d.name} plays with leader ${lead.name} (${Math.round(s.at)} vs ${Math.round(L.at)}, playing ${s.playing}/${L.playing}, following ${s.following}, synced ${s.synced})`); }
+    if (process.env.DEBUG) for (const d of fol) console.log('  ', d.name, JSON.stringify(await d.page.evaluate(() => { const c = reader.conductor; return { host: c.hostPeer, ver: c.seenVer, peers: (c.peers || []).map((p) => [p.peer, p.presence && p.presence.conducting, p.presence && p.presence.since]) }; })), 'leader me', await lead.page.evaluate(() => reader.conductor.me || reader.conductor.selfPeer));
+    await lead.page.click('#play');
+    await new Promise((r) => setTimeout(r, 1500));
+  };
+  const choose = async (d, label) => {
+    await d.page.click('.pt-duo');
+    await d.page.locator('.pt-roles button', { hasText: label }).click();
+  };
+  await new Promise((r) => setTimeout(r, 6000));
+  check((await bar(A)).includes('2 tablets following'), `leader's bar: "${await bar(A)}"`);
+  check((await bar(B)).includes('Following the leader'), `follower's bar: "${await bar(B)}"`);
+  await playTogether('one leader, two followers');
+
+  await choose(A, 'I follow'); await settle();
+  let r = await roles();
+  check(r.filter((x) => x === 'lead').length === 1 && r[0] === 'follow', `"I follow" on A hands the lead to one tablet: ${r.join(', ')}`);
+  await playTogether('after the hand-over');
+
+  const f = all[r.indexOf('follow', 1) > 0 ? r.indexOf('follow', 1) : 0];
+  await choose(f, 'I lead'); await settle();
+  r = await roles();
+  check(r.filter((x) => x === 'lead').length === 1 && r[all.indexOf(f)] === 'lead', `"I lead" on ${f.name}: ${r.join(', ')}`);
+  await playTogether('after "I lead"');
+
+  // Another tablet signs in as leader (ticks "This tablet leads"): it takes over, the old leader follows.
+  const g = all[r.indexOf('follow')], old = all[r.indexOf('lead')];
+  await g.page.evaluate(() => { const d = JSON.parse(localStorage.getItem('gsa-duo')); d.role = 'lead'; localStorage.setItem('gsa-duo', JSON.stringify(d)); sessionStorage.removeItem('gsa-follow'); sessionStorage.removeItem('gsa-conduct'); location.reload(); });
+  await settle(); await new Promise((r) => setTimeout(r, 3000)); await settle();
+  r = await roles();
+  check(r.filter((x) => x === 'lead').length === 1 && r[all.indexOf(g)] === 'lead' && r[all.indexOf(old)] === 'follow', `${g.name} signs in leading, ${old.name} gives way: ${r.join(', ')}`);
+  await playTogether('after a second leader signs in');
+  console.log(log.sort((x, y) => parseFloat(x) - parseFloat(y)).join('\n'));
+  console.log(fails ? `${fails} FAILED` : 'all passed');
+  return fails;
+}
+
 (async () => {
   const browser = await chromium.launch();
   if (process.env.SCENARIO === 'two') { await twoTeachers(browser); await browser.close(); process.exit(0); }
+  if (process.env.SCENARIO === 'group') { const f = await group(browser); await browser.close(); process.exit(f ? 1 : 0); }
   const T = await device(browser, 'teacher', true);
   const S1 = await device(browser, 'student1', false);
   const S2 = await device(browser, 'student2', false);
