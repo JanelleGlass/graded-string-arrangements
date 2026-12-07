@@ -252,6 +252,21 @@ one goes missing.
   once (they waited 25 s before). Two leaders (a second tablet signs in ticking "This tablet leads"): the one that
   chose last leads, the other becomes a follower (`giveWay` sets its role and reloads). Test: `SCENARIO=group node
   tests/together_sim.js http://localhost:8000 wifi` (three tablets, the fake Supabase).
+- When the sound stops by itself (Janelle's group class, 2026-12-07: "everything else on the page froze but all the
+  notation was just lurching back and forth from side to side", and her iPad's music stopped; everyone closed every app).
+  The logs showed one teacher device, good Wi-Fi, nothing odd on the network. An iPad can stop a page's sound partway
+  (a notification, another app, a Bluetooth speaker dropping out); the player then reports no more positions but still
+  counts as playing, so the line ran on and slid back to where the sound stopped, again and again, and every follower
+  was pulled back to that spot every ~3 s, for good (reproduced: `SCENARIO=class STALL=teacher`). Now (`stallWatch`,
+  `soundStopped`): with no new position for 0.7 s while playing, the reader asks the sound to start again; after
+  `STALL_MS` (2.5 s) it pauses there, for everyone when it conducts ("The sound stopped on this device. Press Play to go
+  on."; Play wakes the sound). A follower whose own sound stopped pauses and shows its tap card (`needTap`: commands
+  ignored until the tap; then the teacher's next report catches it up). A follower also holds still when the teacher's
+  reports say "moving" but her place hasn't moved for 1.2 s (`hostMove`), instead of being pulled back to it. Positions
+  from a jump (`isSeek`) don't count as sound. Not known: what stopped her iPad's sound that night.
+  Test: `SCENARIO=class SONG=silent-night STALL=teacher|student2 [STALL_HARD=1] node tests/together_sim.js
+  http://localhost:8000 wifi` (one long line, ball and class locks on, three students and a fourth device coming and
+  going; STALL_HARD: the sound won't restart without a tap; THROTTLE=6 for a slow iPad).
 - A device following the teacher has no count-in or metronome of its own (`applyMetro`, `startFollowing`): its
   play-and-pause to wake the sound, with a count-in set, began the player's own count-in and left it stalled, its music
   barely moving (found 2026-11-19 with "On + count-in" as the first-visit setting). The Claude-preview test's
