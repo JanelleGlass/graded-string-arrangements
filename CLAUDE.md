@@ -746,6 +746,11 @@ on iPhone and iPad), the site opens like an app. After one visit every song work
 - Metronome is one button that cycles Off → On → On with count-in → Count-in only. A first visit starts on "On +
   count-in" (Janelle, 2026-11-19; it started Off). A device following the teacher never clicks, whatever its own
   button says (Janelle chose "stay silent", 2026-11-19): only the teacher's device sounds.
+  A pause during the count-in leaves alphaTab's player inside its count-in, and Play with the count-in then off never
+  moved again (found 2026-12-08, in the duet Look ahead test, which had been passing on music standing still): so
+  `countInWrap` wraps `api.play` / `api.playPause` and, when the last pause came inside a count-in (`ciPending`,
+  `ciStuck`) and no count-in is set now, makes the playback afresh (`loadMidiForScore`, keeping the place and the loop)
+  before playing.
 - Flashing beat (Janelle, 2026-12-03: "a flashing metronome rim around the screen that can be turned on or off"; her
   choices: the switch in the Tempo box, so the strip doesn't widen, and it flashes whenever it's on): a tick box under
   the tempo slider, "Flash the beat around the screen", off unless ticked, kept as last left (`rim`). A band round the

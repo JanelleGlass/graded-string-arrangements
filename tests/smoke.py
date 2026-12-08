@@ -1003,14 +1003,17 @@ async def duet_checks(browser, base):
         await pg.click('#g-ahead')
     while (await pg.text_content('#g-metro .now')) != 'Off':
         await pg.click('#g-metro')
+    # (The music was paused above inside its count-in, and the count-in is now off: Play must still move. It didn't
+    # until 2026-12-08, and this check passed on music standing still.)
     await pg.click('#restart'); await pg.click('#play')
-    problems, samples = [], 0
+    problems, samples, heard = [], 0, []
     for ms in (1500, 1200, 1500):
         await pg.wait_for_timeout(ms)
         st = await pg.evaluate(DUET_LOOK_JS)
         if not st:
             problems.append('no cover'); continue
         samples += 1
+        heard.append(st['t'])
         mine = [b for b in st['beats'] if b['part'] == 0 and abs(b['tick'] - st['H']) > 40]
         other = [b for b in st['beats'] if b['part'] == 1]
         if any(b['covered'] != (b['tick'] <= st['H']) for b in mine):
@@ -1018,6 +1021,8 @@ async def duet_checks(browser, base):
         if any(b['covered'] for b in other):
             problems.append(f"Part 2's notes covered at {round(st['t'])}")
     await pg.click('#play')
+    if len(heard) > 1 and heard[-1] - heard[0] < 960:
+        problems.append(f'the music hardly moved (ticks {[round(t) for t in heard]})')
     ck(not problems and samples == 3, f"Look ahead hides Part 1's notes as they come and never Part 2's ({samples} checks{': ' + '; '.join(problems) if problems else ''})")
     while (await pg.get_attribute('#g-ahead', 'aria-label') or '').find('Off') < 0 and 'level' in (await pg.get_attribute('#g-ahead', 'aria-label') or ''):
         await pg.click('#g-ahead')

@@ -2848,6 +2848,29 @@ body.following .host-only { display: none !important; }
   // tap card; a tap wakes the sound and the teacher's next report brings it to where she is.
   // (var: the player's events, set up in boot(), use posSeen.)
   var posSeen = 0, posLastTick = -1;
+  // A pause during the count-in leaves alphaTab's player inside its count-in, and Play with the count-in then off never
+  // moved again (found 2026-12-08: Pause in the count-in, metronome to Off, Play; the teacher's metronome going off has
+  // the same effect on a following device). So Play then makes the playback afresh first (countInWrap, in boot()).
+  var ciPending = false, ciStuck = false;
+  function countInWrap() {
+    for (const name of ['play', 'playPause']) {
+      const orig = api[name].bind(api);
+      api[name] = () => {
+        if (!playing) {
+          if (ciStuck && !(api.countInVolume > 0)) {
+            const t = api.tickPosition, r = api.playbackRange;
+            try { api.loadMidiForScore(); } catch {}
+            if (r) api.playbackRange = r;
+            api.tickPosition = t;
+            applyAudio();
+          }
+          ciStuck = false;
+          ciPending = api.countInVolume > 0;
+        }
+        return orig();
+      };
+    }
+  }
   const STALL_MS = 2500;
   let stallBeat = 0;
   function stallWatch() {
@@ -6281,6 +6304,7 @@ body.following .host-only { display: none !important; }
 
     api = new alphaTab.AlphaTabApi($('sheet'), s);
     api.customScrollHandler = scroller;
+    countInWrap();
     holdPictureForSound();
     window.reader = { api, get score() { return score; }, conductor, seen: () => [...state.seen], partKey, pass: () => pass, times: () => repTimes(), xmap: () => xmap, line: () => lineState, at: () => playedTick(performance.now()), lag: reportLag, newScore,
       // The parts on the page and the parts that play, from outside (the sight-reading page's "I play" in a duet).
@@ -6329,7 +6353,7 @@ body.following .host-only { display: none !important; }
     api.activeBeatsChanged.on((e) => { activeBeats = e.activeBeats || []; trackNotes(); });
     api.playerPositionChanged.on((e) => {
       // The sound is going (a jump to another place doesn't say so: a stalled player reports those too).
-      if (!e.isSeek && e.currentTick !== posLastTick) posSeen = performance.now();
+      if (!e.isSeek && e.currentTick !== posLastTick) { posSeen = performance.now(); ciPending = false; }
       posLastTick = e.currentTick;
       pos = { tick: e.currentTick, at: performance.now(), bpm: e.modifiedTempo || BASE_TEMPO * tempoScale * api.playbackSpeed }; });
     api.midiLoad.on((midi) => {
@@ -6381,6 +6405,7 @@ body.following .host-only { display: none !important; }
     api.playerStateChanged.on((e) => {
       const was = playing;
       playing = e.state === 1;
+      if (!playing && was && ciPending) ciStuck = true; // paused inside the count-in (countInWrap)
       setPlaying(playing);
       keepAwake();
       // The first note reaches the speaker a moment after Play: until then the music waits (pos.at is that moment).
