@@ -714,7 +714,7 @@ body.following .host-only { display: none !important; }
           <div><dt>Time</dt><dd>6/8</dd></div>
           <div><dt>Length</dt><dd>17 bars</dd></div>
         </dl>
-        <p class="lede">Four levels for violin, viola, cello and bass, each with a melody, an inner part and a bass line. Pick your part, choose who plays along, and follow the music as it plays.</p>
+        <p class="lede">Four levels for violin, viola, cello and bass, each with a melody, an inner part and a bass line, plus a concert part for violin and viola, and a piano part. Pick your part, choose who plays along, and follow the music as it plays.</p>
         <p class="info-teach" id="teachLine" hidden><button class="link" id="teachBtn" type="button">Teacher? Conduct your class</button></p>
       </div>
     </div>
@@ -744,7 +744,7 @@ body.following .host-only { display: none !important; }
     <div class="loading" id="loading">Setting out the music…</div>
   </div>
 
-  <p class="foot">Playback is synthesized, so treat it as a guide for notes and timing rather than a model for tone. The string sounds come from the GeneralUser GS sound bank by S. Christian Collins, and the music is drawn and played with alphaTab (alphatab.net). The bass sounds an octave below where it is written, as on a real double bass.</p>
+  <p class="foot">Playback is synthesized, so treat it as a guide for notes and timing rather than a model for tone. The string and piano sounds come from the GeneralUser GS sound bank by S. Christian Collins, and the music is drawn and played with alphaTab (alphatab.net). The bass sounds an octave below where it is written, as on a real double bass.</p>
   </main>
   </div>
 </div>
@@ -828,12 +828,12 @@ body.following .host-only { display: none !important; }
 <script>
 (() => {
   // ---- Song setup. Each new song gets its own page with these four values changed. ----
-  const SCORE_URL = 'what-child-is-this.xml?v=919f623d51';
+  const SCORE_URL = 'what-child-is-this.xml?v=08daf2c0a8';
   const FONT_URL = '../../assets/font/Bravura.woff2?v=181e0e7c48';
   // String sounds: GeneralUser GS cut down to the violin, viola, cello, bass and pizzicato presets, as base64 text.
   const SOUNDFONT_URL = '../../assets/soundfont/strings-generaluser-sf2.b64.txt?v=bcdca70e5f';
   // A song with a Piano part also loads GeneralUser GS's Grand Piano, added to the strings ('' = no piano).
-  const PIANO_SOUNDFONT_URL = '';
+  const PIANO_SOUNDFONT_URL = '../../assets/soundfont/piano-generaluser-sf2.b64.txt?v=c458e89326';
   const PDF_URL = ''; // Paste the Payhip product link here when it exists.
   // Look ahead (notes vanish a little before they sound): only the sight-reading page has it (tools/build_site.py).
   const LOOK_AHEAD = false;
