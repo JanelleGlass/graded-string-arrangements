@@ -2531,6 +2531,8 @@ body.following .host-only { display: none !important; }
 
   $('play').addEventListener('click', () => {
     if (!api || conductor.following) return;
+    // A tap is when a phone or iPad lets the sound start again (after it stopped by itself: soundStopped, below).
+    { const ctx = audioCtx(); if (ctx && ctx.state !== 'running' && !playing) ctx.resume().catch(() => {}); }
     if (cancelLoopGap()) return;
     if (tagging && playing) { if (conductor.hosting) conductPlayPause(); else api.pause(); endTag(); return; } // pausing ends the ending
     if (conductor.hosting) { conductPlayPause(); return; }
@@ -2650,6 +2652,19 @@ body.following .host-only { display: none !important; }
   // Follower: apply a command from the host.
   function applyCommand(cmd, late) {
     if (!conductor.following) return;
+    // This device's own sound stopped (soundStopped): nothing moves its music until a tap wakes the sound.
+    if (conductor.needTap) return;
+    // The teacher's music says it moves, but her place hasn't moved since her last report: her sound stopped (an
+    // older page, or before her own device notices). Hold still there rather than be pulled back to it again and again.
+    if (cmd.type === 'pos' && cmd.st === 'moving') {
+      const prev = conductor.hostMove;
+      conductor.hostMove = { h: cmd.h, tick: cmd.tick };
+      const span = prev ? cmd.h - prev.h : 0;
+      if (span > 1200 && Math.abs(cmd.tick - prev.tick) < 0.2 * span * ticksPerMs(cmd.speed || 1, cmd.tick)) {
+        conductor.hostMove = prev; // measure from where it stopped
+        cmd = Object.assign({}, cmd, { st: 'still' });
+      }
+    } else conductor.hostMove = null;
     // The teacher's repeat counts here too, and which time through she is on (this device's own tabs choose the
     // parts). While her music moves, only when this device is near her place: at the top of the song each goes round
     // by itself, so a report from just before (or after) her turn doesn't switch it early.
@@ -2813,8 +2828,85 @@ body.following .host-only { display: none !important; }
   }
   document.addEventListener('pointerdown', () => {
     if (!$('wakeCard') || $('wakeCard').hidden) return;
-    wakeAudio().then(() => { const last = hostLast(); if (conductor.following && conductor.synced && last) applyCommand(last, true); });
+    const stalled = conductor.needTap;
+    conductor.needTap = false;
+    wakeAudio().then(() => {
+      // Its own sound had stopped (below): the teacher's next report brings it to where she is now.
+      if (stalled) { wakeCard(false); conductor.seenVer = -1; return; }
+      const last = hostLast(); if (conductor.following && conductor.synced && last) applyCommand(last, true);
+    });
   }, true);
+
+  // ---- When the sound stops by itself (Janelle's group class, 2026-12-07) ----
+  // An iPad can stop a page's sound partway through a piece (a notification, another app taking the sound, a Bluetooth
+  // speaker dropping out). The player then reports no more positions, yet still counts as playing: the line ran on and
+  // slid back to where the sound had stopped, again and again, and every device following was pulled back to that spot
+  // every few seconds ("the notation was just lurching back and forth from side to side", the page's buttons
+  // unanswered), until every app was closed. Now, when no position has come for a while, the sound is asked to start
+  // again; if it hasn't after STALL_MS, the music pauses where it stopped (for everyone, when this device conducts) and
+  // a toast says to press Play, which wakes the sound. A following device whose own sound stopped pauses and shows its
+  // tap card; a tap wakes the sound and the teacher's next report brings it to where she is.
+  // (var: the player's events, set up in boot(), use posSeen.)
+  var posSeen = 0, posLastTick = -1;
+  // A pause during the count-in leaves alphaTab's player inside its count-in, and Play with the count-in then off never
+  // moved again (found 2026-12-08: Pause in the count-in, metronome to Off, Play; the teacher's metronome going off has
+  // the same effect on a following device). So Play then makes the playback afresh first (countInWrap, in boot()).
+  var ciPending = false, ciStuck = false;
+  function countInWrap() {
+    for (const name of ['play', 'playPause']) {
+      const orig = api[name].bind(api);
+      api[name] = () => {
+        if (!playing) {
+          if (ciStuck && !(api.countInVolume > 0)) {
+            const t = api.tickPosition, r = api.playbackRange;
+            try { api.loadMidiForScore(); } catch {}
+            if (r) api.playbackRange = r;
+            api.tickPosition = t;
+            applyAudio();
+          }
+          ciStuck = false;
+          ciPending = api.countInVolume > 0;
+        }
+        return orig();
+      };
+    }
+  }
+  const STALL_MS = 2500;
+  let stallBeat = 0;
+  function stallWatch() {
+    const now = performance.now(), late = now - stallBeat > 1200; // this check itself came late: the page was busy
+    stallBeat = now;
+    if (!api || !soundReady || !playing || counting || document.hidden || late) { posSeen = now; return; }
+    const quiet = now - Math.max(posSeen, heardAt);
+    if (quiet < 700) return;
+    const ctx = audioCtx(), asleep = !!ctx && ctx.state !== 'running';
+    if (asleep) ctx.resume().catch(() => {});
+    // A following device only when its sound itself was stopped: on a very poor connection its player can sit still a
+    // moment with the sound running (simulated bad connection), and the teacher's reports already bring it back.
+    if (quiet >= STALL_MS && (asleep || !conductor.following)) soundStopped();
+  }
+  setInterval(stallWatch, 400);
+  function soundStopped() {
+    posSeen = performance.now();
+    const tick = Math.max(0, Math.round(pos.tick || api.tickPosition || 0));
+    clearTimers();
+    if (loopGap) { clearTimeout(loopGap); loopGap = 0; }
+    if (tagging) endTag();
+    api.pause(); api.tickPosition = tick; markTick = tick;
+    if (conductor.following) {
+      conductor.needTap = true; conductor.seenVer = -1;
+      wakeCard(true);
+      return;
+    } else {
+      if (conductor.hosting) conductSend({ type: 'pause', tick });
+      toast('The sound stopped on this device. Press Play to go on.', 6000);
+    }
+    // The player itself may not answer (its sound is what stopped): don't leave the page thinking it plays.
+    setTimeout(() => {
+      if (!playing || performance.now() - posSeen < 900) return;
+      playing = false; setPlaying(false); endCountIn(); drawStartMark();
+    }, 900);
+  }
   // The website: a device that followed the teacher here from another page follows again by itself, once its player
   // is ready (before that, a start from the teacher can't be kept).
   function autoFollow() {
@@ -2823,7 +2915,7 @@ body.following .host-only { display: none !important; }
   }
   function startFollowing(auto) {
     if (!conductor.room || !conductor.hostPeer) return;
-    conductor.following = true;
+    conductor.following = true; conductor.needTap = false; conductor.hostMove = null;
     conductor.offset = 0; conductor.bestRtt = Infinity; conductor.pongs = 0; conductor.synced = false; conductor.pings.clear(); conductor.seenVer = -1;
     // Sound stays on the conductor's device only.
     // No clicks and no count-in of its own: the play-and-pause below (to wake the sound) with a count-in set began the
@@ -2848,7 +2940,7 @@ body.following .host-only { display: none !important; }
     if (auto) { const ctx = audioCtx(); if (ctx && ctx.state !== 'running') wakeCard(true); }
   }
   function stopFollowing() {
-    conductor.following = false;
+    conductor.following = false; conductor.needTap = false;
     clearTimers(); clearInterval(conductor.pingTimer);
     if (playing) api.pause();
     api.masterVolume = conductor.volume || 1;
@@ -6212,6 +6304,7 @@ body.following .host-only { display: none !important; }
 
     api = new alphaTab.AlphaTabApi($('sheet'), s);
     api.customScrollHandler = scroller;
+    countInWrap();
     holdPictureForSound();
     window.reader = { api, get score() { return score; }, conductor, seen: () => [...state.seen], partKey, pass: () => pass, times: () => repTimes(), xmap: () => xmap, line: () => lineState, at: () => playedTick(performance.now()), lag: reportLag, newScore,
       // The parts on the page and the parts that play, from outside (the sight-reading page's "I play" in a duet).
@@ -6258,7 +6351,11 @@ body.following .host-only { display: none !important; }
     api.renderer.renderFinished.on((r) => { if (livePieces && r) livePieces.add(r.id); });
     api.soundFontLoaded.on(() => { if (soundReady) { $('play').disabled = false; setPlaying(playing); } });
     api.activeBeatsChanged.on((e) => { activeBeats = e.activeBeats || []; trackNotes(); });
-    api.playerPositionChanged.on((e) => { pos = { tick: e.currentTick, at: performance.now(), bpm: e.modifiedTempo || BASE_TEMPO * tempoScale * api.playbackSpeed }; });
+    api.playerPositionChanged.on((e) => {
+      // The sound is going (a jump to another place doesn't say so: a stalled player reports those too).
+      if (!e.isSeek && e.currentTick !== posLastTick) { posSeen = performance.now(); ciPending = false; }
+      posLastTick = e.currentTick;
+      pos = { tick: e.currentTick, at: performance.now(), bpm: e.modifiedTempo || BASE_TEMPO * tempoScale * api.playbackSpeed }; });
     api.midiLoad.on((midi) => {
       const T = alphaTab.midi.MidiEventType;
       const ts = pickupExtra && midi.events.find(e => e.type === T.TimeSignature && e.tick === 0);
@@ -6308,6 +6405,7 @@ body.following .host-only { display: none !important; }
     api.playerStateChanged.on((e) => {
       const was = playing;
       playing = e.state === 1;
+      if (!playing && was && ciPending) ciStuck = true; // paused inside the count-in (countInWrap)
       setPlaying(playing);
       keepAwake();
       // The first note reaches the speaker a moment after Play: until then the music waits (pos.at is that moment).

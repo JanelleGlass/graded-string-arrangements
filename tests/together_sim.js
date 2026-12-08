@@ -12,6 +12,7 @@
 // ALPHATAB_JS=<file> serves alphaTab from a local copy (see CLAUDE.md); TRACE=<file> writes every sample there.
 // SCENARIO=two: the teacher signed in on two iPads instead (see twoTeachers below).
 // SCENARIO=group: one duo login on three tablets (see group below).
+// SCENARIO=class: a group class whose teacher's (or a student's) sound stops partway (see classScenario below).
 // On good Wi-Fi and the hotspot a student keeps within a quarter of a beat, apart from the second or two it takes to
 // join; on the bad connection a student whose own connection dropped catches up within about a second of it coming back.
 const { chromium } = require('playwright');
@@ -108,6 +109,7 @@ async function device(browser, name, teacher, init) {
     }
   }, end + 50);
   page.on('pageerror', (e) => log.push(`${at()} ${name} error: ${e.message}`));
+  page.on('console', (m) => { if (/^sim:/.test(m.text())) log.push(`${at()} ${name} ${m.text().slice(4)}`); });
   await page.goto(`${BASE}/songs/${SONG}/${teacher ? '?teacher' : ''}`);
   await page.waitForFunction(() => !document.getElementById('play').disabled, null, { timeout: 120000 });
   await page.waitForTimeout(500);
@@ -116,7 +118,7 @@ async function device(browser, name, teacher, init) {
 
 const STATE = `(() => { const c = reader.conductor; return { at: reader.at(), playing: reader.api.playerState === 1,
   following: c.following, synced: c.synced, host: !!c.hostPeer, hosting: c.hosting, fixes: c.fixes || 0, followers: c.followers, speed: reader.api.playbackSpeed,
-  keen: !!(c.site && c.site.wantsFollow()), ver: c.seenVer, sent: c.sentVer, origin: performance.timeOrigin, offx: c.offset, loop: !!reader.api.playbackRange, off: Math.round(c.offset), rtt: Math.round(c.bestRtt) }; })()`;
+  keen: !!(c.site && c.site.wantsFollow()), ver: c.seenVer, sent: c.sentVer, origin: performance.timeOrigin, offx: c.offset, loop: !!reader.api.playbackRange, needTap: !!c.needTap, off: Math.round(c.offset), rtt: Math.round(c.bestRtt) }; })()`;
 
 async function follow(S) {
   await S.page.waitForSelector('#g-follow:not([hidden])', { timeout: 30000 });
@@ -260,10 +262,78 @@ async function group(browser) {
   return fails;
 }
 
+// SCENARIO=class: Janelle's group class of 2026-12-07 ("everything else on the page froze but all the notation was just
+// lurching back and forth from side to side", and the music stopped): one long line, the bouncing ball on, the class
+// settings holding the parts, what's on the notes and the ball; three students follow, and a fourth device on a poor
+// connection keeps leaving and coming back (the logs showed one reconnecting 13 times in 10 minutes). THROTTLE=4 slows
+// every device's processor that many times (an older iPad). It reports, per device, how many times the music was drawn,
+// how long the page was too busy to answer a tap, and how often the line slid backwards while playing.
+async function classScenario(browser) {
+  const WATCH = `window.__busy = 0; window.__renders = 0; window.__back = 0; window.__busyMax = 0;
+    try { new PerformanceObserver((l) => { for (const e of l.getEntries()) { window.__busy += e.duration; window.__busyMax = Math.max(window.__busyMax, e.duration); } }).observe({ entryTypes: ['longtask'] }); } catch (e) {}
+    const hook = setInterval(() => { if (window.reader && reader.api) { clearInterval(hook); reader.api.renderStarted.on(() => window.__renders++); } }, 50);
+    let lastX = null;
+    const frame = () => { const s = document.getElementById('sheet'); if (s && window.reader && reader.api.playerState === 1) { if (lastX != null && s.scrollLeft < lastX - 30) window.__back++; lastX = s.scrollLeft; } else lastX = null; requestAnimationFrame(frame); };
+    requestAnimationFrame(frame);`;
+  const LOCK = `if (!sessionStorage.getItem('gsa-class')) sessionStorage.setItem('gsa-class', JSON.stringify({ parts: 'all', notes: true, ball: true, seats: {} }));`;
+  const throttle = async (d) => { if (process.env.THROTTLE) { const c = await d.page.context().newCDPSession(d.page); await c.send('Emulation.setCPUThrottlingRate', { rate: Number(process.env.THROTTLE) }); } };
+  const toLine = async (d) => { if (await d.page.evaluate(() => !/one long line/.test(document.getElementById('g-layout').getAttribute('aria-label')))) await d.page.click('#g-layout'); };
+  const T = await device(browser, 'teacher', true, new Function(WATCH + LOCK));
+  const S = [];
+  for (const n of ['student1', 'student2', 'student3']) S.push(await device(browser, n, false, new Function(WATCH)));
+  for (const d of [T, ...S]) { await toLine(d); await throttle(d); }
+  await T.page.waitForFunction(() => reader.conductor.room, null, { timeout: 30000 });
+  await T.page.waitForSelector('#g-together:not([hidden])', { timeout: 30000 }); await T.page.click('#g-together');
+  await T.page.waitForFunction(() => reader.conductor.hosting, null, { timeout: 30000 });
+  for (const d of S) await follow(d);
+  // The fourth device: opens the piece, follows, and is gone again a few seconds later, over and over.
+  let flaky = true;
+  const flakyLoop = (async () => {
+    while (flaky) {
+      const F = await device(browser, 'flaky', false).catch(() => null);
+      if (F) { await follow(F).catch(() => {}); await new Promise((r) => setTimeout(r, 4000 + rnd() * 8000)); await F.page.context().close().catch(() => {}); }
+      for (const [name, m] of channels) for (const [d] of m) if (F && d === F) { m.delete(d); for (const [o] of m) deliver(o, { op: 'sync', ch: name, state: syncState(name) }, now()); }
+      await new Promise((r) => setTimeout(r, 1000 + rnd() * 3000));
+    }
+  })();
+  const all = [T, ...S];
+  const snap = () => Promise.all(all.map((d) => d.page.evaluate(() => ({ renders: window.__renders, busy: Math.round(window.__busy), busyMax: Math.round(window.__busyMax), back: window.__back, playing: reader.api.playerState === 1, at: Math.round(reader.at()), following: reader.conductor.following }))));
+  const before = await snap();
+  log.push(`${at()} teacher plays`);
+  await T.page.click('#play');
+  const trace = [];
+  const t1 = Date.now() + Number(process.env.SECONDS || 60) * 1000;
+  // STALL=<device> STALL_AT=<s>: that device's sound stops partway, as an iPad's does when something interrupts its audio
+  // (the reader still thinks it is playing; the player reports no more positions).
+  const stallAt = Date.now() + Number(process.env.STALL_AT || 15) * 1000;
+  let stalled = !process.env.STALL;
+  while (Date.now() < t1) {
+    await new Promise((r) => setTimeout(r, 1000)); trace.push(await snap());
+    if (!stalled && Date.now() >= stallAt) {
+      stalled = true; const d = all.find((x) => x.name === process.env.STALL);
+      log.push(`${at()} ${d.name}'s sound stops`);
+      // STALL_HARD: the sound won't start again by itself (an iPad wants a tap first): 8 s later the teacher presses
+      // Play, or the student taps its card.
+      await d.page.evaluate((hard) => { const c = reader.api.player.output.context; if (hard) { c.__resume = c.resume; c.resume = () => Promise.resolve(); } return c.suspend(); }, !!process.env.STALL_HARD);
+      if (process.env.STALL_HARD) setTimeout(async () => {
+        log.push(`${at()} ${d.name} ${d === T ? 'presses Play' : 'taps the card'}`);
+        await d.page.evaluate(() => { const c = reader.api.player.output.context; c.resume = c.__resume; });
+        if (d === T) await d.page.click('#play'); else await d.page.mouse.click(600, 400);
+      }, 8000);
+    }
+  }
+  flaky = false; await flakyLoop;
+  const after = await snap();
+  console.log(log.sort((x, y) => parseFloat(x) - parseFloat(y)).join('\n'));
+  if (process.env.TRACE) require('fs').writeFileSync(process.env.TRACE, trace.map((r, i) => i + 's ' + r.map((x) => `${x.at}${x.playing ? 'P' : '-'} r${x.renders} b${x.busy}`).join(' | ')).join('\n'));
+  all.forEach((d, i) => console.log(`${d.name}: drawn ${after[i].renders - before[i].renders} times while playing; busy ${after[i].busy - before[i].busy} ms (longest ${after[i].busyMax} ms); line slid back ${after[i].back - before[i].back} times; playing at the end ${after[i].playing}`));
+}
+
 (async () => {
   const browser = await chromium.launch();
   if (process.env.SCENARIO === 'two') { await twoTeachers(browser); await browser.close(); process.exit(0); }
   if (process.env.SCENARIO === 'group') { const f = await group(browser); await browser.close(); process.exit(f ? 1 : 0); }
+  if (process.env.SCENARIO === 'class') { await classScenario(browser); await browser.close(); process.exit(0); }
   const T = await device(browser, 'teacher', true);
   const S1 = await device(browser, 'student1', false);
   const S2 = await device(browser, 'student2', false);
