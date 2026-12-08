@@ -2898,9 +2898,11 @@ body.following .host-only { display: none !important; }
     if (!api || !soundReady || !playing || counting || document.hidden || late) { posSeen = now; return; }
     const quiet = now - Math.max(posSeen, heardAt);
     if (quiet < 700) return;
-    const ctx = audioCtx();
-    if (ctx && ctx.state !== 'running') ctx.resume().catch(() => {});
-    if (quiet >= STALL_MS) soundStopped();
+    const ctx = audioCtx(), asleep = !!ctx && ctx.state !== 'running';
+    if (asleep) ctx.resume().catch(() => {});
+    // A following device only when its sound itself was stopped: on a very poor connection its player can sit still a
+    // moment with the sound running (simulated bad connection), and the teacher's reports already bring it back.
+    if (quiet >= STALL_MS && (asleep || !conductor.following)) soundStopped();
   }
   setInterval(stallWatch, 400);
   function soundStopped() {
@@ -2913,6 +2915,7 @@ body.following .host-only { display: none !important; }
     if (conductor.following) {
       conductor.needTap = true; conductor.seenVer = -1;
       wakeCard(true);
+      return;
     } else {
       if (conductor.hosting) conductSend({ type: 'pause', tick });
       toast('The sound stopped on this device. Press Play to go on.', 6000);

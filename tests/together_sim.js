@@ -109,6 +109,7 @@ async function device(browser, name, teacher, init) {
     }
   }, end + 50);
   page.on('pageerror', (e) => log.push(`${at()} ${name} error: ${e.message}`));
+  page.on('console', (m) => { if (/^sim:/.test(m.text())) log.push(`${at()} ${name} ${m.text().slice(4)}`); });
   await page.goto(`${BASE}/songs/${SONG}/${teacher ? '?teacher' : ''}`);
   await page.waitForFunction(() => !document.getElementById('play').disabled, null, { timeout: 120000 });
   await page.waitForTimeout(500);
@@ -117,7 +118,7 @@ async function device(browser, name, teacher, init) {
 
 const STATE = `(() => { const c = reader.conductor; return { at: reader.at(), playing: reader.api.playerState === 1,
   following: c.following, synced: c.synced, host: !!c.hostPeer, hosting: c.hosting, fixes: c.fixes || 0, followers: c.followers, speed: reader.api.playbackSpeed,
-  keen: !!(c.site && c.site.wantsFollow()), ver: c.seenVer, sent: c.sentVer, origin: performance.timeOrigin, offx: c.offset, loop: !!reader.api.playbackRange, off: Math.round(c.offset), rtt: Math.round(c.bestRtt) }; })()`;
+  keen: !!(c.site && c.site.wantsFollow()), ver: c.seenVer, sent: c.sentVer, origin: performance.timeOrigin, offx: c.offset, loop: !!reader.api.playbackRange, needTap: !!c.needTap, off: Math.round(c.offset), rtt: Math.round(c.bestRtt) }; })()`;
 
 async function follow(S) {
   await S.page.waitForSelector('#g-follow:not([hidden])', { timeout: 30000 });
