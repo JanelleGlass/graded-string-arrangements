@@ -238,7 +238,8 @@ one goes missing.
   leader", "… waiting for …", or "Not connected: check the internet" (the room's channel status); a tap opens the duo
   box: "I lead" / "I follow" (a `swap` message on the site channel makes the other tablet take the other role; both
   reload) and Sign out. `/?duo` opens the duo sign-in; the teacher's box has "Duo logins" (list, make, New password,
-  Remove) and its sign-in ("Sign in to lead") has "Practising at home with a username? Sign in here". The reader says "Tap to follow the leader" on its tap
+  Remove). Signed out, "Sign in to lead" first asks who is signing in (Janelle, 2026-12-09: her students were asked
+  for an email): two big buttons, "Username" (the duo sign-in) and "Teacher" (the studio email), each with Back. The reader says "Tap to follow the leader" on its tap
   card and "Duo practice: this tablet leads" on the About box's button. While following, a dropped connection doesn't
   stop the music (it keeps time by itself, as for a class), but the bar turns red. Checked 2026-11-19 with two separate
   headless browsers on the real project and a throwaway login (deleted after): sign-in, the follower going to the
