@@ -47,11 +47,11 @@ the piece, presses Play, sets the tempo, the bars and the count-in), the others 
 
 How to set one up (the teacher, no code):
 
-1. On any song page, tap the title, then "Sign in to lead", and sign in with the studio account.
+1. On any song page, tap the title, then "Sign in to lead", then "Teacher", and sign in with the studio account.
 2. Tap "Duo logins". Type a username (letters, numbers, dots or dashes, for example `practice-duo`) and a password of at
    least 6 characters, and tap "Make duo login".
 3. Send them the username, the password and this link: https://graded-string-arrangements.vercel.app/?duo
-4. On each tablet they open the link once and sign in, ticking "This tablet leads" on one of them. From then on the
+4. On each tablet they open the link once (or tap a song's title, "Sign in to lead", then "Username") and sign in, ticking "This tablet leads" on one of them. From then on the
    site opens connected: a bar at the top says "Duo · Leading" (with how many tablets follow) or "Duo · Following".
    A follower's tablet goes to whatever piece the leader opens; after it opens a piece, one tap on the screen lets it
    play. Only one tablet leads: one that signs in leading later takes over, and the earlier one follows.

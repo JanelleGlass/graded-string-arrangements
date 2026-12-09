@@ -513,7 +513,8 @@
       const lead = el('input', { id: 'pt-duo-lead', type: 'checkbox', style: 'width:auto;margin:0 8px 0 0' });
       const go = el('button', { class: 'pt-btn main', type: 'submit' }, 'Sign in');
       const form = el('form', {}, el('label', { for: 'pt-duo-user' }, 'Username'), user, el('label', { for: 'pt-duo-pass' }, 'Password'), pass,
-        el('label', { for: 'pt-duo-lead', style: 'display:flex;align-items:center;font-weight:600;margin:4px 0 12px' }, lead, 'This tablet leads'), msg, el('div', { class: 'pt-row' }, go));
+        el('label', { for: 'pt-duo-lead', style: 'display:flex;align-items:center;font-weight:600;margin:4px 0 12px' }, lead, 'This tablet leads'), msg, el('div', { class: 'pt-row' }, go,
+        el('button', { class: 'pt-btn', type: 'button', on: () => teacherView() }, 'Back')));
       form.addEventListener('submit', (e) => {
         e.preventDefault();
         busy(go, async () => {
@@ -548,7 +549,15 @@
         form);
     }
 
-    function teacherView() {
+    // Signed out, "Sign in to lead" first asks who is signing in (Janelle, 2026-12-09: her students tapped it and
+    // were asked for an email, when their login is a username): a username (duo practice) or the teacher's email.
+    function chooseView() {
+      const pick = (label, sub, go) => el('button', { class: 'pt-btn', type: 'button', on: go }, label, el('br'), el('small', {}, sub));
+      show(...head('Sign in to lead'),
+        el('div', { class: 'pt-roles' }, pick('Username', 'from your teacher', () => duoView()), pick('Teacher', 'studio email', () => teacherView(true))),
+        el('p', {}, 'Following in class? No sign-in: tap Follow at the top of the music.'));
+    }
+    function teacherView(signIn) {
       const signOut = (e) => busy(e.currentTarget, async () => { await sb.auth.signOut(); teacher = false; signedInNoClass = false; changed(); close(); });
       if (teacher) {
         return show(...head('Play together'),
@@ -564,6 +573,7 @@
           el('p', {}, 'This account isn’t set up to conduct. Students don’t need to sign in: a Follow button appears at the top when the teacher conducts.'),
           el('div', { class: 'pt-row' }, el('button', { class: 'pt-btn', type: 'button', on: signOut }, 'Sign out')));
       }
+      if (!signIn) return chooseView();
       const email = el('input', { id: 'pt-email', type: 'email', autocomplete: 'username', autocapitalize: 'off' });
       const pass = el('input', { id: 'pt-pass', type: 'password', autocomplete: 'current-password' });
       const go = el('button', { class: 'pt-btn main', type: 'submit' }, 'Sign in');
@@ -576,12 +586,12 @@
           if (error) throw new Error(/invalid/i.test(error.message) ? 'That email and password don’t match.' : error.message);
           await loadTeacher();
           changed();
-          teacherView();
+          teacherView(true);
         });
       });
-      show(...head('Sign in to lead'),
-        el('p', {}, 'Teachers: sign in with your studio account (the same email and password). Students don’t sign in: a Follow button appears at the top of their music while you conduct this piece.'),
-        form, el('div', { class: 'pt-row' }, el('button', { class: 'pt-btn', type: 'button', on: () => duoView() }, 'Practising at home with a username? Sign in here')));
+      show(...head('Teacher sign-in'),
+        el('p', {}, 'Your studio account (the same email and password).'),
+        form, el('div', { class: 'pt-row' }, el('button', { class: 'pt-btn', type: 'button', on: () => chooseView() }, 'Back')));
     }
 
     if (duo || opts.duo) return duoView();
