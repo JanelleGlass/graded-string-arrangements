@@ -47,7 +47,8 @@ the piece, presses Play, sets the tempo, the bars and the count-in), the others 
 
 How to set one up (the teacher, no code):
 
-1. On any song page, tap the title, then "Sign in to lead", then "Teacher", and sign in with the studio account.
+1. Tap "Sign in" at the top right of the home page (or, on a song page, the title, then "Sign in to lead"), then
+   "Teacher", and sign in with the studio account.
 2. Tap "Duo logins". Type a username (letters, numbers, dots or dashes, for example `practice-duo`) and a password of at
    least 6 characters, and tap "Make duo login".
 3. Send them the username, the password and this link: https://graded-string-arrangements.vercel.app/?duo

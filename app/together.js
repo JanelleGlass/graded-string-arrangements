@@ -371,6 +371,7 @@
     }
     pill.replaceChildren(...kids);
     pill.hidden = !kids.length;
+    signUi();
     // The screen stays on while the teacher conducts here or a student waits for her song (app/app.js).
     if (window.gsaKeepAwake) window.gsaKeepAwake('home', (teacher && conducting()) || (tab.get(FOLLOW_KEY) && !!siteHost));
   }
@@ -561,7 +562,8 @@
       const signOut = (e) => busy(e.currentTarget, async () => { await sb.auth.signOut(); teacher = false; signedInNoClass = false; changed(); close(); });
       if (teacher) {
         return show(...head('Play together'),
-          el('p', {}, 'You’re signed in as the teacher. Press Conduct (at the bottom) or Start conducting: students with this piece open see a small Follow button at the top, and tap it to follow you. The sound plays on your device.'),
+          el('p', {}, home ? 'You’re signed in as the teacher. Start conducting, then open a song: students see a small Follow button at the top, and tap it to follow you.'
+            : 'You’re signed in as the teacher. Press Conduct (at the bottom) or Start conducting: students with this piece open see a small Follow button at the top, and tap it to follow you. The sound plays on your device.'),
           el('div', { class: 'pt-row' },
             opts.conducting ? el('button', { class: 'pt-btn main', type: 'button', on: close }, 'OK')
               : el('button', { class: 'pt-btn main', type: 'button', on: () => { close(); if (opts.conduct) opts.conduct(); } }, 'Start conducting'),
@@ -625,6 +627,24 @@
   if (duo) {
     if (document.body) duoUi(); else addEventListener('DOMContentLoaded', duoUi);
     if (home) setTimeout(() => { if (site) duoConn = 'ok'; duoUi(); }, START_MS + 3000);
+  }
+  // The home page's sign-in button, at the top right (Janelle, 2026-12-13: "put the sign in/out on the main page too"):
+  // "Sign in" (the box asks Username or Teacher), or "Signed in" (the box has Sign out, and the teacher's Duo logins);
+  // a duo signs out from its bar at the top.
+  // It steps aside while the Follow / Conducting pill has that corner.
+  function signUi() {
+    const b = home && document.getElementById('signin');
+    if (!b) return;
+    if (!b.dataset.wired) { b.dataset.wired = '1'; b.addEventListener('click', () => open({ conduct: () => setConducting(true, Date.now()) })); }
+    const inn = !!duo || teacher || signedInNoClass;
+    b.textContent = inn ? 'Signed in' : 'Sign in';
+    b.title = duo ? 'Signed in as ' + duo.user + ' (sign out)' : inn ? 'Signed in as the teacher (duo logins, sign out)' : 'Sign in to lead: a teacher or a practice group';
+    b.hidden = !!duo || !!(pill && !pill.hidden); // a duo's bar at the top opens the same box
+  }
+  if (home) {
+    changeCbs.push(() => { homeUi(); signUi(); });
+    const first = () => { signUi(); if (!duo && hadTeacher()) client().then(loadTeacher).then(signUi).catch(() => {}); };
+    if (document.body) first(); else addEventListener('DOMContentLoaded', first);
   }
   // A link Janelle sends: …/?duo opens the duo sign-in.
   if (/[?&]duo\b/.test(location.search)) addEventListener('load', () => open({ duo: true }));

@@ -239,7 +239,11 @@ one goes missing.
   box: "I lead" / "I follow" (a `swap` message on the site channel makes the other tablet take the other role; both
   reload) and Sign out. `/?duo` opens the duo sign-in; the teacher's box has "Duo logins" (list, make, New password,
   Remove). Signed out, "Sign in to lead" first asks who is signing in (Janelle, 2026-12-09: her students were asked
-  for an email): two big buttons, "Username" (the duo sign-in) and "Teacher" (the studio email), each with Back. The reader says "Tap to follow the leader" on its tap
+  for an email): two big buttons, "Username" (the duo sign-in) and "Teacher" (the studio email), each with Back. The home
+  page has the same sign-in (Janelle, 2026-12-13: "put the sign in/out on the main page too"): a small "Sign in" button
+  at its top right (`#signin` in `index.html`, filled in by `signUi` in `app/together.js`), "Signed in" once the
+  teacher is (the box then has Start conducting, Duo logins and Sign out); hidden for a duo (its bar at the top opens
+  the same box) and while the Follow / Conducting pill has that corner. The reader says "Tap to follow the leader" on its tap
   card and "Duo practice: this tablet leads" on the About box's button. While following, a dropped connection doesn't
   stop the music (it keeps time by itself, as for a class), but the bar turns red. Checked 2026-11-19 with two separate
   headless browsers on the real project and a throwaway login (deleted after): sign-in, the follower going to the
