@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="Graded Strings">
 <!-- app:start (filled in by tools/build_site.py: offline copy, iPhone sound; edits here are overwritten) -->
 <script src="app/app.js?v=fbce6b0ba4"></script>
-<script src="app/together.js?v=53165cf7b9"></script>
+<script src="app/together.js?v=bdf6e2344f"></script>
 <!-- app:end -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -68,6 +68,12 @@ h2 { margin: 0 0 14px; font-family: var(--font-display); font-weight: 600; font-
 .tip button { display: block; margin-top: 10px; font: inherit; font-weight: 700; color: var(--accent); background: var(--paper); border: 1.5px solid var(--accent); border-radius: 999px; padding: 6px 16px; cursor: pointer; }
 .tip button:hover { background: var(--accent-soft); }
 .tip button[hidden] { display: none; }
+/* Sign in / Signed in, at the top right (app/together.js fills it in; Janelle, 2026-12-13). */
+.signin { position: absolute; top: 12px; right: 12px; z-index: 5; font: inherit; font-size: 0.86rem; font-weight: 600; color: var(--muted);
+  background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 5px 14px; cursor: pointer; }
+.signin:hover, .signin:focus-visible { color: var(--accent); border-color: var(--accent); }
+.signin[hidden] { display: none; }
+@media (max-width: 600px) { header .eyebrow { padding-right: 84px; } } /* room for Sign in beside the small heading */
 .intro { margin: 0 0 18px; max-width: 46rem; color: var(--muted); }
 .levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 12px 28px; margin: 0; }
 .levels div { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: 0 10px; }
@@ -95,6 +101,7 @@ footer p { margin: 0 0 6px; }
 </style>
 </head>
 <body>
+<button type="button" class="signin" id="signin" hidden>Sign in</button>
 <div class="wrap">
   <header>
     <p class="eyebrow">Hymns, carols and more for string players</p>
