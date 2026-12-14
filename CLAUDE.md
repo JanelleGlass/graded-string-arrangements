@@ -526,6 +526,18 @@ on iPhone and iPad), the site opens like an app. After one visit every song work
   music stops. The home page (`app/together.js`, `homeUi`) asks while the teacher conducts there or a student waits
   for her song. Works in Chrome and Android (84+) and Safari 16.4+; in an iPhone home-screen app only from iOS 18.4
   (older ones sleep as before: Settings, Display & Brightness, Auto-Lock).
+- Full screen from the home screen (2026-12-14: students read on cheap tablets, Fire HD 8 in Silk, onn and Samsung in
+  Chrome, maybe iPads). The manifest opens at `/?source=homescreen` with `display: fullscreen` (`display_override`
+  fullscreen, then standalone); its `id` stays `./` so copies installed before are the same app. Opened that way (or in
+  an installed app's display mode), the first tap anywhere also asks for full screen on the page (`app/app.js`; the tap
+  still does what it did), remembered for the visit in the tab (sessionStorage `gsa-homescreen`), so song pages do it
+  too. Full screen dropping out (Back, the app left): the next tap goes back in. Left with the ⛶ button: it stays out
+  until ⛶ is pressed again or the app is left and opened again. An ordinary tab: unchanged. Skipped where pages can't
+  go full screen (iPhone) and in an iPad home-screen app (already no browser bars; full screen would add Safari's exit
+  button). Fire OS can't install web apps (no Google Play services): Silk's Add to Home Screen is always a bookmark
+  with a small badge, so on a Fire the shortcut is made from `/?source=homescreen` and the first tap hides Silk's bars.
+  Chrome's install menu hasn't needed a service worker since Chrome 108 (Android), but its install prompt still wants
+  one with a fetch handler; `sw.js` has one. Test: the home-page checks in `tests/smoke.py`.
 - App icon: the white note on teal (`assets/icon-*.png`, `assets/apple-touch-icon.png`), the same as
   the browser-tab icon. Janelle chose it over a design with the open strings in their colors (2026-10-16).
 - `sw.js` lists every song page's fingerprint. When sessions commit separately, whoever commits second
@@ -855,8 +867,8 @@ on iPhone and iPad), the site opens like an app. After one visit every song work
   or lights up past the loop end. There is no separate practice-loop panel.
 - Chords (Janelle, 2026-12-01: "I would like to be able to toggle chords on and off"): a "Chords: On" / "Chords: Off" button
   in the strip after Counting, words only, as Counting. It shows or hides the chord names a score carries (MusicXML
-  `<harmony>`, alphaTab's chord-name element) on every part on the page at once; on unless switched off, kept as last
-  left. On a piece with no chord names it is greyed out in its place and a tap says "This piece has no chord names".
+  `<harmony>`, alphaTab's chord-name element) on every part on the page at once; off unless switched on (Janelle, 2026-12-14; on before), kept as
+  last left (stored as `chordNames`: the old `chords` was saved as "on" whether switched or not, so it is ignored). On a piece with no chord names it is greyed out in its place and a tap says "This piece has no chord names".
   The Butterfly and The First Noel have them.
 - Counting: one straight row of counts under the staff, soft grey, "&" the same as the numbers,
   the current count in teal bold, no circles or pops. Held notes join their counts with a line

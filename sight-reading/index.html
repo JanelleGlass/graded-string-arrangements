@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Graded Strings">
 <style>body{margin:0;padding:0}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
-<script src="../app/app.js?v=fbce6b0ba4"></script>
+<script src="../app/app.js?v=7ec61290e6"></script>
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="practice.css?v=070e1d18aa">
 <script>window.SIGHT_READING_PAGES = [{"id":"v1-01","title":"Page 1: Open A and E","placeholder":true,"free":true,"notes":["A0","E0"],"new":["A0","E0"],"key":"A major","time":["4/4"],"rhythms":["w","h","q"],"bars":4,"maxLeap":5,"crossings":"some","tempo":[60,92],"help":{"colors":true,"look":"plain"}},{"id":"v1-02","title":"Page 2: A string 1, 2, 3","placeholder":true,"free":true,"notes":["A0","A1","A2","A3","E0"],"new":["A1","A2","A3"],"pattern":{"A":"high2","E":"high2"},"key":"A major","time":["4/4"],"rhythms":["w","h","q"],"bars":4,"maxLeap":3,"crossings":"some","tempo":[60,92],"help":{"colors":true,"look":"plain"}},{"id":"v1-03","title":"Page 3: E string 1, 2, 3","placeholder":true,"free":true,"notes":["A0","A1","A2","A3","E0","E1","E2","E3"],"new":["E1","E2","E3"],"pattern":{"A":"high2","E":"high2"},"key":"A major","time":["4/4"],"rhythms":["w","h","q"],"bars":4,"maxLeap":3,"crossings":"some","tempo":[60,92],"help":{"colors":true,"look":"plain"}},{"id":"v1-04","title":"Page 4: Quarter rests","placeholder":true,"free":true,"notes":["A0","A1","A2","A3","E0","E1","E2","E3"],"new":["qr"],"pattern":{"A":"high2","E":"high2"},"key":"A major","time":["4/4"],"rhythms":["w","h","q","qr"],"bars":4,"maxLeap":3,"crossings":"some","tempo":[60,92],"help":{"colors":true,"look":"plain"}}];</script>
@@ -1071,9 +1071,10 @@ body.following .host-only { display: none !important; }
     fingers: saved.fingers === 'inside' ? 'inside' : 'left',
     // The counts under the notes: off on a first visit (Janelle, 2026-11-19; they were on), then as last left.
     countAlong: saved.counts === 'on',
-    // Chord names above the music (Janelle, 2026-12-01: "toggle chords on and off"): shown unless switched off, as they
-    // always were on The Butterfly; the button is greyed out on a piece with no chord names.
-    chords: saved.chords !== 'off',
+    // Chord names above the music (Janelle, 2026-12-01: "toggle chords on and off"): off unless switched on (Janelle,
+    // 2026-12-14; they were on). Saved as chordNames: the old "chords" was saved as "on" by every save, switched or
+    // not, so it is ignored and every device starts with them off. The button is greyed out on a piece with none.
+    chords: saved.chordNames === 'on',
     // The flashing rim on the beat (Janelle, 2026-12-03): off unless switched on in the Tempo box.
     rim: saved.rim === 'on',
     // The bouncing ball: on unless switched off (Janelle, 2026-11-05), bouncing on the beat (every count) or on the
@@ -1153,7 +1154,7 @@ body.following .host-only { display: none !important; }
   // are saved beside them, by name.
   const save = () => { let s = savedView();
     if (planReady && !partsHeld()) { syncPass(); if (pass && plan[0]) s = { ...s, seen: plan[0].seen, heard: plan[0].heard }; }
-    store.set({ zoom: s.zoom, parts: savedId(), partsFull: layout, seen: s.seen, heard: s.heard, hearOpen: s.hearOpen, colorMode: s.colorMode, fingerMode: s.fingerMode, tempo: tagging ? mainTempo : s.tempo, follow: s.follow, countBy: s.unit, fingers: s.fingers, counts: s.countAlong ? 'on' : 'off', chords: s.chords ? 'on' : 'off', rim: s.rim ? 'on' : 'off', pointer: s.pointer ? s.ballBy : 'off', layout: printing ? printing.layout : s.layout, letterMode: s.letterMode, lettersBig: s.letterModeBig, metro: s.metro, ahead: s.ahead,
+    store.set({ zoom: s.zoom, parts: savedId(), partsFull: layout, seen: s.seen, heard: s.heard, hearOpen: s.hearOpen, colorMode: s.colorMode, fingerMode: s.fingerMode, tempo: tagging ? mainTempo : s.tempo, follow: s.follow, countBy: s.unit, fingers: s.fingers, counts: s.countAlong ? 'on' : 'off', chordNames: s.chords ? 'on' : 'off', rim: s.rim ? 'on' : 'off', pointer: s.pointer ? s.ballBy : 'off', layout: printing ? printing.layout : s.layout, letterMode: s.letterMode, lettersBig: s.letterModeBig, metro: s.metro, ahead: s.ahead,
       times: state.times, tag: state.tagBars, tagTempo: state.tagTempo, passes: planReady ? plan.slice(1).map(p => p ? { seen: partNames(p.seen), heard: p.heard ? partNames(p.heard) : null } : null) : saved.passes });
     if (partsReady) keepParts(s);
     classChanged(); };

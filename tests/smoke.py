@@ -1644,9 +1644,44 @@ async def home_checks(browser, base):
       const m = await (await fetch(link.href)).json();
       for (const src of [...m.icons.map(i => new URL(i.src, link.href).href), touch.href])
         if (!(await fetch(src)).ok) return 'missing ' + src;
-      return m.display;
+      return [m.display, m.start_url, m.scope].join(' ');
     }""")
-    check(app == 'standalone', f'home-screen app file and icons load ({app})')
+    check(app == 'fullscreen /?source=homescreen /', f'home-screen app file and icons load ({app})')
+    # Opened from the home screen (/?source=homescreen), the first tap goes full screen, from song to song too, and
+    # again after full screen drops out; left with the ⛶ button, it stays out. In an ordinary tab a tap does nothing.
+    full = "() => !!document.fullscreenElement"
+    tab = await ctx.new_page()
+    await tab.goto(base + '/', wait_until='load')
+    await tab.mouse.click(5, 300)
+    await tab.wait_for_timeout(300)
+    check(not await tab.evaluate(full), 'ordinary tab: a tap does not go full screen')
+    await tab.goto(base + '/?source=homescreen', wait_until='load')
+    check(not await tab.evaluate(full), 'from the home screen: not full screen before a tap')
+    await tab.mouse.click(5, 300)
+    await tab.wait_for_timeout(300)
+    check(await tab.evaluate(full), 'from the home screen: the first tap goes full screen')
+    await tab.evaluate('document.exitFullscreen()')
+    await tab.wait_for_timeout(300)
+    await tab.mouse.click(5, 300)
+    await tab.wait_for_timeout(300)
+    check(await tab.evaluate(full), 'from the home screen: after full screen drops out, the next tap goes back in')
+    first = SONGS[0]['slug']
+    await tab.goto(f'{base}/songs/{first}/', wait_until='load')
+    await tab.wait_for_selector('#fullBtn', state='attached')
+    await tab.wait_for_timeout(1500)
+    await tab.mouse.click(5, 300)
+    await tab.wait_for_timeout(300)
+    check(await tab.evaluate(full), 'from the home screen: on a song page too (remembered for the visit)')
+    if await tab.evaluate("() => !!document.getElementById('fullBtn').offsetParent"):
+        await tab.click('#fullBtn')
+        await tab.wait_for_timeout(300)
+        await tab.mouse.click(5, 300)
+        await tab.wait_for_timeout(300)
+        check(not await tab.evaluate(full), 'from the home screen: left with the ⛶ button, a tap keeps it out')
+        await tab.click('#fullBtn')
+        await tab.wait_for_timeout(300)
+        check(await tab.evaluate(full), 'from the home screen: the ⛶ button goes back in')
+    await tab.close()
     check(not errors, 'no script errors' + (f': {errors[:3]}' if errors else ''))
     await ctx.close()
 
