@@ -218,7 +218,13 @@ one goes missing.
   choices carry from song to song in her tab (sessionStorage `gsa-class`). By seat: a follower with no seat gets a small
   card, "Your seat or stand number" (kept on the device, `localStorage` `gsa-seat`, sent in its presence; no names: the
   repo is public), and its Follow button says "Following · Seat 3". Size of the music isn't lockable (Janelle left it
-  out). Test: `node tests/class_locks.js` (the Claude preview with tests/mockroom.js, a teacher and two students;
+  out). "Same parts every time through" (a tick under Parts; Janelle, 2026-12-14: "make all the parts stay the same as
+  the first time through when people are following and we are doing multiple play throughs"): with Repeat, every
+  follower shows and plays its own 1st time's parts on every time through (`locks.same`, `sameLock`, `passParts`;
+  `setPass` takes `plan[0]`), its eyes greyed on the 2nd time and after ("Your teacher keeps your 1st time's parts
+  every time through"); its own tabs for the later times are kept, not overwritten, and come back when unticked. With
+  "Everyone sees the parts on my page" it sends the teacher's 1st time's parts. The teacher's own device keeps her
+  tabs. Test: `node tests/class_locks.js` (the Claude preview with tests/mockroom.js, a teacher and two students;
   `ALPHATAB_JS=` where jsdelivr is blocked).
 - Duo practice (Janelle's brief, 2026-11-19: a couple practising at home on two tablets; she chose a username and
   password she makes for them over two saved links). How to set one up, in plain words: README, "Duo practice". A duo

@@ -87,6 +87,28 @@ const ck = (ok, what) => { console.log((ok ? '  ok    ' : '  FAIL  ') + what); i
   await T.check('input[name="cl-parts"][value="own"]'); await T.uncheck('#cl-notes'); await T.uncheck('#cl-ball'); await A.waitForTimeout(2500);
   ck((await look(A)) === aOwnLook && JSON.stringify(await seen(A)) === JSON.stringify(aOwnParts), `unlocked: student A has its own look and parts again ("${await look(A)}", ${await seen(A)})`);
   ck(!(await A.evaluate(() => document.getElementById('g-look').hasAttribute('data-class-lock'))), 'and its buttons work again');
+  // Same parts every time through (Janelle, 2026-12-14): with Repeat, each student keeps their 1st time's parts.
+  if (!(await T.isHidden('#pop-class'))) await T.click('#pop-class .pop-x');
+  await T.evaluate(() => document.querySelectorAll('#repTimes button')[1].click()); await A.waitForTimeout(2500); // 2×
+  const second = 'Cello — Melody';
+  await A.click('#g-parts'); await A.waitForTimeout(300);
+  await A.evaluate((n) => { document.querySelectorAll('#repTabs button')[1].click(); const i = [...Array(60).keys()].find(k => reader.partKey(k) === n); reader.parts({ seen: [i] }); }, second);
+  await A.waitForTimeout(500);
+  await A.click('#g-parts'); await A.waitForTimeout(300);
+  await T.evaluate(() => document.querySelectorAll('#timeSeg button')[1].click()); await A.waitForTimeout(3000); // the teacher goes to the 2nd time
+  ck((await A.evaluate(() => reader.pass())) === 1 && JSON.stringify(await seen(A)) === JSON.stringify([second]), `2nd time, not held: student A has its own 2nd time's parts (pass ${await A.evaluate(() => reader.pass())}, ${await seen(A)})`);
+  if (await T.isHidden('#pop-class')) await T.click('#g-class');
+  await T.check('#cl-same'); await A.waitForTimeout(2500);
+  ck(JSON.stringify(await seen(A)) === JSON.stringify(aOwnParts), `same parts every time: on the 2nd time student A has its 1st time's parts (${await seen(A)})`);
+  await A.click('#g-parts'); await A.waitForTimeout(300);
+  await A.click('#mixParts .tog.see:not(.none) >> nth=0'); await A.waitForTimeout(500);
+  ck(JSON.stringify(await seen(A)) === JSON.stringify(aOwnParts) && (await A.textContent('#toast')).includes('1st time'), `and can't change them there ("${await A.textContent('#toast')}")`);
+  await A.click('#g-parts'); await A.waitForTimeout(300);
+  if (await T.isHidden('#pop-class')) await T.click('#g-class');
+  await T.uncheck('#cl-same'); await A.waitForTimeout(2500);
+  ck(JSON.stringify(await seen(A)) === JSON.stringify([second]), `unticked: its own 2nd time's parts again (${await seen(A)})`);
+  await T.evaluate(() => { document.querySelectorAll('#timeSeg button')[0].click(); document.querySelectorAll('#repTimes button')[0].click(); });
+  await A.waitForTimeout(2500);
   // Lock the look again, then the student stops following: own look back.
   await T.check('#cl-notes'); await A.waitForTimeout(2000);
   await A.click('#g-follow'); await A.waitForTimeout(1500);
