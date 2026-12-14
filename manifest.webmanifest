@@ -3,9 +3,10 @@
   "short_name": "Graded Strings",
   "description": "Hymns, carols and more for violin, viola, cello and bass, arranged in levels from open strings to advanced, with a play-along reader.",
   "id": "./",
-  "start_url": "./",
-  "scope": "./",
-  "display": "standalone",
+  "start_url": "/?source=homescreen",
+  "scope": "/",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
   "background_color": "#E6EAE8",
   "theme_color": "#E6EAE8",
   "icons": [

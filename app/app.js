@@ -52,6 +52,44 @@
     }
   }
 
+  // Opened from the home screen, the first tap also goes full screen (2026-12-14: students' tablets, a Fire HD 8 in
+  // Silk among them, showed the tab bar and address bar over the music). Browsers allow full screen only on a tap, so
+  // it waits for one; the tap still does what it always does. "From the home screen": the app's start address
+  // (/?source=homescreen, remembered for the rest of the visit in this tab, so it holds from song to song) or the
+  // installed app's display mode. Fire OS can't install web apps: Silk's Add to Home Screen is a bookmark, so a
+  // bookmark of /?source=homescreen is how a Fire gets this. If full screen drops out (Back, the app left and
+  // reopened), the next tap goes back in; if the student leaves it with the ⛶ button, it stays out until they press
+  // ⛶ again or come back to the app. In an ordinary tab nothing changes. iPhones have no full screen for pages and
+  // skip this; an iPad's home-screen app already has no browser bars, and full screen there would only add Safari's
+  // exit button, so it skips it too.
+  (() => {
+    const page = document.documentElement;
+    const enter = page.requestFullscreen ? () => page.requestFullscreen({ navigationUI: 'hide' })
+      : page.webkitRequestFullscreen ? () => page.webkitRequestFullscreen() : null;
+    if (!enter || !(document.fullscreenEnabled || document.webkitFullscreenEnabled) || navigator.standalone === true) return;
+    let fromHome = matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches;
+    try {
+      if (new URLSearchParams(location.search).get('source') === 'homescreen') sessionStorage.setItem('gsa-homescreen', '1');
+      if (sessionStorage.getItem('gsa-homescreen') === '1') fromHome = true;
+    } catch {}
+    if (!fromHome) return;
+    const isFull = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+    const onButton = (e) => !!(e.target && e.target.closest && e.target.closest('#fullBtn'));
+    let declined = false; // left full screen with the ⛶ button
+    addEventListener('click', (e) => { if (onButton(e) && isFull()) declined = true; }, true);
+    for (const ev of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(ev, () => { if (isFull()) declined = false; });
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') declined = false; });
+    const tap = (e) => {
+      if (declined || isFull() || onButton(e)) return; // the ⛶ button does its own
+      // Only the events a browser counts as a tap: a mouse press, a finger lifting, a key (not Escape).
+      if (e.type === 'pointerdown' && e.pointerType !== 'mouse') return;
+      if (e.type === 'pointerup' && e.pointerType === 'mouse') return;
+      if (e.type === 'keydown' && e.key === 'Escape') return;
+      try { Promise.resolve(enter()).catch(() => {}); } catch {}
+    };
+    for (const ev of ['pointerdown', 'pointerup', 'keydown']) addEventListener(ev, tap, { capture: true, passive: true });
+  })();
+
   // Home page: an "Install the app" button, shown only where the browser can install it in one tap
   // (Chrome, Edge, Android). iPhones and iPads have no such button; the tip next to it says how.
   let offer = null;

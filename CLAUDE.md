@@ -526,6 +526,18 @@ on iPhone and iPad), the site opens like an app. After one visit every song work
   music stops. The home page (`app/together.js`, `homeUi`) asks while the teacher conducts there or a student waits
   for her song. Works in Chrome and Android (84+) and Safari 16.4+; in an iPhone home-screen app only from iOS 18.4
   (older ones sleep as before: Settings, Display & Brightness, Auto-Lock).
+- Full screen from the home screen (2026-12-14: students read on cheap tablets, Fire HD 8 in Silk, onn and Samsung in
+  Chrome, maybe iPads). The manifest opens at `/?source=homescreen` with `display: fullscreen` (`display_override`
+  fullscreen, then standalone); its `id` stays `./` so copies installed before are the same app. Opened that way (or in
+  an installed app's display mode), the first tap anywhere also asks for full screen on the page (`app/app.js`; the tap
+  still does what it did), remembered for the visit in the tab (sessionStorage `gsa-homescreen`), so song pages do it
+  too. Full screen dropping out (Back, the app left): the next tap goes back in. Left with the ⛶ button: it stays out
+  until ⛶ is pressed again or the app is left and opened again. An ordinary tab: unchanged. Skipped where pages can't
+  go full screen (iPhone) and in an iPad home-screen app (already no browser bars; full screen would add Safari's exit
+  button). Fire OS can't install web apps (no Google Play services): Silk's Add to Home Screen is always a bookmark
+  with a small badge, so on a Fire the shortcut is made from `/?source=homescreen` and the first tap hides Silk's bars.
+  Chrome's install menu hasn't needed a service worker since Chrome 108 (Android), but its install prompt still wants
+  one with a fetch handler; `sw.js` has one. Test: the home-page checks in `tests/smoke.py`.
 - App icon: the white note on teal (`assets/icon-*.png`, `assets/apple-touch-icon.png`), the same as
   the browser-tab icon. Janelle chose it over a design with the open strings in their colors (2026-10-16).
 - `sw.js` lists every song page's fingerprint. When sessions commit separately, whoever commits second
