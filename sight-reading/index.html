@@ -542,6 +542,8 @@ body.following .host-only { display: none !important; }
 .cl-body { display: grid; gap: 4px; }
 .cl-h { margin: 6px 0 0 !important; font-weight: 700; font-size: 0.9rem; }
 .cl-note { color: var(--muted); font-size: 0.82rem; }
+.cl-same { margin-top: 8px; }
+.cl-indent { margin: 0 0 0 26px !important; }
 .cl-seats { display: grid; gap: 6px; margin: 2px 0 4px 26px; }
 .cl-seat { display: grid; grid-template-columns: 4.2rem minmax(0, 1fr); align-items: center; gap: 8px; font-weight: 600; font-size: 0.88rem; }
 .cl-seat select { min-width: 0; padding: 5px 6px; border: 1px solid var(--line); border-radius: 6px; background: #FFFFFF; font-size: 0.86rem; }
@@ -1511,7 +1513,19 @@ body.following .host-only { display: none !important; }
     if (isFollowing()) return Math.max(1, Math.min(4, conductor.rep || 1));
     return state.times;
   }
-  function partsHeld() { return !!classOwn && lockedParts(); }
+  // The parts a follower can't change right now: all of them when the teacher holds the parts, or on the 2nd time
+  // through and after when she keeps everyone on their 1st time's parts (sameLock: Janelle, 2026-12-14).
+  function partsHeld() { return !!classOwn && (lockedParts() || (!!classLocks.same && pass > 0)); }
+  function sameLock() { return !!classOwn && !!classLocks.same && !lockedParts(); }
+  // The parts for the time on the page (after the class settings change): the 1st time's under sameLock.
+  function passParts() {
+    if (!planReady || !pass || (classOwn && lockedParts())) return;
+    const p = sameLock() ? plan[0] : plan[pass];
+    if (!p) return;
+    state.seen = [...p.seen];
+    state.heard = p.heard ? [...p.heard] : null;
+    if (state.hearOpen && !state.heard) state.heard = [...state.seen];
+  }
   const copyParts = (p) => ({ seen: [...p.seen], heard: p.heard ? [...p.heard] : null });
   function syncPass() { if (planReady && !partsHeld()) plan[pass] = copyParts(state); }
   // Once the song's parts are known: the 1st time is the parts on the page, the others as saved for this song.
@@ -1534,9 +1548,9 @@ body.following .host-only { display: none !important; }
     syncPass();
     pass = k;
     applyLoopMode();
-    if (!planReady || partsHeld()) { renderRep(); return; }
+    if (!planReady || (classOwn && lockedParts())) { renderRep(); return; }
     if (!plan[k]) { let j = k; while (j > 0 && !plan[j]) j--; plan[k] = copyParts(plan[j] || state); }
-    const p = plan[k];
+    const p = sameLock() ? plan[0] : plan[k]; // the teacher keeps everyone on the 1st time's parts
     const same = p.seen.join() === state.seen.join() && (p.heard || []).join() === (state.heard || []).join();
     state.seen = [...p.seen];
     state.heard = p.heard ? [...p.heard] : null;
@@ -1731,6 +1745,7 @@ body.following .host-only { display: none !important; }
       b.hidden = k >= n;
       b.setAttribute('aria-selected', String(k === pass));
     });
+    classLockUi();
   }
   function hearPart(ti) {
     state.heard = state.heard.includes(ti) ? state.heard.filter(x => x !== ti) : [...state.heard, ti].sort((a, b) => a - b);
@@ -3107,7 +3122,7 @@ body.following .host-only { display: none !important; }
   // unlocks or it stops following; locked buttons are greyed out in place, and a tap says the teacher set it.
   const CLASS_KEY = 'gsa-class', SEAT_KEY = 'gsa-seat';
   const classGet = () => { try { return JSON.parse(sessionStorage.getItem(CLASS_KEY) || 'null') || {}; } catch { return {}; } };
-  let classSet = Object.assign({ parts: 'own', notes: false, ball: false, seats: {} }, classGet());
+  let classSet = Object.assign({ parts: 'own', notes: false, ball: false, same: false, seats: {} }, classGet());
   function mySeat() { try { return localStorage.getItem('gsa-seat') || ''; } catch { return ''; } }
   // A part's name as the Parts table has it ("Violin — Easy Melody", "Piano"): the score's own names are short ("Vln").
   const partKey = (ti) => { const p = PARTS[ti], row = p && ROWS[p.row]; return !row ? null : row.piano ? row.name : INSTRUMENTS[p.inst] + ' — ' + row.name; };
@@ -3139,8 +3154,8 @@ body.following .host-only { display: none !important; }
   }
   // Host: the message every follower applies.
   function classMsg() {
-    const c = { type: 'class', locks: { parts: classSet.parts, notes: !!classSet.notes, ball: !!classSet.ball } };
-    if (classSet.parts === 'all') c.parts = partNames(state.seen);
+    const c = { type: 'class', locks: { parts: classSet.parts, notes: !!classSet.notes, ball: !!classSet.ball, same: !!classSet.same } };
+    if (classSet.parts === 'all') c.parts = partNames(classSet.same && pass && planReady && plan[0] ? plan[0].seen : state.seen);
     if (classSet.parts === 'seats') c.seats = classSet.seats;
     if (classSet.notes) c.notes = { colorMode: state.colorMode, fingerMode: state.fingerMode, fingers: state.fingers, letters: lettersOn() ? 'all' : 'off', counts: state.countAlong };
     if (classSet.ball) c.ball = { pointer: state.pointer, ballBy: state.ballBy };
@@ -3190,7 +3205,7 @@ body.following .host-only { display: none !important; }
     for (const k of OWN_FIELDS) if (!heldBy(classLocks, k)) classOwn[k] = Array.isArray(state[k]) ? [...state[k]] : state[k];
     const before = JSON.stringify(OWN_FIELDS.map(k => state[k]));
     for (const k of OWN_FIELDS) state[k] = Array.isArray(classOwn[k]) ? [...classOwn[k]] : classOwn[k]; // unlocked: its own
-    classLocks = { parts: c.locks.parts, notes: !!c.locks.notes, ball: !!c.locks.ball, seatParts: null };
+    classLocks = { parts: c.locks.parts, notes: !!c.locks.notes, ball: !!c.locks.ball, same: !!c.locks.same, seatParts: null };
     const want = c.locks.parts === 'all' ? partIndexes(c.parts) : seatNames ? partIndexes(seatNames) : [];
     if (want.length) { state.seen = want; state.hearOpen = false; if (c.locks.parts === 'seats') classLocks.seatParts = want; }
     else if (c.locks.parts === 'all') classLocks.parts = 'own'; // none of the teacher's parts in this song's layout
@@ -3199,6 +3214,7 @@ body.following .host-only { display: none !important; }
       state[letterKey()] = c.notes.letters; state.countAlong = !!c.notes.counts;
     }
     if (c.locks.ball && c.ball) { state.pointer = !!c.ball.pointer; state.ballBy = c.ball.ballBy; }
+    passParts(); // on the 2nd time or later: the 1st time's parts, or its own again
     seatCard(c.locks.parts === 'seats' && !seat);
     if (JSON.stringify(OWN_FIELDS.map(k => state[k])) !== before) { holdPlace(); changed({ parts: true, marks: true, size: true }); }
     else { save(); buildControls(); }
@@ -3213,12 +3229,13 @@ body.following .host-only { display: none !important; }
     classOwn = null; classLocks = { parts: 'own', notes: false, ball: false };
     const before = JSON.stringify(OWN_FIELDS.map(k => state[k]));
     for (const k of OWN_FIELDS) state[k] = own[k];
+    passParts();
     if (score && JSON.stringify(OWN_FIELDS.map(k => state[k])) !== before) { holdPlace(); changed({ parts: true, marks: true, size: true }); }
     else buildControls();
   }
   // Locked buttons are greyed out in their places; a tap says who set them.
   var CLASS_BTNS = { 'g-colors': 'notes', 'g-look': 'notes', 'g-count': 'notes', 'g-point': 'ball' };
-  function classHeld(what) { return !!classOwn && (what === 'parts' ? lockedParts() : !!classLocks[what]); }
+  function classHeld(what) { return !!classOwn && (what === 'parts' ? partsHeld() : !!classLocks[what]); }
   function classLockUi() {
     if (!CLASS_BTNS) return; // the page is still starting
     for (const [id, what] of Object.entries(CLASS_BTNS)) { const b = $(id); if (b) b.toggleAttribute('data-class-lock', classHeld(what)); }
@@ -3232,7 +3249,8 @@ body.following .host-only { display: none !important; }
   $('mixParts').addEventListener('click', (e) => {
     if (!classHeld('parts') || !e.target.closest('.tog')) return;
     e.stopImmediatePropagation(); e.preventDefault();
-    toast(classLocks.parts === 'seats' ? 'Your teacher has given seat ' + mySeat() + ' this part' : 'Your teacher has set the parts for the class', 2400);
+    toast(classLocks.parts === 'seats' ? 'Your teacher has given seat ' + mySeat() + ' this part' : lockedParts() ? 'Your teacher has set the parts for the class'
+      : 'Your teacher keeps your 1st time’s parts every time through', 2400);
   }, true);
   // A student whose teacher gives parts by seat, with no seat yet: one small card asks for it (kept on the device).
   function seatCard(show) {
@@ -3267,6 +3285,8 @@ body.following .host-only { display: none !important; }
       '<p class="cl-h">Parts</p>' + radio('own', 'Each student chooses') + radio('all', 'Everyone sees the parts on my page') + radio('seats', 'By seat')
       + (classSet.parts === 'seats' ? '<div class="cl-seats">' + (seats.length ? seats.map(s => `<label class="cl-seat"><span>Seat ${s.replace(/</g, '&lt;')}</span><select data-seat="${s.replace(/"/g, '&quot;')}">${opts((classSet.seats[s] || [])[0])}</select></label>`).join('')
         : '<p class="cl-note">Students who follow are asked for their seat or stand number; their seats show here.</p>') + '</div>' : '')
+      + `<label class="check cl-same"><input type="checkbox" id="cl-same"${classSet.same ? ' checked' : ''}> Same parts every time through</label>`
+      + '<p class="cl-note cl-indent">With Repeat, everyone keeps their 1st time’s parts.</p>'
       + '<p class="cl-h">Same as my screen for everyone</p>'
       + `<label class="check"><input type="checkbox" id="cl-notes"${classSet.notes ? ' checked' : ''}> What’s on the notes (string colors, fingers and note names, counting)</label>`
       + `<label class="check"><input type="checkbox" id="cl-ball"${classSet.ball ? ' checked' : ''}> Bouncing ball</label>`
@@ -3286,6 +3306,7 @@ body.following .host-only { display: none !important; }
     if (t.name === 'cl-parts') setClass({ parts: t.value });
     else if (t.id === 'cl-notes') setClass({ notes: t.checked });
     else if (t.id === 'cl-ball') setClass({ ball: t.checked });
+    else if (t.id === 'cl-same') setClass({ same: t.checked });
     else if (t.dataset.seat != null) { const seats = { ...classSet.seats }; if (t.value) seats[t.dataset.seat] = [t.value]; else delete seats[t.dataset.seat]; setClass({ seats }); }
   });
   document.addEventListener('pointerdown', (e) => { const pop = $('pop-class'); if (!pop.hidden && !pop.contains(e.target) && !$('g-class').contains(e.target)) openClassPop(false); });
