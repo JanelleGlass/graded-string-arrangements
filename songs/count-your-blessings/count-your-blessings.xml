@@ -12084,11 +12084,9 @@
           <octave>3</octave>
         </pitch>
         <duration>16</duration>
-        <tie type="start" />
         <type>half</type>
         <notehead color="#1D4ED8">normal</notehead>
         <notations>
-          <tied type="start" />
           <technical>
             <fingering>0</fingering>
           </technical>
@@ -12096,19 +12094,17 @@
       </note>
     </measure>
     <measure number="26">
-      <note color="#1D4ED8">
+      <note color="#F0B000">
         <pitch>
-          <step>D</step>
-          <octave>3</octave>
+          <step>G</step>
+          <octave>2</octave>
         </pitch>
         <duration>16</duration>
-        <tie type="stop" />
         <type>half</type>
-        <notehead color="#1D4ED8">normal</notehead>
+        <notehead color="#F0B000">normal</notehead>
         <notations>
-          <tied type="stop" />
           <technical>
-            <fingering>0</fingering>
+            <fingering>2</fingering>
           </technical>
         </notations>
       </note>
@@ -12162,17 +12158,17 @@
       </note>
     </measure>
     <measure number="30">
-      <note color="#15803D">
+      <note color="#F0B000">
         <pitch>
           <step>G</step>
-          <octave>3</octave>
+          <octave>2</octave>
         </pitch>
         <duration>16</duration>
         <type>half</type>
-        <notehead color="#15803D">normal</notehead>
+        <notehead color="#F0B000">normal</notehead>
         <notations>
           <technical>
-            <fingering>0</fingering>
+            <fingering>2</fingering>
           </technical>
         </notations>
       </note>
