@@ -81,6 +81,18 @@ in this folder, then http://localhost:8000/ .
 
 ## Adding a song
 
+Part names (2026-12-15): songs now name their levels Level 1 to 4 (`Violin — Level 1 (pizz.)`, `Cello — Level 2 Bass
+Line`, `Viola — Level 3 Inner`, `Bass — Level 4 Melody`; BUILD-SPEC section 3, "Levels 1-4"). The parts are in the same
+order as before, so the build (`old_level_name()`) and the reader (`LEVELS`, layout ids `levels40...`, `canon()`) read
+them as the same layouts; a song with the old names (Open Strings, Easy, Intermediate with no word, Advanced) still
+works and shows its old names. A part chosen on one kind of song finds the same part on the other (`canonKey`).
+A choice on a song with the new names is saved as `voices40` (`savedId()`), with `levels40...` in `partsFull`, so an
+offline copy from before the new names still opens the same parts. `tests/smoke.py` checks the old-name layouts on a
+song with the old names (`LEVEL_NAMES`) and the new ones in `levels_checks()`. The four
+concert songs (The First Noel, What Child Is This, Joy to the World, Silent Night) keep the old names until after
+Janelle's concert on 2026-12-20.
+
+
 Only after Janelle has checked the finished arrangement in the Music Arrangements folder.
 
 1. Copy the finished file to `songs/<slug>/<slug>.xml` (slug: lowercase-with-dashes, e.g.

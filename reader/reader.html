@@ -857,6 +857,23 @@ body.following .host-only { display: none !important; }
     { name: 'Advanced Inner', short: 'Adv. inner', old: 5, note: 'Its own line on each instrument: a descant on violin, a countermelody on viola. ' + B34 },
     { name: 'Advanced Bass Line', short: 'Adv. bass line', old: 5, note: 'The hymn’s bass on every beat, with broken chords and runs. ' + B34 },
   ];
+  // Songs from 2026-12-15 name their levels Level 1 to 4 (Janelle): the same 40 parts in the same order, Open Strings,
+  // Easy, the unnamed Intermediate and Advanced renamed, and Level 2's Melody in the tune's own rhythm. was: the row's
+  // name before, so choices saved on a song with the old names find the same part (canon).
+  const B2 = 'Suzuki Book 1, before Etude. No 4th finger on violin and viola.', B3 = 'Etude to Suzuki Book 2.';
+  const LEVELS = [
+    { name: 'Level 1', short: 'Level 1', was: 'Open Strings', old: 0, note: 'Plucked open strings, long notes. No fingers needed. Before Twinkle. Works as the bass in any group.' },
+    { name: 'Level 2 Melody', short: 'L2 melody', was: 'Easy Melody', old: 1, level: true, note: 'The tune in its own rhythm, with only the notes of the first finger patterns. ' + B2 },
+    { name: 'Level 2 Inner', short: 'L2 inner', was: 'Easy Inner', old: 1, note: 'Long chord tones between the tune and the bass, changing with the chord. ' + B2 },
+    { name: 'Level 2 Bass Line', short: 'L2 bass line', was: 'Easy Bass Line', old: 1, note: 'The hymn’s bass notes, long and low. ' + B2 },
+    { name: 'Level 3 Melody', short: 'L3 melody', was: 'Melody', old: 2, level: true, note: 'The tune as written. Cello and bass play it lower. ' + B3 },
+    { name: 'Level 3 Inner', short: 'L3 inner', was: 'Inner', old: 3, note: 'Chord tones between the tune and the bass line, filling in the chord. ' + B3 },
+    { name: 'Level 3 Bass Line', short: 'L3 bass line', was: 'Bass Line', old: 3, note: 'The hymn’s bass line. Violin and viola play it in their own range. ' + B3 },
+    { name: 'Level 4 Melody', short: 'L4 melody', was: 'Advanced Melody', old: 4, level: true, note: 'The tune as a variation in eighth notes. Goes into third position. ' + B34 },
+    { name: 'Level 4 Inner', short: 'L4 inner', was: 'Advanced Inner', old: 5, note: 'Its own line on each instrument: a descant on violin, a countermelody on viola. ' + B34 },
+    { name: 'Level 4 Bass Line', short: 'L4 bass line', was: 'Advanced Bass Line', old: 5, note: 'The hymn’s bass on every beat, with broken chords and runs. ' + B34 },
+  ];
+  const canon = (name) => LEVELS.find(r => r.name === name)?.was ?? name;
   // Songs built on 2026-10-16 (34 parts) have no cello or bass Inner part: those cells are greyed out.
   const VOICES34 = VOICES.map(row => row.name.endsWith('Inner') ? { ...row, insts: [0, 1],
     note: row.name === 'Advanced Inner' ? 'A descant on violin, a countermelody on viola. ' + B34 : row.note } : { ...row });
@@ -867,12 +884,14 @@ body.following .host-only { display: none !important; }
   const CONCERT = { name: 'Concert', short: 'Concert', insts: [0, 1], level: true, extra: true, plain: true, // no string colours or finger numbers
     note: 'Played with the group by a teacher or an advanced player: double stops, three- and four-note chords and drones. Up to fifth position.' };
   const LAYOUTS = { tiers: TIERS, voices: VOICES34, voices40: VOICES, 'voices40+counter': [...VOICES, COUNTER],
-    'voices40+concert': [...VOICES, CONCERT], 'voices40+counter+concert': [...VOICES, COUNTER, CONCERT] };
+    'voices40+concert': [...VOICES, CONCERT], 'voices40+counter+concert': [...VOICES, COUNTER, CONCERT],
+    levels40: LEVELS, 'levels40+counter': [...LEVELS, COUNTER], 'levels40+concert': [...LEVELS, CONCERT],
+    'levels40+counter+concert': [...LEVELS, COUNTER, CONCERT] };
   // A Piano part, last (Silent Night, 2026-11-02): the hymn as the hymnal prints it, on two staves. One part, not one
   // per instrument, so its row has a single eye across the instrument columns; named "Piano" in the score.
   const PIANO = { name: 'Piano', short: 'Piano', insts: [0], level: true, extra: true, plain: true, piano: true,
     note: 'The hymn as the hymnal prints it, on two staves, for a pianist playing with the group.' };
-  for (const id of Object.keys(LAYOUTS)) if (id.startsWith('voices40')) LAYOUTS[id + '+piano'] = [...LAYOUTS[id], PIANO];
+  for (const id of Object.keys(LAYOUTS)) if (/^(voices|levels)40/.test(id)) LAYOUTS[id + '+piano'] = [...LAYOUTS[id], PIANO];
   // A piece with no levels has one line, named the same on each of its instruments (Twinkle Harmony: "Viola —
   // Harmony", "Cello — Harmony"): one row, with the other instruments greyed out. Its id names the instruments and the
   // line ("one:12:Harmony"), so saved choices find it again before the score has loaded.
@@ -990,7 +1009,7 @@ body.following .host-only { display: none !important; }
   // Violin, Melody; a piece with one line, its first instrument (one part, big enough to read, as on every song).
   // A duet: the part this device plays (window.sightReading.own: 0 or 1; the sight-reading page's "I play").
   const ownPart = () => { const k = window.sightReading?.own; return Number.isInteger(k) && k >= 0 && k < PARTS.length ? k : 0; };
-  const firstVisit = () => ROWS[0].duet ? [ownPart()] : [ROWS[0].one ? 0 : trackIndex(ROWS.findIndex(r => r.name === 'Melody'), 0)];
+  const firstVisit = () => ROWS[0].duet ? [ownPart()] : [ROWS[0].one ? 0 : trackIndex(ROWS.findIndex(r => canon(r.name) === 'Melody'), 0)];
   const indexList = (v, n) => Array.isArray(v) ? [...new Set(v.filter(x => Number.isInteger(x) && x >= 0 && x < n))].sort((a, b) => a - b) : null;
   // Settings saved before every part had its own eye: an eye per instrument and per level (every instrument chosen
   // at every level chosen); before that, one instrument and level, maybe with the tune above or all four
@@ -1103,7 +1122,9 @@ body.following .host-only { display: none !important; }
   // Extra rows come after the 40 graded parts, so the graded parts keep their numbers. Saving the layout as 'voices40'
   // (and the full id in partsFull) lets a reader from before the extra rows, such as an offline copy not yet updated,
   // keep the graded parts and drop only the extras. An id it doesn't know would read as the six levels and swap parts.
-  const savedId = () => layout.startsWith('voices40+') ? 'voices40' : layout;
+  // Levels 1-4 (2026-12-15) are the same 40 parts in the same order, so they are saved as 'voices40' too: an offline copy
+  // from before them keeps the parts; the full id (partsFull) says which names this reader shows.
+  const savedId = () => /^(voices|levels)40/.test(layout) ? 'voices40' : layout;
   // While the music is drawn for paper (Print), it is on pages for a moment; the saved choice stays the screen's.
   let printing = null;
   const onPaper = () => !!printing && printing.stage === 'paper'; // drawing the music for paper
@@ -1408,7 +1429,7 @@ body.following .host-only { display: none !important; }
     const was = PARTS.map(p => ({ inst: p.inst, old: ROWS[p.row].old ?? p.row, name: layout === 'tiers' ? FROM_TIERS(p.row, p.inst) : ROWS[p.row].name }));
     useLayout(id);
     // A duet's parts keep their places when an instrument changes (Part 1 stays Part 1).
-    const match = ({ inst, old, name }) => id === 'tiers' ? trackIndex(old, inst) : PARTS.findIndex(p => (p.inst === inst || ROWS[p.row].duet) && ROWS[p.row].name === name);
+    const match = ({ inst, old, name }) => id === 'tiers' ? trackIndex(old, inst) : PARTS.findIndex(p => (p.inst === inst || ROWS[p.row].duet) && canon(ROWS[p.row].name) === canon(name));
     const move = (list) => list && [...new Set(list.map(ti => match(was[ti])))].filter(ti => ti >= 0).sort((a, b) => a - b);
     state.seen = move(state.seen);
     if (!state.seen.length) state.seen = firstVisit();
@@ -1428,7 +1449,7 @@ body.following .host-only { display: none !important; }
       .map(b => (score.masterBars[bi].start + b.playbackStart) + ':' + b.playbackDuration + ':'
         + b.notes.map(n => ((n.realValue % 12) + 12) % 12).sort((x, y) => x - y).join('.'))).join(',');
     ROWS.forEach((row, t) => {
-      if (row.name === 'Open Strings') return;
+      if (canon(row.name) === 'Open Strings') return;
       const groups = new Map();
       row.cells.forEach((ti, i) => {
         const k = ti != null && score.tracks[ti] && tune(score.tracks[ti]);
@@ -2016,13 +2037,13 @@ body.following .host-only { display: none !important; }
 
   // Open Strings (pizzicato) parts are all open strings, so they show no finger numbers.
   // Concert parts are plain: no finger numbers or string colours, as in Janelle's files.
-  const hasFingers = (ti) => ROWS[rowOf(ti)]?.name !== 'Open Strings' && !ROWS[rowOf(ti)]?.plain;
+  const hasFingers = (ti) => canon(ROWS[rowOf(ti)]?.name) !== 'Open Strings' && !ROWS[rowOf(ti)]?.plain;
   const fingersShown = () => shownIndexes().some(hasFingers);
   const coloursShown = () => shownIndexes().some(ti => !ROWS[rowOf(ti)]?.plain);
   // Why the parts on the page have no finger numbers (or string colours): said when a tap can't show them.
   function noMarksWhy(what) {
     const rows = [...new Set(shownIndexes().map(rowOf))].map(r => ROWS[r]);
-    const names = [...new Set(rows.map(r => r.piano ? 'Piano' : r.plain ? 'Concert' : r.name === 'Open Strings' && what === 'finger numbers' ? 'Open Strings' : null).filter(Boolean))];
+    const names = [...new Set(rows.map(r => r.piano ? 'Piano' : r.plain ? 'Concert' : canon(r.name) === 'Open Strings' && what === 'finger numbers' ? r.name : null).filter(Boolean))];
     return names.length ? ' (' + names.join(' and ') + ' parts have no ' + what + ')' : '';
   }
   function applyMarks() {
@@ -3085,7 +3106,10 @@ body.following .host-only { display: none !important; }
   // A part's name as the Parts table has it ("Violin — Easy Melody", "Piano"): the score's own names are short ("Vln").
   const partKey = (ti) => { const p = PARTS[ti], row = p && ROWS[p.row]; return !row ? null : row.piano ? row.name : INSTRUMENTS[p.inst] + ' — ' + row.name; };
   const partNames = (list) => list.map(partKey).filter(Boolean);
-  const partIndexes = (names) => (names || []).map(n => PARTS.findIndex((_, ti) => partKey(ti) === n)).filter(i => i >= 0).sort((a, b) => a - b);
+  // a part saved or sent by name finds the same part on a song with the other kind of level names ("Cello — Easy Bass
+  // Line" is "Cello — Level 2 Bass Line", 2026-12-15)
+  const canonKey = (n) => n && n.replace(/ — (.+)$/, (_, r) => ' — ' + canon(r));
+  const partIndexes = (names) => (names || []).map(n => PARTS.findIndex((_, ti) => partKey(ti) === n || canonKey(partKey(ti)) === canonKey(n))).filter(i => i >= 0).sort((a, b) => a - b);
   // The parts on the page (and the Hear mix) carry from song to song on this device by name (lastParts, above). A song
   // that has none of them (a Countermelody or the Piano on a song without one) keeps its own saved choice. A piece with
   // one line takes the same instruments' parts, and doesn't write its choice back, so the levels and voices chosen

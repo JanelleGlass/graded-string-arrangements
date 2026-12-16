@@ -107,6 +107,8 @@ from playwright.async_api import async_playwright
 ROOT = Path(__file__).resolve().parent.parent
 SONGS = json.loads((ROOT / 'songs.json').read_text(encoding='utf-8'))
 PARTS = {s['slug']: (ROOT / 'songs' / s['slug'] / f"{s['slug']}.xml").read_text(encoding='utf-8').count('<score-part ') for s in SONGS}
+# Songs whose parts are named Level 1 to 4 (Janelle, 2026-12-15); the rest keep Open Strings, Easy and Advanced.
+LEVEL_NAMES = {s['slug'] for s in SONGS if '— Level 2 Melody</part-name>' in (ROOT / 'songs' / s['slug'] / f"{s['slug']}.xml").read_text(encoding='utf-8')}
 sys.path.insert(0, str(ROOT / 'tools'))
 from build_site import SECTIONS, section_id  # the home page's sections, in page order, and their short names
 PREVIEW_HEAD = ('<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1">'
@@ -567,9 +569,9 @@ def without_low_inner(slug):
 
 async def voices40_checks(browser, base):
     """The Parts panel for a song in levels and voices with every voice on every instrument (40 parts)."""
-    slug = next((s['slug'] for s in SONGS if PARTS[s['slug']] == 40), None)
+    slug = next((s['slug'] for s in SONGS if PARTS[s['slug']] == 40 and s['slug'] not in LEVEL_NAMES), None)
     if not slug:
-        print('Parts panel, levels and voices (40 parts): no 40-part song, skipped')
+        print('Parts panel, levels and voices (40 parts): no 40-part song with the old names, skipped')
         return
     print(f'Parts panel, levels and voices (40 parts): {slug}')
     key = f'{slug}-reader'
@@ -613,7 +615,7 @@ async def voices40_checks(browser, base):
         await pg.wait_for_function("!document.getElementById('play').disabled", timeout=90000)
         check(await pg.evaluate(SHOWN_JS) == [6, 10, 14], 'the choices are still there after a reload')
         # The same parts open on the next song (gsa-parts; Janelle, 2026-11-20).
-        other = next((s['slug'] for s in SONGS if s['slug'] != slug and PARTS[s['slug']] >= 40), None)
+        other = next((s['slug'] for s in SONGS if s['slug'] != slug and PARTS[s['slug']] >= 40 and s['slug'] not in LEVEL_NAMES), None)
         if other:
             await pg.goto(f'{base}/songs/{other}/')
             await pg.wait_for_function("!document.getElementById('play').disabled", timeout=90000)
@@ -639,12 +641,84 @@ async def voices40_checks(browser, base):
         await ctx.close()
 
 
+LEVEL_ROWS = ['Level 1', 'Level 2 Melody', 'Level 2 Inner', 'Level 2 Bass Line', 'Level 3 Melody', 'Level 3 Inner',
+              'Level 3 Bass Line', 'Level 4 Melody', 'Level 4 Inner', 'Level 4 Bass Line']
+
+
+async def levels_checks(browser, base):
+    """The Parts panel for a song named with Levels 1-4 (Janelle, 2026-12-15): the same 40 parts in the same order as
+    a song with the old names, shown with the new names; a choice made on one kind of song opens the same parts on the
+    other."""
+    slug = next((s['slug'] for s in SONGS if s['slug'] in LEVEL_NAMES and PARTS[s['slug']] >= 40), None)
+    if not slug:
+        print('Parts panel, Levels 1-4: no song named with them, skipped')
+        return
+    print(f'Parts panel, Levels 1-4: {slug}')
+    old = next((s['slug'] for s in SONGS if s['slug'] not in LEVEL_NAMES and PARTS[s['slug']] >= 40), None)
+    for label, w, h in [('laptop', 1366, 860), ('phone landscape', 844, 390)]:
+        ctx = await browser.new_context(device_scale_factor=1, service_workers='block')
+        await setup(ctx)
+        errors = []
+        pg = await open_reader(ctx, f'{base}/songs/{slug}/', errors, 'levels', w, h)
+        await pg.evaluate(SPY_JS)
+        await pg.click('#g-parts'); await pg.wait_for_timeout(600)
+        names = await pg.evaluate("() => [...document.querySelectorAll('#mixParts .mix-name')].map(n => [...n.children].find(c => c.offsetParent && !c.classList.contains('lvl-same')).textContent)")
+        if label == 'laptop':
+            check(names[:10] == LEVEL_ROWS, f'{label}: a row for each level and voice, named Level 1 to 4 ({names})')
+        else:
+            check(names[0] == 'Level 1' and names[1] == 'L2 melody' and names[9] == 'L4 bass line', f'{label}: short names on a phone ({names})')
+        eyes = await pg.evaluate("() => [...document.querySelectorAll('#mixParts .tog.see')].filter(b => b.offsetParent).map(b => b.classList.contains('none'))")
+        check(eyes.count(False) == PARTS[slug] and not any(eyes[:40]), f'{label}: an eye for every part, none of the 40 greyed out')
+        same = await pg.evaluate("() => [...document.querySelectorAll('#mixParts .lvl-same')].map(s => s.textContent)")
+        check(same[0] == '', f'{label}: no same-notes line for Level 1 ({same[:2]})')
+        wide = await pg.evaluate('() => document.documentElement.scrollWidth - window.innerWidth')
+        check(wide <= 1, f'{label}: no sideways scrolling ({wide}px extra)')
+        if label != 'laptop':
+            check(not errors, f'{label}: no script errors' + (f': {errors[:3]}' if errors else ''))
+            await ctx.close()
+            continue
+        check(await pg.evaluate(SHOWN_JS) == [16] and await pg.get_attribute('#g-parts', 'title') == 'Parts: Violin · Level 3 Melody',
+              'a first visit shows Violin, Level 3 Melody (the tune as written)')
+        # A cello trio at Level 2.
+        await pg.click('#see-1-2'); await pg.click('#see-2-2'); await pg.click('#see-3-2'); await pg.click('#see-4-0'); await pg.wait_for_timeout(1500)
+        saved = await pg.evaluate(f"() => JSON.parse(localStorage.getItem('{slug}-reader') || '{{}}')")
+        check(saved.get('parts') == 'voices40' and str(saved.get('partsFull')).startswith('levels40'),
+              f"the choice is saved as voices40 (which an offline copy from before knows) with the Levels 1-4 layout beside it ({saved.get('parts')}, {saved.get('partsFull')})")
+        check(await pg.evaluate(SHOWN_JS) == [6, 10, 14] and await pg.evaluate(PLAYING_JS) == [6, 10, 14], 'eyes on Cello Level 2 Melody, Inner and Bass Line show and play those three')
+        staves = await pg.evaluate('() => reader.api.tracks.map(t => t.name)')
+        check(staves == ['L2 melody', 'L2 inner', 'L2 bass line'], f'the staves are labelled with the short names ({staves})')
+        finger = await pg.evaluate("() => reader.partKey(0)")
+        check(finger == 'Violin — Level 1', f'parts are named with the new names ({finger})')
+        if old:
+            # The same parts open on a song with the old names, and back.
+            await pg.goto(f'{base}/songs/{old}/')
+            await pg.wait_for_function("!document.getElementById('play').disabled", timeout=90000)
+            carried = await pg.evaluate('() => reader.api.tracks.map(t => reader.partKey(t.index))')
+            check(carried == ['Cello — Easy Melody', 'Cello — Easy Inner', 'Cello — Easy Bass Line'],
+                  f'the same parts open on {old}, under its old names ({carried})')
+            await pg.evaluate(SPY_JS)
+            await pg.click('#g-parts'); await pg.wait_for_timeout(600)
+            await pg.click('#see-4-3'); await pg.wait_for_timeout(1500)  # and Bass Melody, there
+            await pg.goto(f'{base}/songs/{slug}/')
+            await pg.wait_for_function("!document.getElementById('play').disabled", timeout=90000)
+            back = await pg.evaluate('() => reader.api.tracks.map(t => reader.partKey(t.index))')
+            check(back == ['Cello — Level 2 Melody', 'Cello — Level 2 Inner', 'Cello — Level 2 Bass Line', 'Bass — Level 3 Melody'],
+                  f'and back, with the part chosen there ({back})')
+        # Saved on this song before it had the new names (as voices40): the same parts.
+        await pg.evaluate(f"localStorage.removeItem('gsa-parts'); localStorage.setItem('{slug}-reader', JSON.stringify({{ parts: 'voices40', seen: [4, 13, 39] }}))")
+        await pg.reload()
+        await pg.wait_for_function("!document.getElementById('play').disabled", timeout=90000)
+        check(await pg.evaluate(SHOWN_JS) == [4, 13, 39], 'choices saved before the new names open the same parts')
+        check(not errors, 'no script errors' + (f': {errors[:3]}' if errors else ''))
+        await ctx.close()
+
+
 async def voices_checks(browser, base):
     """The Parts panel for a song in levels and voices with no cello or bass Inner (34 parts, built 2026-10-16)."""
     slug = next((s['slug'] for s in SONGS if PARTS[s['slug']] == 34), None)
     stand_in = None
     if not slug:
-        slug = next((s['slug'] for s in SONGS if PARTS[s['slug']] == 40), None)
+        slug = next((s['slug'] for s in SONGS if PARTS[s['slug']] == 40 and s['slug'] not in LEVEL_NAMES), None)
         if not slug:
             print('Parts panel, levels and voices (34 parts): no 34- or 40-part song, skipped')
             return
@@ -1894,7 +1968,7 @@ async def extras_song_checks(browser, base, slug, extra):
         await pg.click('#g-parts'); await pg.wait_for_timeout(600)
         names = await pg.evaluate("() => [...document.querySelectorAll('#mixParts .mix-name')].map(n => [...n.children].find(c => c.offsetParent && !c.classList.contains('lvl-same')).textContent)")
         if label == 'laptop':
-            ck(names == VOICE_ROWS + extra, f'{label}: the extra rows come after the ten levels and voices ({names[10:]})')
+            ck(names == (LEVEL_ROWS if slug in LEVEL_NAMES else VOICE_ROWS) + extra, f'{label}: the extra rows come after the ten levels and voices ({names[10:]})')
         else:
             ck(len(names) == 10 + len(extra) and names[10:] == extra, f'{label}: the extra rows on a phone ({names[10:]})')
         eyes = await pg.evaluate("() => [...document.querySelectorAll('#mixParts .tog.see')].filter(b => b.offsetParent).map(b => [b.id, b.classList.contains('none'), b.title])")
@@ -2059,7 +2133,7 @@ async def extras_song_checks(browser, base, slug, extra):
         # Saved choices: the layout is saved as the 40 graded parts ('voices40', which a reader from before the extra rows
         # knows), with the full id beside it; a second visit shows the same parts.
         stored = await pg.evaluate(f"() => JSON.parse(localStorage.getItem('{slug}-reader') || '{{}}')")
-        full = 'voices40+' + '+'.join({'Countermelody': 'counter', 'Concert': 'concert'}[x] for x in extra)
+        full = ('levels40+' if slug in LEVEL_NAMES else 'voices40+') + '+'.join({'Countermelody': 'counter', 'Concert': 'concert'}[x] for x in extra)
         shown = await pg.evaluate(SHOWN_JS)
         ck(stored.get('parts') == 'voices40' and stored.get('partsFull') == full and stored.get('seen') == shown,
            f"choices are saved as the graded 40 plus the full layout ({stored.get('parts')}, {stored.get('partsFull')}, {stored.get('seen')})")
@@ -2137,6 +2211,7 @@ async def main():
         await song_checks(browser, base)
         await parts_checks(browser, base)
         await voices40_checks(browser, base)
+        await levels_checks(browser, base)
         await voices_checks(browser, base)
         await one_line_checks(browser, base)
         await sight_reading_checks(browser, base)

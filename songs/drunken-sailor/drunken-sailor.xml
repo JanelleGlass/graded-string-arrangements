@@ -8,7 +8,7 @@
   </identification>
   <part-list>
     <score-part id="P1">
-      <part-name>Violin — Open Strings (pizz.)</part-name>
+      <part-name>Violin — Level 1 (pizz.)</part-name>
       <part-abbreviation>Vln.</part-abbreviation>
       <score-instrument id="P1-I1">
         <instrument-name>Violin</instrument-name>
@@ -20,7 +20,7 @@
       </midi-instrument>
     </score-part>
     <score-part id="P2">
-      <part-name>Viola — Open Strings (pizz.)</part-name>
+      <part-name>Viola — Level 1 (pizz.)</part-name>
       <part-abbreviation>Vla.</part-abbreviation>
       <score-instrument id="P2-I1">
         <instrument-name>Viola</instrument-name>
@@ -32,7 +32,7 @@
       </midi-instrument>
     </score-part>
     <score-part id="P3">
-      <part-name>Cello — Open Strings (pizz.)</part-name>
+      <part-name>Cello — Level 1 (pizz.)</part-name>
       <part-abbreviation>Vc.</part-abbreviation>
       <score-instrument id="P3-I1">
         <instrument-name>Cello</instrument-name>
@@ -44,7 +44,7 @@
       </midi-instrument>
     </score-part>
     <score-part id="P4">
-      <part-name>Bass — Open Strings (pizz.)</part-name>
+      <part-name>Bass — Level 1 (pizz.)</part-name>
       <part-abbreviation>Cb.</part-abbreviation>
       <score-instrument id="P4-I1">
         <instrument-name>Contrabass</instrument-name>
@@ -56,7 +56,7 @@
       </midi-instrument>
     </score-part>
     <score-part id="P5">
-      <part-name>Violin — Easy Melody</part-name>
+      <part-name>Violin — Level 2 Melody</part-name>
       <part-abbreviation>Vln.</part-abbreviation>
       <score-instrument id="P5-I1">
         <instrument-name>Violin</instrument-name>
@@ -68,7 +68,7 @@
       </midi-instrument>
     </score-part>
     <score-part id="P6">
-      <part-name>Viola — Easy Melody</part-name>
+      <part-name>Viola — Level 2 Melody</part-name>
       <part-abbreviation>Vla.</part-abbreviation>
       <score-instrument id="P6-I1">
         <instrument-name>Viola</instrument-name>
@@ -80,7 +80,7 @@
       </midi-instrument>
     </score-part>
     <score-part id="P7">
-      <part-name>Cello — Easy Melody</part-name>
+      <part-name>Cello — Level 2 Melody</part-name>
       <part-abbreviation>Vc.</part-abbreviation>
       <score-instrument id="P7-I1">
         <instrument-name>Cello</instrument-name>
@@ -92,7 +92,7 @@
       </midi-instrument>
     </score-part>
     <score-part id="P8">
-      <part-name>Bass — Easy Melody</part-name>
+      <part-name>Bass — Level 2 Melody</part-name>
       <part-abbreviation>Cb.</part-abbreviation>
       <score-instrument id="P8-I1">
         <instrument-name>Cello</instrument-name>
@@ -104,7 +104,7 @@
       </midi-instrument>
     </score-part>
     <score-part id="P9">
-      <part-name>Violin — Easy Inner</part-name>
+      <part-name>Violin — Level 2 Inner</part-name>
       <part-abbreviation>Vln.</part-abbreviation>
       <score-instrument id="P9-I1">
         <instrument-name>Violin</instrument-name>
@@ -116,7 +116,7 @@
       </midi-instrument>
     </score-part>
     <score-part id="P10">
-      <part-name>Viola — Easy Inner</part-name>
+      <part-name>Viola — Level 2 Inner</part-name>
       <part-abbreviation>Vla.</part-abbreviation>
       <score-instrument id="P10-I1">
         <instrument-name>Viola</instrument-name>
@@ -128,7 +128,7 @@
       </midi-instrument>
     </score-part>
     <score-part id="P11">
-      <part-name>Cello — Easy Inner</part-name>
+      <part-name>Cello — Level 2 Inner</part-name>
       <part-abbreviation>Vc.</part-abbreviation>
       <score-instrument id="P11-I1">
         <instrument-name>Cello</instrument-name>
@@ -140,7 +140,7 @@
       </midi-instrument>
     </score-part>
     <score-part id="P12">
-      <part-name>Bass — Easy Inner</part-name>
+      <part-name>Bass — Level 2 Inner</part-name>
       <part-abbreviation>Cb.</part-abbreviation>
       <score-instrument id="P12-I1">
         <instrument-name>Cello</instrument-name>
@@ -152,7 +152,7 @@
       </midi-instrument>
     </score-part>
     <score-part id="P13">
-      <part-name>Violin — Easy Bass Line</part-name>
+      <part-name>Violin — Level 2 Bass Line</part-name>
       <part-abbreviation>Vln.</part-abbreviation>
       <score-instrument id="P13-I1">
         <instrument-name>Violin</instrument-name>
@@ -164,7 +164,7 @@
       </midi-instrument>
     </score-part>
     <score-part id="P14">
-      <part-name>Viola — Easy Bass Line</part-name>
+      <part-name>Viola — Level 2 Bass Line</part-name>
       <part-abbreviation>Vla.</part-abbreviation>
       <score-instrument id="P14-I1">
         <instrument-name>Viola</instrument-name>
@@ -176,7 +176,7 @@
       </midi-instrument>
     </score-part>
     <score-part id="P15">
-      <part-name>Cello — Easy Bass Line</part-name>
+      <part-name>Cello — Level 2 Bass Line</part-name>
       <part-abbreviation>Vc.</part-abbreviation>
       <score-instrument id="P15-I1">
         <instrument-name>Cello</instrument-name>
@@ -188,7 +188,7 @@
       </midi-instrument>
     </score-part>
     <score-part id="P16">
-      <part-name>Bass — Easy Bass Line</part-name>
+      <part-name>Bass — Level 2 Bass Line</part-name>
       <part-abbreviation>Cb.</part-abbreviation>
       <score-instrument id="P16-I1">
         <instrument-name>Cello</instrument-name>
@@ -200,7 +200,7 @@
       </midi-instrument>
     </score-part>
     <score-part id="P17">
-      <part-name>Violin — Melody</part-name>
+      <part-name>Violin — Level 3 Melody</part-name>
       <part-abbreviation>Vln.</part-abbreviation>
       <score-instrument id="P17-I1">
         <instrument-name>Violin</instrument-name>
@@ -212,7 +212,7 @@
       </midi-instrument>
     </score-part>
     <score-part id="P18">
-      <part-name>Viola — Melody</part-name>
+      <part-name>Viola — Level 3 Melody</part-name>
       <part-abbreviation>Vla.</part-abbreviation>
       <score-instrument id="P18-I1">
         <instrument-name>Viola</instrument-name>
@@ -224,7 +224,7 @@
       </midi-instrument>
     </score-part>
     <score-part id="P19">
-      <part-name>Cello — Melody</part-name>
+      <part-name>Cello — Level 3 Melody</part-name>
       <part-abbreviation>Vc.</part-abbreviation>
       <score-instrument id="P19-I1">
         <instrument-name>Cello</instrument-name>
@@ -236,7 +236,7 @@
       </midi-instrument>
     </score-part>
     <score-part id="P20">
-      <part-name>Bass — Melody</part-name>
+      <part-name>Bass — Level 3 Melody</part-name>
       <part-abbreviation>Cb.</part-abbreviation>
       <score-instrument id="P20-I1">
         <instrument-name>Cello</instrument-name>
@@ -248,7 +248,7 @@
       </midi-instrument>
     </score-part>
     <score-part id="P21">
-      <part-name>Violin — Inner</part-name>
+      <part-name>Violin — Level 3 Inner</part-name>
       <part-abbreviation>Vln.</part-abbreviation>
       <score-instrument id="P21-I1">
         <instrument-name>Violin</instrument-name>
@@ -260,7 +260,7 @@
       </midi-instrument>
     </score-part>
     <score-part id="P22">
-      <part-name>Viola — Inner</part-name>
+      <part-name>Viola — Level 3 Inner</part-name>
       <part-abbreviation>Vla.</part-abbreviation>
       <score-instrument id="P22-I1">
         <instrument-name>Viola</instrument-name>
@@ -272,7 +272,7 @@
       </midi-instrument>
     </score-part>
     <score-part id="P23">
-      <part-name>Cello — Inner</part-name>
+      <part-name>Cello — Level 3 Inner</part-name>
       <part-abbreviation>Vc.</part-abbreviation>
       <score-instrument id="P23-I1">
         <instrument-name>Cello</instrument-name>
@@ -284,7 +284,7 @@
       </midi-instrument>
     </score-part>
     <score-part id="P24">
-      <part-name>Bass — Inner</part-name>
+      <part-name>Bass — Level 3 Inner</part-name>
       <part-abbreviation>Cb.</part-abbreviation>
       <score-instrument id="P24-I1">
         <instrument-name>Cello</instrument-name>
@@ -296,7 +296,7 @@
       </midi-instrument>
     </score-part>
     <score-part id="P25">
-      <part-name>Violin — Bass Line</part-name>
+      <part-name>Violin — Level 3 Bass Line</part-name>
       <part-abbreviation>Vln.</part-abbreviation>
       <score-instrument id="P25-I1">
         <instrument-name>Violin</instrument-name>
@@ -308,7 +308,7 @@
       </midi-instrument>
     </score-part>
     <score-part id="P26">
-      <part-name>Viola — Bass Line</part-name>
+      <part-name>Viola — Level 3 Bass Line</part-name>
       <part-abbreviation>Vla.</part-abbreviation>
       <score-instrument id="P26-I1">
         <instrument-name>Viola</instrument-name>
@@ -320,7 +320,7 @@
       </midi-instrument>
     </score-part>
     <score-part id="P27">
-      <part-name>Cello — Bass Line</part-name>
+      <part-name>Cello — Level 3 Bass Line</part-name>
       <part-abbreviation>Vc.</part-abbreviation>
       <score-instrument id="P27-I1">
         <instrument-name>Cello</instrument-name>
@@ -332,7 +332,7 @@
       </midi-instrument>
     </score-part>
     <score-part id="P28">
-      <part-name>Bass — Bass Line</part-name>
+      <part-name>Bass — Level 3 Bass Line</part-name>
       <part-abbreviation>Cb.</part-abbreviation>
       <score-instrument id="P28-I1">
         <instrument-name>Cello</instrument-name>
@@ -344,7 +344,7 @@
       </midi-instrument>
     </score-part>
     <score-part id="P29">
-      <part-name>Violin — Advanced Melody</part-name>
+      <part-name>Violin — Level 4 Melody</part-name>
       <part-abbreviation>Vln.</part-abbreviation>
       <score-instrument id="P29-I1">
         <instrument-name>Violin</instrument-name>
@@ -356,7 +356,7 @@
       </midi-instrument>
     </score-part>
     <score-part id="P30">
-      <part-name>Viola — Advanced Melody</part-name>
+      <part-name>Viola — Level 4 Melody</part-name>
       <part-abbreviation>Vla.</part-abbreviation>
       <score-instrument id="P30-I1">
         <instrument-name>Viola</instrument-name>
@@ -368,7 +368,7 @@
       </midi-instrument>
     </score-part>
     <score-part id="P31">
-      <part-name>Cello — Advanced Melody</part-name>
+      <part-name>Cello — Level 4 Melody</part-name>
       <part-abbreviation>Vc.</part-abbreviation>
       <score-instrument id="P31-I1">
         <instrument-name>Cello</instrument-name>
@@ -380,7 +380,7 @@
       </midi-instrument>
     </score-part>
     <score-part id="P32">
-      <part-name>Bass — Advanced Melody</part-name>
+      <part-name>Bass — Level 4 Melody</part-name>
       <part-abbreviation>Cb.</part-abbreviation>
       <score-instrument id="P32-I1">
         <instrument-name>Cello</instrument-name>
@@ -392,7 +392,7 @@
       </midi-instrument>
     </score-part>
     <score-part id="P33">
-      <part-name>Violin — Advanced Inner</part-name>
+      <part-name>Violin — Level 4 Inner</part-name>
       <part-abbreviation>Vln.</part-abbreviation>
       <score-instrument id="P33-I1">
         <instrument-name>Violin</instrument-name>
@@ -404,7 +404,7 @@
       </midi-instrument>
     </score-part>
     <score-part id="P34">
-      <part-name>Viola — Advanced Inner</part-name>
+      <part-name>Viola — Level 4 Inner</part-name>
       <part-abbreviation>Vla.</part-abbreviation>
       <score-instrument id="P34-I1">
         <instrument-name>Viola</instrument-name>
@@ -416,7 +416,7 @@
       </midi-instrument>
     </score-part>
     <score-part id="P35">
-      <part-name>Cello — Advanced Inner</part-name>
+      <part-name>Cello — Level 4 Inner</part-name>
       <part-abbreviation>Vc.</part-abbreviation>
       <score-instrument id="P35-I1">
         <instrument-name>Cello</instrument-name>
@@ -428,7 +428,7 @@
       </midi-instrument>
     </score-part>
     <score-part id="P36">
-      <part-name>Bass — Advanced Inner</part-name>
+      <part-name>Bass — Level 4 Inner</part-name>
       <part-abbreviation>Cb.</part-abbreviation>
       <score-instrument id="P36-I1">
         <instrument-name>Cello</instrument-name>
@@ -440,7 +440,7 @@
       </midi-instrument>
     </score-part>
     <score-part id="P37">
-      <part-name>Violin — Advanced Bass Line</part-name>
+      <part-name>Violin — Level 4 Bass Line</part-name>
       <part-abbreviation>Vln.</part-abbreviation>
       <score-instrument id="P37-I1">
         <instrument-name>Violin</instrument-name>
@@ -452,7 +452,7 @@
       </midi-instrument>
     </score-part>
     <score-part id="P38">
-      <part-name>Viola — Advanced Bass Line</part-name>
+      <part-name>Viola — Level 4 Bass Line</part-name>
       <part-abbreviation>Vla.</part-abbreviation>
       <score-instrument id="P38-I1">
         <instrument-name>Viola</instrument-name>
@@ -464,7 +464,7 @@
       </midi-instrument>
     </score-part>
     <score-part id="P39">
-      <part-name>Cello — Advanced Bass Line</part-name>
+      <part-name>Cello — Level 4 Bass Line</part-name>
       <part-abbreviation>Vc.</part-abbreviation>
       <score-instrument id="P39-I1">
         <instrument-name>Cello</instrument-name>
@@ -476,7 +476,7 @@
       </midi-instrument>
     </score-part>
     <score-part id="P40">
-      <part-name>Bass — Advanced Bass Line</part-name>
+      <part-name>Bass — Level 4 Bass Line</part-name>
       <part-abbreviation>Cb.</part-abbreviation>
       <score-instrument id="P40-I1">
         <instrument-name>Cello</instrument-name>
@@ -1680,9 +1680,25 @@
           <step>E</step>
           <octave>4</octave>
         </pitch>
-        <duration>8</duration>
-        <type>quarter</type>
+        <duration>4</duration>
+        <type>eighth</type>
         <notehead color="#1D4ED8">normal</notehead>
+        <beam number="1">begin</beam>
+        <notations>
+          <technical>
+            <fingering>1</fingering>
+          </technical>
+        </notations>
+      </note>
+      <note color="#1D4ED8">
+        <pitch>
+          <step>E</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>4</duration>
+        <type>eighth</type>
+        <notehead color="#1D4ED8">normal</notehead>
+        <beam number="1">end</beam>
         <notations>
           <technical>
             <fingering>1</fingering>
@@ -1708,9 +1724,25 @@
           <step>E</step>
           <octave>4</octave>
         </pitch>
-        <duration>8</duration>
-        <type>quarter</type>
+        <duration>4</duration>
+        <type>eighth</type>
         <notehead color="#1D4ED8">normal</notehead>
+        <beam number="1">begin</beam>
+        <notations>
+          <technical>
+            <fingering>1</fingering>
+          </technical>
+        </notations>
+      </note>
+      <note color="#1D4ED8">
+        <pitch>
+          <step>E</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>4</duration>
+        <type>eighth</type>
+        <notehead color="#1D4ED8">normal</notehead>
+        <beam number="1">end</beam>
         <notations>
           <technical>
             <fingering>1</fingering>
@@ -1739,9 +1771,11 @@
           <octave>3</octave>
         </pitch>
         <duration>8</duration>
+        <tie type="start" />
         <type>quarter</type>
         <notehead color="#15803D">normal</notehead>
         <notations>
+          <tied type="start" />
           <technical>
             <fingering>1</fingering>
           </technical>
@@ -1749,15 +1783,17 @@
       </note>
       <note color="#15803D">
         <pitch>
-          <step>C</step>
-          <octave>4</octave>
+          <step>A</step>
+          <octave>3</octave>
         </pitch>
         <duration>8</duration>
+        <tie type="stop" />
         <type>quarter</type>
         <notehead color="#15803D">normal</notehead>
         <notations>
+          <tied type="stop" />
           <technical>
-            <fingering>3</fingering>
+            <fingering>1</fingering>
           </technical>
         </notations>
       </note>
@@ -1796,9 +1832,25 @@
           <step>D</step>
           <octave>4</octave>
         </pitch>
-        <duration>8</duration>
-        <type>quarter</type>
+        <duration>4</duration>
+        <type>eighth</type>
         <notehead color="#1D4ED8">normal</notehead>
+        <beam number="1">begin</beam>
+        <notations>
+          <technical>
+            <fingering>0</fingering>
+          </technical>
+        </notations>
+      </note>
+      <note color="#1D4ED8">
+        <pitch>
+          <step>D</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>4</duration>
+        <type>eighth</type>
+        <notehead color="#1D4ED8">normal</notehead>
+        <beam number="1">end</beam>
         <notations>
           <technical>
             <fingering>0</fingering>
@@ -1824,9 +1876,25 @@
           <step>D</step>
           <octave>4</octave>
         </pitch>
-        <duration>8</duration>
-        <type>quarter</type>
+        <duration>4</duration>
+        <type>eighth</type>
         <notehead color="#1D4ED8">normal</notehead>
+        <beam number="1">begin</beam>
+        <notations>
+          <technical>
+            <fingering>0</fingering>
+          </technical>
+        </notations>
+      </note>
+      <note color="#1D4ED8">
+        <pitch>
+          <step>D</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>4</duration>
+        <type>eighth</type>
+        <notehead color="#1D4ED8">normal</notehead>
+        <beam number="1">end</beam>
         <notations>
           <technical>
             <fingering>0</fingering>
@@ -1841,23 +1909,27 @@
           <octave>4</octave>
         </pitch>
         <duration>8</duration>
+        <tie type="start" />
         <type>quarter</type>
         <notehead color="#1D4ED8">normal</notehead>
         <notations>
+          <tied type="start" />
           <technical>
             <fingering>0</fingering>
           </technical>
         </notations>
       </note>
-      <note color="#15803D">
+      <note color="#1D4ED8">
         <pitch>
-          <step>G</step>
-          <octave>3</octave>
+          <step>D</step>
+          <octave>4</octave>
         </pitch>
         <duration>8</duration>
+        <tie type="stop" />
         <type>quarter</type>
-        <notehead color="#15803D">normal</notehead>
+        <notehead color="#1D4ED8">normal</notehead>
         <notations>
+          <tied type="stop" />
           <technical>
             <fingering>0</fingering>
           </technical>
@@ -1912,9 +1984,25 @@
           <step>E</step>
           <octave>4</octave>
         </pitch>
-        <duration>8</duration>
-        <type>quarter</type>
+        <duration>4</duration>
+        <type>eighth</type>
         <notehead color="#1D4ED8">normal</notehead>
+        <beam number="1">begin</beam>
+        <notations>
+          <technical>
+            <fingering>1</fingering>
+          </technical>
+        </notations>
+      </note>
+      <note color="#1D4ED8">
+        <pitch>
+          <step>E</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>4</duration>
+        <type>eighth</type>
+        <notehead color="#1D4ED8">normal</notehead>
+        <beam number="1">end</beam>
         <notations>
           <technical>
             <fingering>1</fingering>
@@ -1940,9 +2028,25 @@
           <step>E</step>
           <octave>4</octave>
         </pitch>
-        <duration>8</duration>
-        <type>quarter</type>
+        <duration>4</duration>
+        <type>eighth</type>
         <notehead color="#1D4ED8">normal</notehead>
+        <beam number="1">begin</beam>
+        <notations>
+          <technical>
+            <fingering>1</fingering>
+          </technical>
+        </notations>
+      </note>
+      <note color="#1D4ED8">
+        <pitch>
+          <step>E</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>4</duration>
+        <type>eighth</type>
+        <notehead color="#1D4ED8">normal</notehead>
+        <beam number="1">end</beam>
         <notations>
           <technical>
             <fingering>1</fingering>
@@ -2139,8 +2243,23 @@
           <step>E</step>
           <octave>4</octave>
         </pitch>
-        <duration>16</duration>
-        <type>half</type>
+        <duration>12</duration>
+        <type>quarter</type>
+        <dot />
+        <notehead color="#1D4ED8">normal</notehead>
+        <notations>
+          <technical>
+            <fingering>1</fingering>
+          </technical>
+        </notations>
+      </note>
+      <note color="#1D4ED8">
+        <pitch>
+          <step>E</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>4</duration>
+        <type>eighth</type>
         <notehead color="#1D4ED8">normal</notehead>
         <notations>
           <technical>
@@ -2170,9 +2289,11 @@
           <octave>3</octave>
         </pitch>
         <duration>8</duration>
+        <tie type="start" />
         <type>quarter</type>
         <notehead color="#15803D">normal</notehead>
         <notations>
+          <tied type="start" />
           <technical>
             <fingering>1</fingering>
           </technical>
@@ -2180,15 +2301,17 @@
       </note>
       <note color="#15803D">
         <pitch>
-          <step>C</step>
-          <octave>4</octave>
+          <step>A</step>
+          <octave>3</octave>
         </pitch>
         <duration>8</duration>
+        <tie type="stop" />
         <type>quarter</type>
         <notehead color="#15803D">normal</notehead>
         <notations>
+          <tied type="stop" />
           <technical>
-            <fingering>3</fingering>
+            <fingering>1</fingering>
           </technical>
         </notations>
       </note>
@@ -2227,8 +2350,23 @@
           <step>D</step>
           <octave>4</octave>
         </pitch>
-        <duration>16</duration>
-        <type>half</type>
+        <duration>12</duration>
+        <type>quarter</type>
+        <dot />
+        <notehead color="#1D4ED8">normal</notehead>
+        <notations>
+          <technical>
+            <fingering>0</fingering>
+          </technical>
+        </notations>
+      </note>
+      <note color="#1D4ED8">
+        <pitch>
+          <step>D</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>4</duration>
+        <type>eighth</type>
         <notehead color="#1D4ED8">normal</notehead>
         <notations>
           <technical>
@@ -2244,23 +2382,27 @@
           <octave>4</octave>
         </pitch>
         <duration>8</duration>
+        <tie type="start" />
         <type>quarter</type>
         <notehead color="#1D4ED8">normal</notehead>
         <notations>
+          <tied type="start" />
           <technical>
             <fingering>0</fingering>
           </technical>
         </notations>
       </note>
-      <note color="#15803D">
+      <note color="#1D4ED8">
         <pitch>
-          <step>G</step>
-          <octave>3</octave>
+          <step>D</step>
+          <octave>4</octave>
         </pitch>
         <duration>8</duration>
+        <tie type="stop" />
         <type>quarter</type>
-        <notehead color="#15803D">normal</notehead>
+        <notehead color="#1D4ED8">normal</notehead>
         <notations>
+          <tied type="stop" />
           <technical>
             <fingering>0</fingering>
           </technical>
@@ -2315,8 +2457,23 @@
           <step>E</step>
           <octave>4</octave>
         </pitch>
-        <duration>16</duration>
-        <type>half</type>
+        <duration>12</duration>
+        <type>quarter</type>
+        <dot />
+        <notehead color="#1D4ED8">normal</notehead>
+        <notations>
+          <technical>
+            <fingering>1</fingering>
+          </technical>
+        </notations>
+      </note>
+      <note color="#1D4ED8">
+        <pitch>
+          <step>E</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>4</duration>
+        <type>eighth</type>
         <notehead color="#1D4ED8">normal</notehead>
         <notations>
           <technical>
@@ -2532,9 +2689,25 @@
           <step>E</step>
           <octave>4</octave>
         </pitch>
-        <duration>8</duration>
-        <type>quarter</type>
+        <duration>4</duration>
+        <type>eighth</type>
         <notehead color="#1D4ED8">normal</notehead>
+        <beam number="1">begin</beam>
+        <notations>
+          <technical>
+            <fingering>1</fingering>
+          </technical>
+        </notations>
+      </note>
+      <note color="#1D4ED8">
+        <pitch>
+          <step>E</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>4</duration>
+        <type>eighth</type>
+        <notehead color="#1D4ED8">normal</notehead>
+        <beam number="1">end</beam>
         <notations>
           <technical>
             <fingering>1</fingering>
@@ -2560,9 +2733,25 @@
           <step>E</step>
           <octave>4</octave>
         </pitch>
-        <duration>8</duration>
-        <type>quarter</type>
+        <duration>4</duration>
+        <type>eighth</type>
         <notehead color="#1D4ED8">normal</notehead>
+        <beam number="1">begin</beam>
+        <notations>
+          <technical>
+            <fingering>1</fingering>
+          </technical>
+        </notations>
+      </note>
+      <note color="#1D4ED8">
+        <pitch>
+          <step>E</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>4</duration>
+        <type>eighth</type>
+        <notehead color="#1D4ED8">normal</notehead>
+        <beam number="1">end</beam>
         <notations>
           <technical>
             <fingering>1</fingering>
@@ -2591,9 +2780,11 @@
           <octave>3</octave>
         </pitch>
         <duration>8</duration>
+        <tie type="start" />
         <type>quarter</type>
         <notehead color="#15803D">normal</notehead>
         <notations>
+          <tied type="start" />
           <technical>
             <fingering>1</fingering>
           </technical>
@@ -2601,15 +2792,17 @@
       </note>
       <note color="#15803D">
         <pitch>
-          <step>C</step>
-          <octave>4</octave>
+          <step>A</step>
+          <octave>3</octave>
         </pitch>
         <duration>8</duration>
+        <tie type="stop" />
         <type>quarter</type>
         <notehead color="#15803D">normal</notehead>
         <notations>
+          <tied type="stop" />
           <technical>
-            <fingering>3</fingering>
+            <fingering>1</fingering>
           </technical>
         </notations>
       </note>
@@ -2648,9 +2841,25 @@
           <step>D</step>
           <octave>4</octave>
         </pitch>
-        <duration>8</duration>
-        <type>quarter</type>
+        <duration>4</duration>
+        <type>eighth</type>
         <notehead color="#1D4ED8">normal</notehead>
+        <beam number="1">begin</beam>
+        <notations>
+          <technical>
+            <fingering>0</fingering>
+          </technical>
+        </notations>
+      </note>
+      <note color="#1D4ED8">
+        <pitch>
+          <step>D</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>4</duration>
+        <type>eighth</type>
+        <notehead color="#1D4ED8">normal</notehead>
+        <beam number="1">end</beam>
         <notations>
           <technical>
             <fingering>0</fingering>
@@ -2676,9 +2885,25 @@
           <step>D</step>
           <octave>4</octave>
         </pitch>
-        <duration>8</duration>
-        <type>quarter</type>
+        <duration>4</duration>
+        <type>eighth</type>
         <notehead color="#1D4ED8">normal</notehead>
+        <beam number="1">begin</beam>
+        <notations>
+          <technical>
+            <fingering>0</fingering>
+          </technical>
+        </notations>
+      </note>
+      <note color="#1D4ED8">
+        <pitch>
+          <step>D</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>4</duration>
+        <type>eighth</type>
+        <notehead color="#1D4ED8">normal</notehead>
+        <beam number="1">end</beam>
         <notations>
           <technical>
             <fingering>0</fingering>
@@ -2693,23 +2918,27 @@
           <octave>4</octave>
         </pitch>
         <duration>8</duration>
+        <tie type="start" />
         <type>quarter</type>
         <notehead color="#1D4ED8">normal</notehead>
         <notations>
+          <tied type="start" />
           <technical>
             <fingering>0</fingering>
           </technical>
         </notations>
       </note>
-      <note color="#15803D">
+      <note color="#1D4ED8">
         <pitch>
-          <step>G</step>
-          <octave>3</octave>
+          <step>D</step>
+          <octave>4</octave>
         </pitch>
         <duration>8</duration>
+        <tie type="stop" />
         <type>quarter</type>
-        <notehead color="#15803D">normal</notehead>
+        <notehead color="#1D4ED8">normal</notehead>
         <notations>
+          <tied type="stop" />
           <technical>
             <fingering>0</fingering>
           </technical>
@@ -2764,9 +2993,25 @@
           <step>E</step>
           <octave>4</octave>
         </pitch>
-        <duration>8</duration>
-        <type>quarter</type>
+        <duration>4</duration>
+        <type>eighth</type>
         <notehead color="#1D4ED8">normal</notehead>
+        <beam number="1">begin</beam>
+        <notations>
+          <technical>
+            <fingering>1</fingering>
+          </technical>
+        </notations>
+      </note>
+      <note color="#1D4ED8">
+        <pitch>
+          <step>E</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>4</duration>
+        <type>eighth</type>
+        <notehead color="#1D4ED8">normal</notehead>
+        <beam number="1">end</beam>
         <notations>
           <technical>
             <fingering>1</fingering>
@@ -2792,9 +3037,25 @@
           <step>E</step>
           <octave>4</octave>
         </pitch>
-        <duration>8</duration>
-        <type>quarter</type>
+        <duration>4</duration>
+        <type>eighth</type>
         <notehead color="#1D4ED8">normal</notehead>
+        <beam number="1">begin</beam>
+        <notations>
+          <technical>
+            <fingering>1</fingering>
+          </technical>
+        </notations>
+      </note>
+      <note color="#1D4ED8">
+        <pitch>
+          <step>E</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>4</duration>
+        <type>eighth</type>
+        <notehead color="#1D4ED8">normal</notehead>
+        <beam number="1">end</beam>
         <notations>
           <technical>
             <fingering>1</fingering>
@@ -2991,8 +3252,23 @@
           <step>E</step>
           <octave>4</octave>
         </pitch>
-        <duration>16</duration>
-        <type>half</type>
+        <duration>12</duration>
+        <type>quarter</type>
+        <dot />
+        <notehead color="#1D4ED8">normal</notehead>
+        <notations>
+          <technical>
+            <fingering>1</fingering>
+          </technical>
+        </notations>
+      </note>
+      <note color="#1D4ED8">
+        <pitch>
+          <step>E</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>4</duration>
+        <type>eighth</type>
         <notehead color="#1D4ED8">normal</notehead>
         <notations>
           <technical>
@@ -3022,9 +3298,11 @@
           <octave>3</octave>
         </pitch>
         <duration>8</duration>
+        <tie type="start" />
         <type>quarter</type>
         <notehead color="#15803D">normal</notehead>
         <notations>
+          <tied type="start" />
           <technical>
             <fingering>1</fingering>
           </technical>
@@ -3032,15 +3310,17 @@
       </note>
       <note color="#15803D">
         <pitch>
-          <step>C</step>
-          <octave>4</octave>
+          <step>A</step>
+          <octave>3</octave>
         </pitch>
         <duration>8</duration>
+        <tie type="stop" />
         <type>quarter</type>
         <notehead color="#15803D">normal</notehead>
         <notations>
+          <tied type="stop" />
           <technical>
-            <fingering>3</fingering>
+            <fingering>1</fingering>
           </technical>
         </notations>
       </note>
@@ -3079,8 +3359,23 @@
           <step>D</step>
           <octave>4</octave>
         </pitch>
-        <duration>16</duration>
-        <type>half</type>
+        <duration>12</duration>
+        <type>quarter</type>
+        <dot />
+        <notehead color="#1D4ED8">normal</notehead>
+        <notations>
+          <technical>
+            <fingering>0</fingering>
+          </technical>
+        </notations>
+      </note>
+      <note color="#1D4ED8">
+        <pitch>
+          <step>D</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>4</duration>
+        <type>eighth</type>
         <notehead color="#1D4ED8">normal</notehead>
         <notations>
           <technical>
@@ -3096,23 +3391,27 @@
           <octave>4</octave>
         </pitch>
         <duration>8</duration>
+        <tie type="start" />
         <type>quarter</type>
         <notehead color="#1D4ED8">normal</notehead>
         <notations>
+          <tied type="start" />
           <technical>
             <fingering>0</fingering>
           </technical>
         </notations>
       </note>
-      <note color="#15803D">
+      <note color="#1D4ED8">
         <pitch>
-          <step>G</step>
-          <octave>3</octave>
+          <step>D</step>
+          <octave>4</octave>
         </pitch>
         <duration>8</duration>
+        <tie type="stop" />
         <type>quarter</type>
-        <notehead color="#15803D">normal</notehead>
+        <notehead color="#1D4ED8">normal</notehead>
         <notations>
+          <tied type="stop" />
           <technical>
             <fingering>0</fingering>
           </technical>
@@ -3167,8 +3466,23 @@
           <step>E</step>
           <octave>4</octave>
         </pitch>
-        <duration>16</duration>
-        <type>half</type>
+        <duration>12</duration>
+        <type>quarter</type>
+        <dot />
+        <notehead color="#1D4ED8">normal</notehead>
+        <notations>
+          <technical>
+            <fingering>1</fingering>
+          </technical>
+        </notations>
+      </note>
+      <note color="#1D4ED8">
+        <pitch>
+          <step>E</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>4</duration>
+        <type>eighth</type>
         <notehead color="#1D4ED8">normal</notehead>
         <notations>
           <technical>
@@ -3384,9 +3698,25 @@
           <step>E</step>
           <octave>3</octave>
         </pitch>
-        <duration>8</duration>
-        <type>quarter</type>
+        <duration>4</duration>
+        <type>eighth</type>
         <notehead color="#1D4ED8">normal</notehead>
+        <beam number="1">begin</beam>
+        <notations>
+          <technical>
+            <fingering>1</fingering>
+          </technical>
+        </notations>
+      </note>
+      <note color="#1D4ED8">
+        <pitch>
+          <step>E</step>
+          <octave>3</octave>
+        </pitch>
+        <duration>4</duration>
+        <type>eighth</type>
+        <notehead color="#1D4ED8">normal</notehead>
+        <beam number="1">end</beam>
         <notations>
           <technical>
             <fingering>1</fingering>
@@ -3412,9 +3742,25 @@
           <step>E</step>
           <octave>3</octave>
         </pitch>
-        <duration>8</duration>
-        <type>quarter</type>
+        <duration>4</duration>
+        <type>eighth</type>
         <notehead color="#1D4ED8">normal</notehead>
+        <beam number="1">begin</beam>
+        <notations>
+          <technical>
+            <fingering>1</fingering>
+          </technical>
+        </notations>
+      </note>
+      <note color="#1D4ED8">
+        <pitch>
+          <step>E</step>
+          <octave>3</octave>
+        </pitch>
+        <duration>4</duration>
+        <type>eighth</type>
+        <notehead color="#1D4ED8">normal</notehead>
+        <beam number="1">end</beam>
         <notations>
           <technical>
             <fingering>1</fingering>
@@ -3443,9 +3789,11 @@
           <octave>2</octave>
         </pitch>
         <duration>8</duration>
+        <tie type="start" />
         <type>quarter</type>
         <notehead color="#15803D">normal</notehead>
         <notations>
+          <tied type="start" />
           <technical>
             <fingering>1</fingering>
           </technical>
@@ -3453,15 +3801,17 @@
       </note>
       <note color="#15803D">
         <pitch>
-          <step>C</step>
-          <octave>3</octave>
+          <step>A</step>
+          <octave>2</octave>
         </pitch>
         <duration>8</duration>
+        <tie type="stop" />
         <type>quarter</type>
         <notehead color="#15803D">normal</notehead>
         <notations>
+          <tied type="stop" />
           <technical>
-            <fingering>4</fingering>
+            <fingering>1</fingering>
           </technical>
         </notations>
       </note>
@@ -3500,9 +3850,25 @@
           <step>D</step>
           <octave>3</octave>
         </pitch>
-        <duration>8</duration>
-        <type>quarter</type>
+        <duration>4</duration>
+        <type>eighth</type>
         <notehead color="#1D4ED8">normal</notehead>
+        <beam number="1">begin</beam>
+        <notations>
+          <technical>
+            <fingering>0</fingering>
+          </technical>
+        </notations>
+      </note>
+      <note color="#1D4ED8">
+        <pitch>
+          <step>D</step>
+          <octave>3</octave>
+        </pitch>
+        <duration>4</duration>
+        <type>eighth</type>
+        <notehead color="#1D4ED8">normal</notehead>
+        <beam number="1">end</beam>
         <notations>
           <technical>
             <fingering>0</fingering>
@@ -3528,9 +3894,25 @@
           <step>D</step>
           <octave>3</octave>
         </pitch>
-        <duration>8</duration>
-        <type>quarter</type>
+        <duration>4</duration>
+        <type>eighth</type>
         <notehead color="#1D4ED8">normal</notehead>
+        <beam number="1">begin</beam>
+        <notations>
+          <technical>
+            <fingering>0</fingering>
+          </technical>
+        </notations>
+      </note>
+      <note color="#1D4ED8">
+        <pitch>
+          <step>D</step>
+          <octave>3</octave>
+        </pitch>
+        <duration>4</duration>
+        <type>eighth</type>
+        <notehead color="#1D4ED8">normal</notehead>
+        <beam number="1">end</beam>
         <notations>
           <technical>
             <fingering>0</fingering>
@@ -3545,23 +3927,27 @@
           <octave>3</octave>
         </pitch>
         <duration>8</duration>
+        <tie type="start" />
         <type>quarter</type>
         <notehead color="#1D4ED8">normal</notehead>
         <notations>
+          <tied type="start" />
           <technical>
             <fingering>0</fingering>
           </technical>
         </notations>
       </note>
-      <note color="#15803D">
+      <note color="#1D4ED8">
         <pitch>
-          <step>G</step>
-          <octave>2</octave>
+          <step>D</step>
+          <octave>3</octave>
         </pitch>
         <duration>8</duration>
+        <tie type="stop" />
         <type>quarter</type>
-        <notehead color="#15803D">normal</notehead>
+        <notehead color="#1D4ED8">normal</notehead>
         <notations>
+          <tied type="stop" />
           <technical>
             <fingering>0</fingering>
           </technical>
@@ -3616,9 +4002,25 @@
           <step>E</step>
           <octave>3</octave>
         </pitch>
-        <duration>8</duration>
-        <type>quarter</type>
+        <duration>4</duration>
+        <type>eighth</type>
         <notehead color="#1D4ED8">normal</notehead>
+        <beam number="1">begin</beam>
+        <notations>
+          <technical>
+            <fingering>1</fingering>
+          </technical>
+        </notations>
+      </note>
+      <note color="#1D4ED8">
+        <pitch>
+          <step>E</step>
+          <octave>3</octave>
+        </pitch>
+        <duration>4</duration>
+        <type>eighth</type>
+        <notehead color="#1D4ED8">normal</notehead>
+        <beam number="1">end</beam>
         <notations>
           <technical>
             <fingering>1</fingering>
@@ -3644,9 +4046,25 @@
           <step>E</step>
           <octave>3</octave>
         </pitch>
-        <duration>8</duration>
-        <type>quarter</type>
+        <duration>4</duration>
+        <type>eighth</type>
         <notehead color="#1D4ED8">normal</notehead>
+        <beam number="1">begin</beam>
+        <notations>
+          <technical>
+            <fingering>1</fingering>
+          </technical>
+        </notations>
+      </note>
+      <note color="#1D4ED8">
+        <pitch>
+          <step>E</step>
+          <octave>3</octave>
+        </pitch>
+        <duration>4</duration>
+        <type>eighth</type>
+        <notehead color="#1D4ED8">normal</notehead>
+        <beam number="1">end</beam>
         <notations>
           <technical>
             <fingering>1</fingering>
@@ -3843,8 +4261,23 @@
           <step>E</step>
           <octave>3</octave>
         </pitch>
-        <duration>16</duration>
-        <type>half</type>
+        <duration>12</duration>
+        <type>quarter</type>
+        <dot />
+        <notehead color="#1D4ED8">normal</notehead>
+        <notations>
+          <technical>
+            <fingering>1</fingering>
+          </technical>
+        </notations>
+      </note>
+      <note color="#1D4ED8">
+        <pitch>
+          <step>E</step>
+          <octave>3</octave>
+        </pitch>
+        <duration>4</duration>
+        <type>eighth</type>
         <notehead color="#1D4ED8">normal</notehead>
         <notations>
           <technical>
@@ -3874,9 +4307,11 @@
           <octave>2</octave>
         </pitch>
         <duration>8</duration>
+        <tie type="start" />
         <type>quarter</type>
         <notehead color="#15803D">normal</notehead>
         <notations>
+          <tied type="start" />
           <technical>
             <fingering>1</fingering>
           </technical>
@@ -3884,15 +4319,17 @@
       </note>
       <note color="#15803D">
         <pitch>
-          <step>C</step>
-          <octave>3</octave>
+          <step>A</step>
+          <octave>2</octave>
         </pitch>
         <duration>8</duration>
+        <tie type="stop" />
         <type>quarter</type>
         <notehead color="#15803D">normal</notehead>
         <notations>
+          <tied type="stop" />
           <technical>
-            <fingering>4</fingering>
+            <fingering>1</fingering>
           </technical>
         </notations>
       </note>
@@ -3931,8 +4368,23 @@
           <step>D</step>
           <octave>3</octave>
         </pitch>
-        <duration>16</duration>
-        <type>half</type>
+        <duration>12</duration>
+        <type>quarter</type>
+        <dot />
+        <notehead color="#1D4ED8">normal</notehead>
+        <notations>
+          <technical>
+            <fingering>0</fingering>
+          </technical>
+        </notations>
+      </note>
+      <note color="#1D4ED8">
+        <pitch>
+          <step>D</step>
+          <octave>3</octave>
+        </pitch>
+        <duration>4</duration>
+        <type>eighth</type>
         <notehead color="#1D4ED8">normal</notehead>
         <notations>
           <technical>
@@ -3948,23 +4400,27 @@
           <octave>3</octave>
         </pitch>
         <duration>8</duration>
+        <tie type="start" />
         <type>quarter</type>
         <notehead color="#1D4ED8">normal</notehead>
         <notations>
+          <tied type="start" />
           <technical>
             <fingering>0</fingering>
           </technical>
         </notations>
       </note>
-      <note color="#15803D">
+      <note color="#1D4ED8">
         <pitch>
-          <step>G</step>
-          <octave>2</octave>
+          <step>D</step>
+          <octave>3</octave>
         </pitch>
         <duration>8</duration>
+        <tie type="stop" />
         <type>quarter</type>
-        <notehead color="#15803D">normal</notehead>
+        <notehead color="#1D4ED8">normal</notehead>
         <notations>
+          <tied type="stop" />
           <technical>
             <fingering>0</fingering>
           </technical>
@@ -4019,8 +4475,23 @@
           <step>E</step>
           <octave>3</octave>
         </pitch>
-        <duration>16</duration>
-        <type>half</type>
+        <duration>12</duration>
+        <type>quarter</type>
+        <dot />
+        <notehead color="#1D4ED8">normal</notehead>
+        <notations>
+          <technical>
+            <fingering>1</fingering>
+          </technical>
+        </notations>
+      </note>
+      <note color="#1D4ED8">
+        <pitch>
+          <step>E</step>
+          <octave>3</octave>
+        </pitch>
+        <duration>4</duration>
+        <type>eighth</type>
         <notehead color="#1D4ED8">normal</notehead>
         <notations>
           <technical>
@@ -4241,9 +4712,25 @@
           <step>E</step>
           <octave>3</octave>
         </pitch>
-        <duration>8</duration>
-        <type>quarter</type>
+        <duration>4</duration>
+        <type>eighth</type>
         <notehead color="#1D4ED8">normal</notehead>
+        <beam number="1">begin</beam>
+        <notations>
+          <technical>
+            <fingering>1</fingering>
+          </technical>
+        </notations>
+      </note>
+      <note color="#1D4ED8">
+        <pitch>
+          <step>E</step>
+          <octave>3</octave>
+        </pitch>
+        <duration>4</duration>
+        <type>eighth</type>
+        <notehead color="#1D4ED8">normal</notehead>
+        <beam number="1">end</beam>
         <notations>
           <technical>
             <fingering>1</fingering>
@@ -4269,9 +4756,25 @@
           <step>E</step>
           <octave>3</octave>
         </pitch>
-        <duration>8</duration>
-        <type>quarter</type>
+        <duration>4</duration>
+        <type>eighth</type>
         <notehead color="#1D4ED8">normal</notehead>
+        <beam number="1">begin</beam>
+        <notations>
+          <technical>
+            <fingering>1</fingering>
+          </technical>
+        </notations>
+      </note>
+      <note color="#1D4ED8">
+        <pitch>
+          <step>E</step>
+          <octave>3</octave>
+        </pitch>
+        <duration>4</duration>
+        <type>eighth</type>
+        <notehead color="#1D4ED8">normal</notehead>
+        <beam number="1">end</beam>
         <notations>
           <technical>
             <fingering>1</fingering>
@@ -4299,10 +4802,28 @@
           <step>A</step>
           <octave>2</octave>
         </pitch>
-        <duration>16</duration>
-        <type>half</type>
+        <duration>8</duration>
+        <tie type="start" />
+        <type>quarter</type>
         <notehead color="#DC2626">normal</notehead>
         <notations>
+          <tied type="start" />
+          <technical>
+            <fingering>0</fingering>
+          </technical>
+        </notations>
+      </note>
+      <note color="#DC2626">
+        <pitch>
+          <step>A</step>
+          <octave>2</octave>
+        </pitch>
+        <duration>8</duration>
+        <tie type="stop" />
+        <type>quarter</type>
+        <notehead color="#DC2626">normal</notehead>
+        <notations>
+          <tied type="stop" />
           <technical>
             <fingering>0</fingering>
           </technical>
@@ -4343,9 +4864,25 @@
           <step>D</step>
           <octave>3</octave>
         </pitch>
-        <duration>8</duration>
-        <type>quarter</type>
+        <duration>4</duration>
+        <type>eighth</type>
         <notehead color="#1D4ED8">normal</notehead>
+        <beam number="1">begin</beam>
+        <notations>
+          <technical>
+            <fingering>0</fingering>
+          </technical>
+        </notations>
+      </note>
+      <note color="#1D4ED8">
+        <pitch>
+          <step>D</step>
+          <octave>3</octave>
+        </pitch>
+        <duration>4</duration>
+        <type>eighth</type>
+        <notehead color="#1D4ED8">normal</notehead>
+        <beam number="1">end</beam>
         <notations>
           <technical>
             <fingering>0</fingering>
@@ -4371,9 +4908,25 @@
           <step>D</step>
           <octave>3</octave>
         </pitch>
-        <duration>8</duration>
-        <type>quarter</type>
+        <duration>4</duration>
+        <type>eighth</type>
         <notehead color="#1D4ED8">normal</notehead>
+        <beam number="1">begin</beam>
+        <notations>
+          <technical>
+            <fingering>0</fingering>
+          </technical>
+        </notations>
+      </note>
+      <note color="#1D4ED8">
+        <pitch>
+          <step>D</step>
+          <octave>3</octave>
+        </pitch>
+        <duration>4</duration>
+        <type>eighth</type>
+        <notehead color="#1D4ED8">normal</notehead>
+        <beam number="1">end</beam>
         <notations>
           <technical>
             <fingering>0</fingering>
@@ -4387,10 +4940,28 @@
           <step>D</step>
           <octave>3</octave>
         </pitch>
-        <duration>16</duration>
-        <type>half</type>
+        <duration>8</duration>
+        <tie type="start" />
+        <type>quarter</type>
         <notehead color="#1D4ED8">normal</notehead>
         <notations>
+          <tied type="start" />
+          <technical>
+            <fingering>0</fingering>
+          </technical>
+        </notations>
+      </note>
+      <note color="#1D4ED8">
+        <pitch>
+          <step>D</step>
+          <octave>3</octave>
+        </pitch>
+        <duration>8</duration>
+        <tie type="stop" />
+        <type>quarter</type>
+        <notehead color="#1D4ED8">normal</notehead>
+        <notations>
+          <tied type="stop" />
           <technical>
             <fingering>0</fingering>
           </technical>
@@ -4445,9 +5016,25 @@
           <step>E</step>
           <octave>3</octave>
         </pitch>
-        <duration>8</duration>
-        <type>quarter</type>
+        <duration>4</duration>
+        <type>eighth</type>
         <notehead color="#1D4ED8">normal</notehead>
+        <beam number="1">begin</beam>
+        <notations>
+          <technical>
+            <fingering>1</fingering>
+          </technical>
+        </notations>
+      </note>
+      <note color="#1D4ED8">
+        <pitch>
+          <step>E</step>
+          <octave>3</octave>
+        </pitch>
+        <duration>4</duration>
+        <type>eighth</type>
+        <notehead color="#1D4ED8">normal</notehead>
+        <beam number="1">end</beam>
         <notations>
           <technical>
             <fingering>1</fingering>
@@ -4473,9 +5060,25 @@
           <step>E</step>
           <octave>3</octave>
         </pitch>
-        <duration>8</duration>
-        <type>quarter</type>
+        <duration>4</duration>
+        <type>eighth</type>
         <notehead color="#1D4ED8">normal</notehead>
+        <beam number="1">begin</beam>
+        <notations>
+          <technical>
+            <fingering>1</fingering>
+          </technical>
+        </notations>
+      </note>
+      <note color="#1D4ED8">
+        <pitch>
+          <step>E</step>
+          <octave>3</octave>
+        </pitch>
+        <duration>4</duration>
+        <type>eighth</type>
+        <notehead color="#1D4ED8">normal</notehead>
+        <beam number="1">end</beam>
         <notations>
           <technical>
             <fingering>1</fingering>
@@ -4672,8 +5275,23 @@
           <step>E</step>
           <octave>3</octave>
         </pitch>
-        <duration>16</duration>
-        <type>half</type>
+        <duration>12</duration>
+        <type>quarter</type>
+        <dot />
+        <notehead color="#1D4ED8">normal</notehead>
+        <notations>
+          <technical>
+            <fingering>1</fingering>
+          </technical>
+        </notations>
+      </note>
+      <note color="#1D4ED8">
+        <pitch>
+          <step>E</step>
+          <octave>3</octave>
+        </pitch>
+        <duration>4</duration>
+        <type>eighth</type>
         <notehead color="#1D4ED8">normal</notehead>
         <notations>
           <technical>
@@ -4702,10 +5320,28 @@
           <step>A</step>
           <octave>2</octave>
         </pitch>
-        <duration>16</duration>
-        <type>half</type>
+        <duration>8</duration>
+        <tie type="start" />
+        <type>quarter</type>
         <notehead color="#DC2626">normal</notehead>
         <notations>
+          <tied type="start" />
+          <technical>
+            <fingering>0</fingering>
+          </technical>
+        </notations>
+      </note>
+      <note color="#DC2626">
+        <pitch>
+          <step>A</step>
+          <octave>2</octave>
+        </pitch>
+        <duration>8</duration>
+        <tie type="stop" />
+        <type>quarter</type>
+        <notehead color="#DC2626">normal</notehead>
+        <notations>
+          <tied type="stop" />
           <technical>
             <fingering>0</fingering>
           </technical>
@@ -4746,8 +5382,23 @@
           <step>D</step>
           <octave>3</octave>
         </pitch>
-        <duration>16</duration>
-        <type>half</type>
+        <duration>12</duration>
+        <type>quarter</type>
+        <dot />
+        <notehead color="#1D4ED8">normal</notehead>
+        <notations>
+          <technical>
+            <fingering>0</fingering>
+          </technical>
+        </notations>
+      </note>
+      <note color="#1D4ED8">
+        <pitch>
+          <step>D</step>
+          <octave>3</octave>
+        </pitch>
+        <duration>4</duration>
+        <type>eighth</type>
         <notehead color="#1D4ED8">normal</notehead>
         <notations>
           <technical>
@@ -4762,10 +5413,28 @@
           <step>D</step>
           <octave>3</octave>
         </pitch>
-        <duration>16</duration>
-        <type>half</type>
+        <duration>8</duration>
+        <tie type="start" />
+        <type>quarter</type>
         <notehead color="#1D4ED8">normal</notehead>
         <notations>
+          <tied type="start" />
+          <technical>
+            <fingering>0</fingering>
+          </technical>
+        </notations>
+      </note>
+      <note color="#1D4ED8">
+        <pitch>
+          <step>D</step>
+          <octave>3</octave>
+        </pitch>
+        <duration>8</duration>
+        <tie type="stop" />
+        <type>quarter</type>
+        <notehead color="#1D4ED8">normal</notehead>
+        <notations>
+          <tied type="stop" />
           <technical>
             <fingering>0</fingering>
           </technical>
@@ -4820,8 +5489,23 @@
           <step>E</step>
           <octave>3</octave>
         </pitch>
-        <duration>16</duration>
-        <type>half</type>
+        <duration>12</duration>
+        <type>quarter</type>
+        <dot />
+        <notehead color="#1D4ED8">normal</notehead>
+        <notations>
+          <technical>
+            <fingering>1</fingering>
+          </technical>
+        </notations>
+      </note>
+      <note color="#1D4ED8">
+        <pitch>
+          <step>E</step>
+          <octave>3</octave>
+        </pitch>
+        <duration>4</duration>
+        <type>eighth</type>
         <notehead color="#1D4ED8">normal</notehead>
         <notations>
           <technical>
@@ -15055,7 +15739,7 @@
         <notehead color="#7C3AED">normal</notehead>
         <notations>
           <technical>
-            <fingering>↑4</fingering>
+            <fingering>3</fingering>
           </technical>
         </notations>
       </note>
@@ -15305,7 +15989,7 @@
         <notehead color="#7C3AED">normal</notehead>
         <notations>
           <technical>
-            <fingering>↑4</fingering>
+            <fingering>3</fingering>
           </technical>
         </notations>
       </note>

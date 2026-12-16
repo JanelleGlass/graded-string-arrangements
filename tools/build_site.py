@@ -231,9 +231,24 @@ def duet(names):
 PIANO = ', and piano'
 
 
+LEVEL_WAS = [('Level 1', 'Open Strings'), ('Level 2 ', 'Easy '), ('Level 3 ', ''), ('Level 4 ', 'Advanced ')]
+
+
+def old_level_name(name):
+    """A part named with Levels 1-4 (BUILD-SPEC section 3, Janelle 2026-12-15) under its name before: "Cello — Level 2
+    Bass Line" is "Cello — Easy Bass Line", "Viola — Level 3 Inner" is "Viola — Inner". The parts are in the same
+    order either way, so the reader's layouts match both (it shows the new names)."""
+    inst, dash, tier = name.partition(' — ')
+    for new, was in LEVEL_WAS:
+        if dash and tier.startswith(new):
+            return inst + dash + was + tier[len(new):]
+    return name
+
+
 def part_layout(slug, names):
     """Which of the reader's layouts the score's parts are in. Stops the build if they're in none.
     A part named "Piano" may come last, after 40, 42 or 44 parts in levels and voices (", and piano")."""
+    names = [old_level_name(n) for n in names]
     if len(names) > 1 and names[-1].strip() == 'Piano':
         base = part_layout(slug, names[:-1])
         if not base.startswith('levels and voices') or base == 'levels and voices, no cello or bass Inner':
