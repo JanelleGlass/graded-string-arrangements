@@ -15,8 +15,8 @@
 <style>body{margin:0;padding:0}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <script src="../../app/app.js?v=7ec61290e6"></script>
 <script src="../../app/together.js?v=bdf6e2344f"></script>
-<title>Shout on “Go, Tell It on the Mountain” — viola solo, Level 2 cello</title>
-<meta name="description" content="Read and play along with Shout on “Go, Tell It on the Mountain” — viola solo, Level 2 cello as a duet for viola and cello.">
+<title>Meditation on “What Child Is This” — viola solo with cello</title>
+<meta name="description" content="Read and play along with Meditation on “What Child Is This” — viola solo with cello as a trio for viola and two cellos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;1,500&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -706,18 +706,18 @@ body.following .host-only { display: none !important; }
 <div class="page">
   <header class="top">
     <div class="title-wrap">
-      <h1><button class="title-btn" id="infoBtn" type="button" aria-expanded="false" aria-controls="infoPop">Shout on “Go, Tell It on the Mountain” — viola solo, Level 2 cello<span class="info-i" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></svg></span><span class="sr"> — about this song</span></button></h1>
+      <h1><button class="title-btn" id="infoBtn" type="button" aria-expanded="false" aria-controls="infoPop">Meditation on “What Child Is This” — viola solo with cello<span class="info-i" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></svg></span><span class="sr"> — about this song</span></button></h1>
       <div class="info-pop" id="infoPop" role="dialog" aria-label="About this song" hidden>
         <button class="info-x" id="infoX" type="button" aria-label="Close">×</button>
         <p class="eyebrow">Christmas Collection</p>
-        <p class="info-title">Shout on “Go, Tell It on the Mountain” — viola solo, Level 2 cello</p>
-        <p class="info-src">African American spiritual</p>
+        <p class="info-title">Meditation on “What Child Is This” — viola solo with cello</p>
+        <p class="info-src">Traditional English tune (Greensleeves)</p>
         <dl class="info-facts">
-          <div><dt>Key</dt><dd>D major</dd></div>
-          <div><dt>Time</dt><dd>4/4</dd></div>
-          <div><dt>Length</dt><dd>48 bars</dd></div>
+          <div><dt>Key</dt><dd>A minor</dd></div>
+          <div><dt>Time</dt><dd>6/8</dd></div>
+          <div><dt>Length</dt><dd>38 bars</dd></div>
         </dl>
-        <p class="lede">A duet for viola and cello, in two parts. Pick your part, choose who plays along, and follow the music as it plays.</p>
+        <p class="lede">A trio for viola and two cellos, in three parts. Pick your part, choose who plays along, and follow the music as it plays.</p>
         <p class="info-teach" id="teachLine" hidden><button class="link" id="teachBtn" type="button">Teacher? Conduct your class</button></p>
       </div>
     </div>
@@ -831,7 +831,7 @@ body.following .host-only { display: none !important; }
 <script>
 (() => {
   // ---- Song setup. Each new song gets its own page with these four values changed. ----
-  const SCORE_URL = 'shout-go-tell-it-viola-cello-level-2-6bx8y3.xml?v=1bfc287253';
+  const SCORE_URL = 'meditation-what-child-viola-cellos-6bx8y3.xml?v=e6cc9ef2f8';
   const FONT_URL = '../../assets/font/Bravura.woff2?v=181e0e7c48';
   // String sounds: GeneralUser GS cut down to the violin, viola, cello, bass and pizzicato presets, as base64 text.
   const SOUNDFONT_URL = '../../assets/soundfont/strings-generaluser-sf2.b64.txt?v=bcdca70e5f';
@@ -840,7 +840,7 @@ body.following .host-only { display: none !important; }
   const PDF_URL = ''; // Paste the Payhip product link here when it exists.
   // Look ahead (notes vanish a little before they sound): only the sight-reading page has it (tools/build_site.py).
   const LOOK_AHEAD = false;
-  const BASE_TEMPO = 126; // written tempo, from bar 1 of the score
+  const BASE_TEMPO = 36; // written tempo, from bar 1 of the score
   // A score that changes tempo partway through: the tempo control reads as a percentage of the written tempos,
   // since a single "♩ =" number would only be right for the first section.
   const TEMPO_PERCENT = false;
@@ -923,14 +923,17 @@ body.following .host-only { display: none !important; }
   }
   // A duet (the sight-reading page's duets): two parts, one instrument each, named "Violin — Part 1" and "Viola — Part
   // 2" (the same instrument twice for two violins). Its id names the two instruments ("duet:01"), so saved choices find it
-  // before the score has loaded; the other instruments are greyed out.
+  // before the score has loaded; the other instruments are greyed out. Three parts the same way make a trio ("duet:122",
+  // a viola solo with two cello parts; Janelle, 2026-12-19).
   function duetRows(id) {
-    const m = /^duet:([0-3])([0-3])$/.exec(id || '');
+    const m = /^duet:([0-3]{2,3})$/.exec(id || '');
     if (!m) return undefined;
-    const insts = [Number(m[1]), Number(m[2])];
-    const who = insts[0] === insts[1] ? 'two ' + INSTRUMENTS[insts[0]].toLowerCase() + 's' : andList(insts.map(i => INSTRUMENTS[i].toLowerCase()));
+    const insts = [...m[1]].map(Number);
+    const counts = [...new Set(insts)].map(i => { const n = insts.filter(x => x === i).length, w = INSTRUMENTS[i].toLowerCase();
+      return n === 1 ? w : (n === 2 ? 'two ' : 'three ') + w + 's'; });
+    const who = andList(counts);
     if (!LAYOUTS[id]) LAYOUTS[id] = insts.map((i, k) => ({ name: 'Part ' + (k + 1), short: 'Part ' + (k + 1), insts: [i], duet: true, who,
-      note: k ? "The cello part (Level 2), to play with the viola solo." : "The viola solo." }));
+      note: ["The viola solo.", "Cello, Level 2: the easy cello part, to play with the viola solo.", "Cello, Level 1: open strings, plucked, to play with the viola solo."][k] }));
     return LAYOUTS[id];
   }
   const layoutRows = (id) => LAYOUTS[id] || oneLine(id) || duetRows(id);
@@ -946,8 +949,8 @@ body.following .host-only { display: none !important; }
     return want.length === names.length && want.every((w, k) => names[k].replace(/\s*\(pizz\.\)\s*$/, '').replace(/\s*[—–-]\s*/, ' — ').trim() === w);
   }) || oneLineOf(names) || duetOf(names) || 'tiers';
   function duetOf(names) {
-    const parts = names.map(n => /^(Violin|Viola|Cello|Bass)\s*[—–-]\s*Part ([12])$/.exec(n.trim()));
-    if (parts.length !== 2 || parts.some((p, k) => !p || p[2] !== String(k + 1))) return undefined;
+    const parts = names.map(n => /^(Violin|Viola|Cello|Bass)\s*[—–-]\s*Part ([123])$/.exec(n.trim()));
+    if (parts.length < 2 || parts.length > 3 || parts.some((p, k) => !p || p[2] !== String(k + 1))) return undefined;
     return 'duet:' + parts.map(p => INSTRUMENTS.indexOf(p[1])).join('');
   }
   function oneLineOf(names) {
@@ -994,8 +997,8 @@ body.following .host-only { display: none !important; }
   // Below 0.3 (Janelle, 2026-10-23: smaller, to see more of the piece at once) the counts shrink with the music.
   const ZOOMS = [0.15, 0.2, 0.25, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.15, 1.3, 1.5, 1.75];
   const store = {
-    get() { try { return JSON.parse(localStorage.getItem('shout-go-tell-it-viola-cello-level-2-6bx8y3-reader') || '{}'); } catch { return {}; } },
-    set(v) { try { localStorage.setItem('shout-go-tell-it-viola-cello-level-2-6bx8y3-reader', JSON.stringify(v)); } catch {} },
+    get() { try { return JSON.parse(localStorage.getItem('meditation-what-child-viola-cellos-6bx8y3-reader') || '{}'); } catch { return {}; } },
+    set(v) { try { localStorage.setItem('meditation-what-child-viola-cellos-6bx8y3-reader', JSON.stringify(v)); } catch {} },
   };
   const saved = store.get();
   // The parts last chosen on this device, on any song (Janelle, 2026-11-20: a cellist on Easy Bass Line opens the next
@@ -1398,7 +1401,7 @@ body.following .host-only { display: none !important; }
   // A part the song doesn't have (no cello or bass Inner in a 34-part song, no cello or bass Countermelody or Concert
   // part, no violin or bass in a piece for viola and cello): greyed out in its place, and a tap says why.
   function mixNone(list, kind, r, i) {
-    const why = 'No ' + ROWS[r].name + (ROWS[r].duet ? '' : ' part') + ' for ' + INSTRUMENTS[i].toLowerCase() + (ROWS[r].duet ? ': this duet is for ' + ROWS[r].who : ROWS[r].one ? ': this piece is for ' + ROWS[r].who
+    const why = 'No ' + ROWS[r].name + (ROWS[r].duet ? '' : ' part') + ' for ' + INSTRUMENTS[i].toLowerCase() + (ROWS[r].duet ? ': this ' + (ROWS.length === 3 ? 'trio' : 'duet') + ' is for ' + ROWS[r].who : ROWS[r].one ? ': this piece is for ' + ROWS[r].who
       : ROWS[r].extra ? ': it is written for violin and viola' : ' in this piece: cellos and basses play a Bass Line or a Melody');
     const b = mixTog(list, kind, kind + '-' + r + '-' + i, why, () => toast(why, 2600));
     b.classList.add('none'); b.setAttribute('aria-disabled', 'true');

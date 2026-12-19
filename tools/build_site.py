@@ -53,8 +53,8 @@ songs.json fields
 unlisted.json (Janelle, 2026-12-19: "in an obscure location", then "at the bottom of the page under one button"):
 songs kept out of the song list: the same fields as songs.json but no section. Their cards sit behind one button at the
 bottom of the home page (UNLISTED_BUTTON), above the footer; each page has a noindex line for search engines, and is in
-the offline copy like the others, since the home page links to it. part_notes (optional, a duet): the Parts panel's
-line for Part 1 and for Part 2, in place of the sight-reading page's. The file itself isn't served (.vercelignore).
+the offline copy like the others, since the home page links to it. part_notes (optional, a duet or trio): the Parts panel's
+line for each part, in place of the sight-reading page's. The file itself isn't served (.vercelignore).
 """
 import difflib, hashlib, html, json, re, sys
 import xml.etree.ElementTree as ET
@@ -225,13 +225,15 @@ def one_line(names):
 
 
 def duet(names):
-    """A duet: "<instrument> — Part 1" then "<instrument> — Part 2" (the sight-reading page's duets). The layout's name
-    says who plays it ("a duet for violin and viola"); None if the parts aren't like that."""
+    """A duet: "<instrument> — Part 1" then "<instrument> — Part 2" (the sight-reading page's duets), or a trio with a
+    "Part 3" the same way (a viola solo with two cello parts; Janelle, 2026-12-19). The layout's name says who plays it
+    ("a duet for violin and viola", "a trio for viola and two cellos"); None if the parts aren't like that."""
     found = [PART_NAME.match(n.strip()) for n in names]
-    if len(found) != 2 or not all(found) or [m.group(2) for m in found] != ['Part 1', 'Part 2']:
+    if not 2 <= len(found) <= 3 or not all(found) or [m.group(2) for m in found] != [f'Part {k + 1}' for k in range(len(found))]:
         return None
     insts = [m.group(1).lower() for m in found]
-    return 'a duet for ' + (f'two {insts[0]}s' if insts[0] == insts[1] else and_list(insts))
+    who = [i if insts.count(i) == 1 else f"{['', '', 'two', 'three'][insts.count(i)]} {i}s" for i in dict.fromkeys(insts)]
+    return ('a duet for ' if len(found) == 2 else 'a trio for ') + and_list(who)
 
 
 PIANO = ', and piano'
@@ -276,7 +278,7 @@ def part_layout(slug, names):
              'part), 42 (with a countermelody, or with a concert part), 40 (levels and voices), 34 (levels and voices '
              'with no cello or bass Inner, built 2026-10-16), 24 (six tiers, built before 2026-10-16), or one line on '
              'up to four instruments, each part named "<instrument> — <the line\'s name>" in violin-viola-cello-bass '
-             'order, or a duet ("<instrument> — Part 1", "<instrument> — Part 2") '
+             'order, or a duet ("<instrument> — Part 1", "<instrument> — Part 2", and "— Part 3" for a trio) '
              f'(found: {", ".join(repr(n) for n in names)})')
     for layout, want in same_size:
         if not wrong(want):
@@ -310,7 +312,7 @@ def song_page(reader, song, facts, app, revs):
     head = replace(head, f"<title>{t['title']}</title>", f"<title>{e(song['title'])}</title>")
     # A piece with no levels says who plays it instead ("one line for viola and cello").
     one = facts['layout'].removeprefix('one line ') if facts['layout'].startswith('one line ') else None
-    pair = facts['layout'] if facts['layout'].startswith('a duet ') else None
+    pair = facts['layout'] if facts['layout'].startswith(('a duet ', 'a trio ')) else None
     levels = ('as ' + pair) if pair else one or ('in six levels' if facts['layout'] == 'six tiers' else 'in four levels') + ' for violin, viola, cello and bass'
     head = replace(head, f"play along with {t['title']} in six levels for violin, viola, cello and bass",
                    f"play along with {e(song['title'])} {levels}")
@@ -321,7 +323,7 @@ def song_page(reader, song, facts, app, revs):
     if piano:
         extras += ', and a piano part' if extras else ', plus a piano part'
     b = replace(b, t['lede'], t['lede'] if facts['layout'] == 'six tiers' else f'One line, {one}.' if one else
-                f'{pair[0].upper()}{pair[1:]}, in two parts.' if pair else
+                f'{pair[0].upper()}{pair[1:]}, in {"three" if pair.startswith("a trio") else "two"} parts.' if pair else
                 'Four levels for violin, viola, cello and bass, each with a melody, an inner part and a bass line'
                 + extras + '.')
     b = replace(b, f">{t['title']}<span class=\"info-i\"", f">{e(song['title'])}<span class=\"info-i\"")
@@ -636,9 +638,11 @@ def main():
         score_rev = fingerprint(score)
         page = song_page(reader, s, got, app_script('../../', app_rev, together_rev), {**shared, 'score': score_rev})
         page = replace(page, '<head>', '<head>\n<meta name="robots" content="noindex">')
-        if 'part_notes' in s:  # a duet's two Parts-panel lines, in place of the sight-reading page's
-            page = replace(page, "'A second part on the same chords, to play with Part 1.' : 'The exercise from the book page.'",
-                           json.dumps(s['part_notes'][1], ensure_ascii=False) + ' : ' + json.dumps(s['part_notes'][0], ensure_ascii=False))
+        if 'part_notes' in s:  # a duet's or trio's Parts-panel lines, one per part, in place of the sight-reading page's
+            if len(s['part_notes']) != got['parts']:
+                fail(f"{slug}: unlisted.json has {len(s['part_notes'])} part_notes for {got['parts']} parts")
+            page = replace(page, "k ? 'A second part on the same chords, to play with Part 1.' : 'The exercise from the book page.'",
+                           json.dumps(s['part_notes'], ensure_ascii=False) + '[k]')
         (ROOT / 'songs' / slug / 'index.html').write_text(page, encoding='utf-8', newline='\n')
         offline[f'songs/{slug}/'] = fingerprint(page)
         offline[f'songs/{slug}/{slug}.xml?v={score_rev}'] = score_rev

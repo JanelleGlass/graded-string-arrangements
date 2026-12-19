@@ -905,12 +905,15 @@ body.following .host-only { display: none !important; }
   }
   // A duet (the sight-reading page's duets): two parts, one instrument each, named "Violin — Part 1" and "Viola — Part
   // 2" (the same instrument twice for two violins). Its id names the two instruments ("duet:01"), so saved choices find it
-  // before the score has loaded; the other instruments are greyed out.
+  // before the score has loaded; the other instruments are greyed out. Three parts the same way make a trio ("duet:122",
+  // a viola solo with two cello parts; Janelle, 2026-12-19).
   function duetRows(id) {
-    const m = /^duet:([0-3])([0-3])$/.exec(id || '');
+    const m = /^duet:([0-3]{2,3})$/.exec(id || '');
     if (!m) return undefined;
-    const insts = [Number(m[1]), Number(m[2])];
-    const who = insts[0] === insts[1] ? 'two ' + INSTRUMENTS[insts[0]].toLowerCase() + 's' : andList(insts.map(i => INSTRUMENTS[i].toLowerCase()));
+    const insts = [...m[1]].map(Number);
+    const counts = [...new Set(insts)].map(i => { const n = insts.filter(x => x === i).length, w = INSTRUMENTS[i].toLowerCase();
+      return n === 1 ? w : (n === 2 ? 'two ' : 'three ') + w + 's'; });
+    const who = andList(counts);
     if (!LAYOUTS[id]) LAYOUTS[id] = insts.map((i, k) => ({ name: 'Part ' + (k + 1), short: 'Part ' + (k + 1), insts: [i], duet: true, who,
       note: k ? 'A second part on the same chords, to play with Part 1.' : 'The exercise from the book page.' }));
     return LAYOUTS[id];
@@ -928,8 +931,8 @@ body.following .host-only { display: none !important; }
     return want.length === names.length && want.every((w, k) => names[k].replace(/\s*\(pizz\.\)\s*$/, '').replace(/\s*[—–-]\s*/, ' — ').trim() === w);
   }) || oneLineOf(names) || duetOf(names) || 'tiers';
   function duetOf(names) {
-    const parts = names.map(n => /^(Violin|Viola|Cello|Bass)\s*[—–-]\s*Part ([12])$/.exec(n.trim()));
-    if (parts.length !== 2 || parts.some((p, k) => !p || p[2] !== String(k + 1))) return undefined;
+    const parts = names.map(n => /^(Violin|Viola|Cello|Bass)\s*[—–-]\s*Part ([123])$/.exec(n.trim()));
+    if (parts.length < 2 || parts.length > 3 || parts.some((p, k) => !p || p[2] !== String(k + 1))) return undefined;
     return 'duet:' + parts.map(p => INSTRUMENTS.indexOf(p[1])).join('');
   }
   function oneLineOf(names) {
@@ -1380,7 +1383,7 @@ body.following .host-only { display: none !important; }
   // A part the song doesn't have (no cello or bass Inner in a 34-part song, no cello or bass Countermelody or Concert
   // part, no violin or bass in a piece for viola and cello): greyed out in its place, and a tap says why.
   function mixNone(list, kind, r, i) {
-    const why = 'No ' + ROWS[r].name + (ROWS[r].duet ? '' : ' part') + ' for ' + INSTRUMENTS[i].toLowerCase() + (ROWS[r].duet ? ': this duet is for ' + ROWS[r].who : ROWS[r].one ? ': this piece is for ' + ROWS[r].who
+    const why = 'No ' + ROWS[r].name + (ROWS[r].duet ? '' : ' part') + ' for ' + INSTRUMENTS[i].toLowerCase() + (ROWS[r].duet ? ': this ' + (ROWS.length === 3 ? 'trio' : 'duet') + ' is for ' + ROWS[r].who : ROWS[r].one ? ': this piece is for ' + ROWS[r].who
       : ROWS[r].extra ? ': it is written for violin and viola' : ' in this piece: cellos and basses play a Bass Line or a Melody');
     const b = mixTog(list, kind, kind + '-' + r + '-' + i, why, () => toast(why, 2600));
     b.classList.add('none'); b.setAttribute('aria-disabled', 'true');
