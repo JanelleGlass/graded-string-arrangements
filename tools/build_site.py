@@ -50,11 +50,11 @@ songs.json fields
   pdf_url     Payhip (or other) link for the printable parts; "" = no Buy button
   key, time, bars   optional overrides; normally left out
 
-unlisted.json (Janelle, 2026-12-19: "in an obscure location"): songs with a page at songs/<slug>/ that only its
-address reaches: the same fields as songs.json but no section, no home-page card, a noindex line for search engines,
-and left out of the offline copy, so sw.js doesn't list the address. part_notes (optional, a duet): the Parts panel's line for
-Part 1 and for Part 2, in place of the sight-reading page's. The file itself isn't served (.vercelignore),
-though the repo is public, so anyone reading it on GitHub can find them.
+unlisted.json (Janelle, 2026-12-19: "in an obscure location", then "at the bottom of the page under one button"):
+songs kept out of the song list: the same fields as songs.json but no section. Their cards sit behind one button at the
+bottom of the home page (UNLISTED_BUTTON), above the footer; each page has a noindex line for search engines, and is in
+the offline copy like the others, since the home page links to it. part_notes (optional, a duet): the Parts panel's
+line for Part 1 and for Part 2, in place of the sight-reading page's. The file itself isn't served (.vercelignore).
 """
 import difflib, hashlib, html, json, re, sys
 import xml.etree.ElementTree as ET
@@ -503,6 +503,35 @@ def section_id(name):
     return re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-')
 
 
+UNLISTED_BUTTON = 'Viola solos with cello'  # the one button at the bottom of the home page (unlisted.json)
+
+
+def song_card(s, f, indent):
+    """One song's card on the home page: its link, label, title, and a line of source, key and meter."""
+    e = html.escape
+    line = ' · '.join(x for x in [s.get('source', ''), f['key'], f['time']] if x)
+    label = s.get('category', '')
+    return (f'{indent}<a class="song" href="songs/{s["slug"]}/">\n'
+            + (f'{indent}  <span class="eyebrow">{e(label)}</span>\n' if label else '') +
+            f'{indent}  <h3>{e(s["title"])}</h3>\n'
+            f'{indent}  <p>{e(line)}</p>\n'
+            f'{indent}  <span class="go">Open and play along →</span>\n'
+            f'{indent}</a>\n')
+
+
+def unlisted_button(unlisted, facts):
+    """The unlisted.json songs behind one button at the bottom of the home page (Janelle, 2026-12-19). A <details>,
+    so it opens and closes with no script; empty when there are none."""
+    if not unlisted:
+        return ''
+    cards = ''.join(song_card(s, facts[s['slug']], '      ') for s in unlisted)
+    return ('  <details class="more">\n'
+            f'    <summary>{html.escape(UNLISTED_BUTTON)}</summary>\n'
+            '    <div class="songs">\n' + cards +
+            '    </div>\n'
+            '  </details>\n\n')
+
+
 def home_sections(songs, facts):
     """The home page's song list: a row of tabs (All songs, then one for each section), then a heading for each
     section with its cards. The script at the end of index.html shows the chosen tab's section (Janelle, 2026-11-02)."""
@@ -519,16 +548,7 @@ def home_sections(songs, facts):
                    f'    <h2 id="h-{sid}">{e(name)}</h2>\n'
                    f'    <div class="songs">\n')
         for s in group:
-            f = facts[s['slug']]
-            line = ' · '.join(x for x in [s.get('source', ''), f['key'], f['time']] if x)
-            label = s.get('category', '')
-            out.append(
-                f'      <a class="song" href="songs/{s["slug"]}/">\n'
-                + (f'        <span class="eyebrow">{e(label)}</span>\n' if label else '') +
-                f'        <h3>{e(s["title"])}</h3>\n'
-                f'        <p>{e(line)}</p>\n'
-                f'        <span class="go">Open and play along →</span>\n'
-                f'      </a>\n')
+            out.append(song_card(s, facts[s['slug']], '      '))
         out.append('    </div>\n'
                    '  </section>\n\n')
     return ''.join(out)
@@ -594,7 +614,7 @@ def main():
         if len(set(got['tempos'])) > 1:
             print(f"  tempo changes: {' -> '.join(map(str, got['tempos']))} (tempo control shows a percentage)")
 
-    # Unlisted songs (unlisted.json): built like the others, but no card, noindex, and not in the offline copy.
+    # Unlisted songs (unlisted.json): built like the others, noindex, and behind one button at the bottom of the home page.
     unlisted = json.loads((ROOT / 'unlisted.json').read_text(encoding='utf-8')) if (ROOT / 'unlisted.json').exists() else []
     for s in unlisted:
         slug = s.get('slug', '')
@@ -612,14 +632,18 @@ def main():
             if k in s and str(s[k]) != str(got[k]):
                 fail(f'{slug}: unlisted.json says {k} = {s[k]!r} but the score says {got[k]!r}')
         got = {**got, **{k: s[k] for k in ('key', 'time', 'bars') if k in s}}
-        page = song_page(reader, s, got, app_script('../../', app_rev, together_rev), {**shared, 'score': fingerprint(score)})
+        facts[slug] = got
+        score_rev = fingerprint(score)
+        page = song_page(reader, s, got, app_script('../../', app_rev, together_rev), {**shared, 'score': score_rev})
         page = replace(page, '<head>', '<head>\n<meta name="robots" content="noindex">')
         if 'part_notes' in s:  # a duet's two Parts-panel lines, in place of the sight-reading page's
             page = replace(page, "'A second part on the same chords, to play with Part 1.' : 'The exercise from the book page.'",
                            json.dumps(s['part_notes'][1], ensure_ascii=False) + ' : ' + json.dumps(s['part_notes'][0], ensure_ascii=False))
         (ROOT / 'songs' / slug / 'index.html').write_text(page, encoding='utf-8', newline='\n')
+        offline[f'songs/{slug}/'] = fingerprint(page)
+        offline[f'songs/{slug}/{slug}.xml?v={score_rev}'] = score_rev
         print(f"  {slug}: {got['key']}, {got['time']}, {got['bars']} bars, quarter = {got['tempo']}, "
-              f"{got['parts']} parts ({got['layout']}), unlisted")
+              f"{got['parts']} parts ({got['layout']}), under the {UNLISTED_BUTTON!r} button")
 
     # Sight-reading (unlisted): its page and files, offline too.
     for f in SIGHT_FILES:
@@ -666,6 +690,12 @@ def main():
     i = home.index('\n', home.index(a)) + 1
     j = home.index(z)
     home = home[:i] + home_sections(songs, facts) + home[j:]
+    a, z = '<!-- unlisted:start', '  <!-- unlisted:end -->'
+    if home.count(a) != 1 or home.count(z) != 1:
+        fail('index.html: unlisted button markers missing')
+    i = home.index('\n', home.index(a)) + 1
+    j = home.index(z)
+    home = home[:i] + unlisted_button(unlisted, facts) + home[j:]
     a, z = '<!-- app:start', '<!-- app:end -->'
     if home.count(a) != 1 or home.count(z) != 1:
         fail('index.html: app script markers missing from <head>')

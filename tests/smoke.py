@@ -106,6 +106,7 @@ from playwright.async_api import async_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
 SONGS = json.loads((ROOT / 'songs.json').read_text(encoding='utf-8'))
+UNLISTED = json.loads((ROOT / 'unlisted.json').read_text(encoding='utf-8')) if (ROOT / 'unlisted.json').exists() else []
 PARTS = {s['slug']: (ROOT / 'songs' / s['slug'] / f"{s['slug']}.xml").read_text(encoding='utf-8').count('<score-part ') for s in SONGS}
 # Songs whose parts are named Level 1 to 4 (Janelle, 2026-12-15); the rest keep Open Strings, Easy and Advanced.
 LEVEL_NAMES = {s['slug'] for s in SONGS if '— Level 2 Melody</part-name>' in (ROOT / 'songs' / s['slug'] / f"{s['slug']}.xml").read_text(encoding='utf-8')}
@@ -1666,14 +1667,23 @@ async def home_checks(browser, base):
     pg = await ctx.new_page()
     pg.on('pageerror', lambda e: errors.append(str(e)))
     await pg.goto(base + '/')
-    links = await pg.evaluate("() => [...document.querySelectorAll('a.song')].map(a => a.getAttribute('href'))")
+    links = await pg.evaluate("() => [...document.querySelectorAll('section a.song')].map(a => a.getAttribute('href'))")
     for s in SONGS:
         check(f"songs/{s['slug']}/" in links, f"card for {s['title']}")
     check(len(links) == len(SONGS), f'{len(links)} cards for {len(SONGS)} songs')
     quiet = await pg.evaluate("() => [...document.querySelectorAll('footer a.quiet-link')].map(a => a.getAttribute('href'))")
     check(quiet == ['sight-reading/', 'drone/'], f'the quiet pills at the bottom open sight-reading and the drone ({quiet})')
+    if UNLISTED:  # unlisted.json's songs behind one button at the bottom (Janelle, 2026-12-19), closed until pressed
+        more = "() => ({ open: document.querySelector('details.more').open, cards: [...document.querySelectorAll('details.more a.song')].map(a => a.getAttribute('href')) })"
+        want_more = [f"songs/{s['slug']}/" for s in UNLISTED]
+        closed = await pg.evaluate(more)
+        await pg.click('details.more > summary')
+        opened = await pg.evaluate(more)
+        check(not closed['open'] and opened['open'] and opened['cards'] == want_more,
+              f"the button at the bottom opens the {len(want_more)} unlisted.json card(s) ({closed['open']} -> {opened['open']}, {len(opened['cards'])} cards)")
+        await pg.click('details.more > summary')
     # The cards sit in sections (Christmas, Hymns, Other), each under its heading, in the build's order.
-    under = await pg.evaluate("""() => Object.fromEntries([...document.querySelectorAll('a.song')].map(a =>
+    under = await pg.evaluate("""() => Object.fromEntries([...document.querySelectorAll('section a.song')].map(a =>
       [a.getAttribute('href'), a.closest('section')?.querySelector('h2')?.textContent || '']))""")
     wrong = [s['title'] for s in SONGS if under.get(f"songs/{s['slug']}/") != s.get('section')]
     check(not wrong, 'every card sits under its section heading' + (f': not {wrong}' if wrong else ''))
@@ -1684,7 +1694,7 @@ async def home_checks(browser, base):
     # cards and puts it in the address (#hymns), so a link opens on that tab; All songs shows every card again.
     tabs = await pg.evaluate("() => [...document.querySelectorAll('.tabs button')].map(b => b.textContent)")
     check(tabs == ['All songs', *want], f'tabs: {tabs}')
-    state = """() => ({ shown: [...document.querySelectorAll('a.song')].filter(a => a.offsetParent).map(a => a.getAttribute('href')),
+    state = """() => ({ shown: [...document.querySelectorAll('section a.song')].filter(a => a.offsetParent).map(a => a.getAttribute('href')),
       on: [...document.querySelectorAll('.tabs [aria-pressed=true]')].map(b => b.textContent), hash: location.hash })"""
     for name in want:
         await pg.click(f'.tabs button:text-is("{name}")')
@@ -1871,7 +1881,7 @@ async def app_checks(browser):
     home.on('pageerror', lambda e: errors.append(str(e)))
     try:
         await home.goto(base + '/')
-        cards = await home.evaluate("() => document.querySelectorAll('a.song').length")
+        cards = await home.evaluate("() => document.querySelectorAll('section a.song').length")
     except Exception as e:
         cards = e.__class__.__name__
     check(cards == len(SONGS), f'offline: home page shows {len(SONGS)} cards (got {cards})')
@@ -1925,7 +1935,7 @@ async def app_checks(browser):
     stray = await ctx.new_page()
     try:
         await stray.goto(base + '/songs/not-saved/')
-        cards = await stray.evaluate("() => document.querySelectorAll('a.song').length")
+        cards = await stray.evaluate("() => document.querySelectorAll('section a.song').length")
     except Exception as e:
         cards = e.__class__.__name__
     check(cards == len(SONGS), f'offline: a page that was never saved shows the home page (got {cards})')
