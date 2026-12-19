@@ -49,6 +49,12 @@ songs.json fields
   source      one line on where the tune comes from ("Traditional English carol")
   pdf_url     Payhip (or other) link for the printable parts; "" = no Buy button
   key, time, bars   optional overrides; normally left out
+
+unlisted.json (Janelle, 2026-12-19: "in an obscure location"): songs with a page at songs/<slug>/ that only its
+address reaches: the same fields as songs.json but no section, no home-page card, a noindex line for search engines,
+and left out of the offline copy, so sw.js doesn't list the address. part_notes (optional, a duet): the Parts panel's line for
+Part 1 and for Part 2, in place of the sight-reading page's. The file itself isn't served (.vercelignore),
+though the repo is public, so anyone reading it on GitHub can find them.
 """
 import difflib, hashlib, html, json, re, sys
 import xml.etree.ElementTree as ET
@@ -587,6 +593,33 @@ def main():
             print(f'  note: {slug} has no tempo mark in the score, so it plays at quarter = 120')
         if len(set(got['tempos'])) > 1:
             print(f"  tempo changes: {' -> '.join(map(str, got['tempos']))} (tempo control shows a percentage)")
+
+    # Unlisted songs (unlisted.json): built like the others, but no card, noindex, and not in the offline copy.
+    unlisted = json.loads((ROOT / 'unlisted.json').read_text(encoding='utf-8')) if (ROOT / 'unlisted.json').exists() else []
+    for s in unlisted:
+        slug = s.get('slug', '')
+        if not slug or slug != slug.lower() or ' ' in slug or slug in seen:
+            fail(f'unlisted.json: bad or repeated slug {slug!r}')
+        seen.add(slug)
+        if not s.get('title'):
+            fail(f'{slug}: no title')
+        score = ROOT / 'songs' / slug / f'{slug}.xml'
+        if not score.exists():
+            fail(f'{slug}: score not found at {score.relative_to(ROOT)}')
+        got = read_score(score)
+        got['layout'] = part_layout(slug, got['part_names'])
+        for k in ('key', 'time', 'bars'):
+            if k in s and str(s[k]) != str(got[k]):
+                fail(f'{slug}: unlisted.json says {k} = {s[k]!r} but the score says {got[k]!r}')
+        got = {**got, **{k: s[k] for k in ('key', 'time', 'bars') if k in s}}
+        page = song_page(reader, s, got, app_script('../../', app_rev, together_rev), {**shared, 'score': fingerprint(score)})
+        page = replace(page, '<head>', '<head>\n<meta name="robots" content="noindex">')
+        if 'part_notes' in s:  # a duet's two Parts-panel lines, in place of the sight-reading page's
+            page = replace(page, "'A second part on the same chords, to play with Part 1.' : 'The exercise from the book page.'",
+                           json.dumps(s['part_notes'][1], ensure_ascii=False) + ' : ' + json.dumps(s['part_notes'][0], ensure_ascii=False))
+        (ROOT / 'songs' / slug / 'index.html').write_text(page, encoding='utf-8', newline='\n')
+        print(f"  {slug}: {got['key']}, {got['time']}, {got['bars']} bars, quarter = {got['tempo']}, "
+              f"{got['parts']} parts ({got['layout']}), unlisted")
 
     # Sight-reading (unlisted): its page and files, offline too.
     for f in SIGHT_FILES:
