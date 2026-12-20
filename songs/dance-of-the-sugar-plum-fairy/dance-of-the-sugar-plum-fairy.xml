@@ -698,24 +698,6 @@
       </note>
     </measure>
     <measure number="6">
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <backup>
-        <duration>8</duration>
-      </backup>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <backup>
-        <duration>8</duration>
-      </backup>
       <note color="#F0B000">
         <pitch>
           <step>E</step>
@@ -776,24 +758,6 @@
       </note>
     </measure>
     <measure number="8">
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <backup>
-        <duration>8</duration>
-      </backup>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <backup>
-        <duration>8</duration>
-      </backup>
       <note color="#F0B000">
         <pitch>
           <step>E</step>
@@ -824,24 +788,6 @@
       </note>
     </measure>
     <measure number="9">
-      <forward>
-        <duration>8</duration>
-      </forward>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <backup>
-        <duration>12</duration>
-      </backup>
-      <forward>
-        <duration>8</duration>
-      </forward>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <backup>
-        <duration>12</duration>
-      </backup>
       <note color="#F0B000">
         <pitch>
           <step>E</step>
@@ -872,24 +818,6 @@
       </note>
     </measure>
     <measure number="10">
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <backup>
-        <duration>8</duration>
-      </backup>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <backup>
-        <duration>8</duration>
-      </backup>
       <note color="#15803D">
         <pitch>
           <step>G</step>
@@ -950,24 +878,6 @@
       </note>
     </measure>
     <measure number="12">
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <backup>
-        <duration>8</duration>
-      </backup>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <backup>
-        <duration>8</duration>
-      </backup>
       <note>
         <rest />
         <duration>4</duration>
@@ -1019,24 +929,6 @@
       </note>
     </measure>
     <measure number="14">
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <backup>
-        <duration>8</duration>
-      </backup>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <backup>
-        <duration>8</duration>
-      </backup>
       <note color="#F0B000">
         <pitch>
           <step>E</step>
@@ -1097,24 +989,6 @@
       </note>
     </measure>
     <measure number="16">
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <backup>
-        <duration>8</duration>
-      </backup>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <backup>
-        <duration>8</duration>
-      </backup>
       <note color="#F0B000">
         <pitch>
           <step>E</step>
@@ -1235,30 +1109,6 @@
       </note>
     </measure>
     <measure number="20">
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <backup>
-        <duration>12</duration>
-      </backup>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <backup>
-        <duration>12</duration>
-      </backup>
       <note color="#15803D">
         <pitch>
           <step>G</step>
@@ -1300,30 +1150,6 @@
         </direction-type>
         <sound dynamics="64" />
       </direction>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <backup>
-        <duration>12</duration>
-      </backup>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <backup>
-        <duration>12</duration>
-      </backup>
       <note color="#F0B000">
         <pitch>
           <step>E</step>
@@ -1354,24 +1180,6 @@
       </note>
     </measure>
     <measure number="22">
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <backup>
-        <duration>8</duration>
-      </backup>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <backup>
-        <duration>8</duration>
-      </backup>
       <note color="#F0B000">
         <pitch>
           <step>E</step>
@@ -1393,30 +1201,6 @@
       </note>
     </measure>
     <measure number="23">
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <backup>
-        <duration>12</duration>
-      </backup>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <backup>
-        <duration>12</duration>
-      </backup>
       <note color="#F0B000">
         <pitch>
           <step>E</step>
@@ -1447,30 +1231,6 @@
       </note>
     </measure>
     <measure number="24">
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <backup>
-        <duration>12</duration>
-      </backup>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <backup>
-        <duration>12</duration>
-      </backup>
       <note color="#1D4ED8">
         <pitch>
           <step>D</step>
@@ -1501,30 +1261,6 @@
       </note>
     </measure>
     <measure number="25">
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <backup>
-        <duration>12</duration>
-      </backup>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <backup>
-        <duration>12</duration>
-      </backup>
       <note color="#F0B000">
         <pitch>
           <step>E</step>
@@ -1555,24 +1291,6 @@
       </note>
     </measure>
     <measure number="26">
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <backup>
-        <duration>8</duration>
-      </backup>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <backup>
-        <duration>8</duration>
-      </backup>
       <note color="#F0B000">
         <pitch>
           <step>E</step>
@@ -1594,30 +1312,6 @@
       </note>
     </measure>
     <measure number="27">
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <backup>
-        <duration>12</duration>
-      </backup>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <backup>
-        <duration>12</duration>
-      </backup>
       <note color="#F0B000">
         <pitch>
           <step>E</step>
@@ -1648,30 +1342,6 @@
       </note>
     </measure>
     <measure number="28">
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <backup>
-        <duration>12</duration>
-      </backup>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <backup>
-        <duration>12</duration>
-      </backup>
       <note color="#1D4ED8">
         <pitch>
           <step>D</step>
@@ -1707,30 +1377,6 @@
           <words font-style="italic">cresc.</words>
         </direction-type>
       </direction>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <backup>
-        <duration>12</duration>
-      </backup>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <backup>
-        <duration>12</duration>
-      </backup>
       <note color="#F0B000">
         <pitch>
           <step>E</step>
@@ -1761,30 +1407,6 @@
       </note>
     </measure>
     <measure number="30">
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <backup>
-        <duration>12</duration>
-      </backup>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <backup>
-        <duration>12</duration>
-      </backup>
       <note color="#DC2626">
         <pitch>
           <step>A</step>
@@ -1823,24 +1445,6 @@
         </direction-type>
         <sound dynamics="80" />
       </direction>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <backup>
-        <duration>8</duration>
-      </backup>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <backup>
-        <duration>8</duration>
-      </backup>
       <note color="#15803D">
         <pitch>
           <step>G</step>
@@ -1933,24 +1537,6 @@
       </note>
     </measure>
     <measure number="34">
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <backup>
-        <duration>8</duration>
-      </backup>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <backup>
-        <duration>8</duration>
-      </backup>
       <note color="#F0B000">
         <pitch>
           <step>E</step>
@@ -2011,24 +1597,6 @@
       </note>
     </measure>
     <measure number="36">
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <backup>
-        <duration>8</duration>
-      </backup>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <backup>
-        <duration>8</duration>
-      </backup>
       <note color="#F0B000">
         <pitch>
           <step>E</step>
@@ -2059,24 +1627,6 @@
       </note>
     </measure>
     <measure number="37">
-      <forward>
-        <duration>8</duration>
-      </forward>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <backup>
-        <duration>12</duration>
-      </backup>
-      <forward>
-        <duration>8</duration>
-      </forward>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <backup>
-        <duration>12</duration>
-      </backup>
       <note color="#F0B000">
         <pitch>
           <step>E</step>
@@ -2107,24 +1657,6 @@
       </note>
     </measure>
     <measure number="38">
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <backup>
-        <duration>8</duration>
-      </backup>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <backup>
-        <duration>8</duration>
-      </backup>
       <note color="#15803D">
         <pitch>
           <step>G</step>
@@ -2185,24 +1717,6 @@
       </note>
     </measure>
     <measure number="40">
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <backup>
-        <duration>8</duration>
-      </backup>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <backup>
-        <duration>8</duration>
-      </backup>
       <note>
         <rest />
         <duration>4</duration>
@@ -2254,24 +1768,6 @@
       </note>
     </measure>
     <measure number="42">
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <backup>
-        <duration>8</duration>
-      </backup>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <backup>
-        <duration>8</duration>
-      </backup>
       <note color="#F0B000">
         <pitch>
           <step>E</step>
@@ -2332,24 +1828,6 @@
       </note>
     </measure>
     <measure number="44">
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <backup>
-        <duration>8</duration>
-      </backup>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <forward>
-        <duration>4</duration>
-      </forward>
-      <backup>
-        <duration>8</duration>
-      </backup>
       <note color="#F0B000">
         <pitch>
           <step>E</step>
