@@ -8864,7 +8864,7 @@
       </note>
       <note color="#1D4ED8">
         <pitch>
-          <step>E</step>
+          <step>G</step>
           <octave>4</octave>
         </pitch>
         <duration>16</duration>
@@ -8873,7 +8873,7 @@
         <notations>
           <fermata type="upright" />
           <technical>
-            <fingering>1</fingering>
+            <fingering>3</fingering>
           </technical>
         </notations>
       </note>
@@ -19348,7 +19348,8 @@
         </pitch>
         <duration>24</duration>
         <type>half</type>
-        <dot /><notehead color="#DC2626">normal</notehead>
+        <dot />
+        <notehead color="#DC2626">normal</notehead>
         <notations>
           <technical>
             <fingering>0</fingering>
@@ -19651,18 +19652,19 @@
           </technical>
         </notations>
       </note>
-      <note color="#F0B000">
+      <note color="#DC2626">
         <pitch>
-          <step>E</step>
+          <step>C</step>
+          <alter>1</alter>
           <octave>5</octave>
         </pitch>
         <duration>8</duration>
         <type>quarter</type>
-        <notehead color="#F0B000">normal</notehead>
+        <notehead color="#DC2626">normal</notehead>
         <notations>
           <fermata type="upright" />
           <technical>
-            <fingering>0</fingering>
+            <fingering>2</fingering>
           </technical>
         </notations>
       </note>
@@ -19847,7 +19849,8 @@
         </pitch>
         <duration>24</duration>
         <type>half</type>
-        <dot /><notehead color="#DC2626">normal</notehead>
+        <dot />
+        <notehead color="#DC2626">normal</notehead>
         <notations>
           <technical>
             <fingering>0</fingering>
@@ -21020,7 +21023,8 @@
         </pitch>
         <duration>24</duration>
         <type>half</type>
-        <dot /><accidental cautionary="yes">sharp</accidental>
+        <dot />
+        <accidental cautionary="yes">sharp</accidental>
         <notehead color="#1D4ED8">normal</notehead>
         <notations>
           <technical>
@@ -21630,7 +21634,8 @@
         </pitch>
         <duration>24</duration>
         <type>half</type>
-        <dot /><accidental cautionary="yes">sharp</accidental>
+        <dot />
+        <accidental cautionary="yes">sharp</accidental>
         <notehead color="#1D4ED8">normal</notehead>
         <notations>
           <technical>
@@ -22326,18 +22331,18 @@
           </technical>
         </notations>
       </note>
-      <note color="#1D4ED8">
+      <note color="#15803D">
         <pitch>
-          <step>E</step>
+          <step>G</step>
           <octave>3</octave>
         </pitch>
         <duration>16</duration>
         <type>half</type>
-        <notehead color="#1D4ED8">normal</notehead>
+        <notehead color="#15803D">normal</notehead>
         <notations>
           <fermata type="upright" />
           <technical>
-            <fingering>1</fingering>
+            <fingering>0</fingering>
           </technical>
         </notations>
       </note>
@@ -22970,7 +22975,8 @@
         </pitch>
         <duration>24</duration>
         <type>half</type>
-        <dot /><notehead color="#1D4ED8">normal</notehead>
+        <dot />
+        <notehead color="#1D4ED8">normal</notehead>
         <notations>
           <technical>
             <fingering>0</fingering>
@@ -23542,7 +23548,8 @@
         </pitch>
         <duration>24</duration>
         <type>half</type>
-        <dot /><notehead color="#1D4ED8">normal</notehead>
+        <dot />
+        <notehead color="#1D4ED8">normal</notehead>
         <notations>
           <technical>
             <fingering>0</fingering>
@@ -23851,7 +23858,8 @@
         </pitch>
         <duration>24</duration>
         <type>half</type>
-        <dot /><notehead color="#7C3AED">normal</notehead>
+        <dot />
+        <notehead color="#7C3AED">normal</notehead>
         <notations>
           <technical>
             <fingering>1</fingering>
@@ -24423,7 +24431,8 @@
         </pitch>
         <duration>24</duration>
         <type>half</type>
-        <dot /><notehead color="#7C3AED">normal</notehead>
+        <dot />
+        <notehead color="#7C3AED">normal</notehead>
         <notations>
           <technical>
             <fingering>1</fingering>
@@ -24732,7 +24741,8 @@
         </pitch>
         <duration>24</duration>
         <type>half</type>
-        <dot /><notehead color="#1D4ED8">normal</notehead>
+        <dot />
+        <notehead color="#1D4ED8">normal</notehead>
         <notations>
           <technical>
             <fingering>0</fingering>
@@ -25304,7 +25314,8 @@
         </pitch>
         <duration>24</duration>
         <type>half</type>
-        <dot /><notehead color="#1D4ED8">normal</notehead>
+        <dot />
+        <notehead color="#1D4ED8">normal</notehead>
         <notations>
           <technical>
             <fingering>0</fingering>
@@ -38003,19 +38014,20 @@
           </technical>
         </notations>
       </note>
-      <note color="#F0B000">
+      <note color="#DC2626">
         <pitch>
-          <step>E</step>
+          <step>C</step>
+          <alter>1</alter>
           <octave>5</octave>
         </pitch>
         <duration>16</duration>
         <type>half</type>
-        <notehead color="#F0B000">normal</notehead>
+        <notehead color="#DC2626">normal</notehead>
         <notations>
-          <technical>
-            <fingering>0</fingering>
-          </technical>
           <fermata type="upright" />
+          <technical>
+            <fingering>2</fingering>
+          </technical>
         </notations>
       </note>
       <barline location="right">
@@ -39226,7 +39238,8 @@
         </pitch>
         <duration>24</duration>
         <type>half</type>
-        <dot /><accidental cautionary="yes">sharp</accidental>
+        <dot />
+        <accidental cautionary="yes">sharp</accidental>
         <notehead color="#DC2626">normal</notehead>
         <notations>
           <technical>
@@ -40970,7 +40983,8 @@
         </pitch>
         <duration>24</duration>
         <type>half</type>
-        <dot /><accidental cautionary="yes">sharp</accidental>
+        <dot />
+        <accidental cautionary="yes">sharp</accidental>
         <notehead color="#DC2626">normal</notehead>
         <notations>
           <technical>
@@ -41715,7 +41729,8 @@
         </pitch>
         <duration>24</duration>
         <type>half</type>
-        <dot /><notehead color="#7C3AED">normal</notehead>
+        <dot />
+        <notehead color="#7C3AED">normal</notehead>
         <notations>
           <technical>
             <fingering>1</fingering>
@@ -42606,21 +42621,19 @@
           </technical>
         </notations>
       </note>
-      <note color="#15803D">
+      <note color="#7C3AED">
         <pitch>
-          <step>C</step>
-          <alter>1</alter>
-          <octave>3</octave>
+          <step>E</step>
+          <octave>2</octave>
         </pitch>
         <duration>8</duration>
         <type>quarter</type>
-        <accidental cautionary="yes">sharp</accidental>
-        <notehead color="#15803D">normal</notehead>
+        <notehead color="#7C3AED">normal</notehead>
         <notations>
-          <technical>
-            <fingering>↑4</fingering>
-          </technical>
           <fermata type="upright" />
+          <technical>
+            <fingering>3</fingering>
+          </technical>
         </notations>
       </note>
       <barline location="right">
@@ -43342,7 +43355,8 @@
         </pitch>
         <duration>24</duration>
         <type>half</type>
-        <dot /><notehead color="#7C3AED">normal</notehead>
+        <dot />
+        <notehead color="#7C3AED">normal</notehead>
         <notations>
           <technical>
             <fingering>1</fingering>
@@ -44088,7 +44102,8 @@
         </pitch>
         <duration>24</duration>
         <type>half</type>
-        <dot /><accidental cautionary="yes">sharp</accidental>
+        <dot />
+        <accidental cautionary="yes">sharp</accidental>
         <notehead color="#F0B000">normal</notehead>
         <notations>
           <technical>
@@ -45616,7 +45631,8 @@
         </pitch>
         <duration>24</duration>
         <type>half</type>
-        <dot /><accidental cautionary="yes">sharp</accidental>
+        <dot />
+        <accidental cautionary="yes">sharp</accidental>
         <notehead color="#F0B000">normal</notehead>
         <notations>
           <technical>
@@ -46587,7 +46603,8 @@
         </pitch>
         <duration>24</duration>
         <type>half</type>
-        <dot /><notehead color="#1D4ED8">normal</notehead>
+        <dot />
+        <notehead color="#1D4ED8">normal</notehead>
         <notations>
           <technical>
             <fingering>0</fingering>
@@ -48565,7 +48582,8 @@
         </pitch>
         <duration>24</duration>
         <type>half</type>
-        <dot /><notehead color="#1D4ED8">normal</notehead>
+        <dot />
+        <notehead color="#1D4ED8">normal</notehead>
         <notations>
           <technical>
             <fingering>0</fingering>
@@ -49535,7 +49553,8 @@
         </pitch>
         <duration>24</duration>
         <type>half</type>
-        <dot /><notehead color="#7C3AED">normal</notehead>
+        <dot />
+        <notehead color="#7C3AED">normal</notehead>
         <notations>
           <technical>
             <fingering>1</fingering>
@@ -51513,7 +51532,8 @@
         </pitch>
         <duration>24</duration>
         <type>half</type>
-        <dot /><notehead color="#7C3AED">normal</notehead>
+        <dot />
+        <notehead color="#7C3AED">normal</notehead>
         <notations>
           <technical>
             <fingering>1</fingering>
@@ -52483,7 +52503,8 @@
         </pitch>
         <duration>24</duration>
         <type>half</type>
-        <dot /><notehead color="#1D4ED8">normal</notehead>
+        <dot />
+        <notehead color="#1D4ED8">normal</notehead>
         <notations>
           <technical>
             <fingering>0</fingering>
@@ -54461,7 +54482,8 @@
         </pitch>
         <duration>24</duration>
         <type>half</type>
-        <dot /><notehead color="#1D4ED8">normal</notehead>
+        <dot />
+        <notehead color="#1D4ED8">normal</notehead>
         <notations>
           <technical>
             <fingering>0</fingering>
@@ -54976,7 +54998,8 @@
         </pitch>
         <duration>24</duration>
         <type>half</type>
-        <dot /><notehead color="#1D4ED8">normal</notehead>
+        <dot />
+        <notehead color="#1D4ED8">normal</notehead>
         <notations>
           <technical>
             <fingering>0</fingering>
@@ -55904,7 +55927,8 @@
         </pitch>
         <duration>24</duration>
         <type>half</type>
-        <dot /><notehead color="#1D4ED8">normal</notehead>
+        <dot />
+        <notehead color="#1D4ED8">normal</notehead>
         <notations>
           <technical>
             <fingering>0</fingering>
