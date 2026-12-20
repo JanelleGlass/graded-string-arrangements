@@ -8081,14 +8081,12 @@
         </pitch>
         <duration>6</duration>
         <tie type="stop" />
-        <tie type="start" />
         <type>eighth</type>
         <dot />
         <notehead color="#DC2626">normal</notehead>
         <beam number="1">begin</beam>
         <notations>
           <tied type="stop" />
-          <tied type="start" />
           <technical>
             <fingering>4</fingering>
           </technical>
@@ -8096,19 +8094,17 @@
       </note>
       <note color="#DC2626">
         <pitch>
-          <step>D</step>
+          <step>C</step>
           <octave>4</octave>
         </pitch>
         <duration>6</duration>
-        <tie type="stop" />
         <type>eighth</type>
         <dot />
         <notehead color="#DC2626">normal</notehead>
         <beam number="1">end</beam>
         <notations>
-          <tied type="stop" />
           <technical>
-            <fingering>4</fingering>
+            <fingering>2</fingering>
           </technical>
         </notations>
       </note>
@@ -8858,29 +8854,27 @@
           <octave>3</octave>
         </pitch>
         <duration>4</duration>
-        <tie type="start" />
         <type>eighth</type>
         <notehead color="#1D4ED8">normal</notehead>
         <notations>
-          <tied type="start" />
           <technical>
             <fingering>0</fingering>
           </technical>
         </notations>
       </note>
-      <note color="#1D4ED8">
+      <note color="#DC2626">
         <pitch>
-          <step>D</step>
+          <step>C</step>
+          <alter>1</alter>
           <octave>3</octave>
         </pitch>
         <duration>8</duration>
-        <tie type="stop" />
         <type>quarter</type>
-        <notehead color="#1D4ED8">normal</notehead>
+        <accidental>sharp</accidental>
+        <notehead color="#DC2626">normal</notehead>
         <notations>
-          <tied type="stop" />
           <technical>
-            <fingering>0</fingering>
+            <fingering>4</fingering>
           </technical>
         </notations>
       </note>
