@@ -14166,33 +14166,33 @@
       </note>
     </measure>
     <measure number="2">
-      <note color="#1D4ED8">
+      <note color="#F0B000">
         <pitch>
           <step>F</step>
           <alter>1</alter>
-          <octave>4</octave>
+          <octave>5</octave>
         </pitch>
         <duration>16</duration>
         <type>half</type>
         <accidental cautionary="yes">sharp</accidental>
-        <notehead color="#1D4ED8">normal</notehead>
+        <notehead color="#F0B000">normal</notehead>
         <notations>
           <technical>
-            <fingering>2</fingering>
+            <fingering>1</fingering>
           </technical>
         </notations>
       </note>
       <note color="#DC2626">
         <pitch>
-          <step>B</step>
-          <octave>4</octave>
+          <step>D</step>
+          <octave>5</octave>
         </pitch>
         <duration>16</duration>
         <type>half</type>
         <notehead color="#DC2626">normal</notehead>
         <notations>
           <technical>
-            <fingering>1</fingering>
+            <fingering>3</fingering>
           </technical>
         </notations>
       </note>
@@ -14217,8 +14217,22 @@
           <step>A</step>
           <octave>4</octave>
         </pitch>
-        <duration>16</duration>
-        <type>half</type>
+        <duration>8</duration>
+        <type>quarter</type>
+        <notehead color="#DC2626">normal</notehead>
+        <notations>
+          <technical>
+            <fingering>0</fingering>
+          </technical>
+        </notations>
+      </note>
+      <note color="#DC2626">
+        <pitch>
+          <step>A</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>8</duration>
+        <type>quarter</type>
         <notehead color="#DC2626">normal</notehead>
         <notations>
           <technical>
@@ -14233,40 +14247,28 @@
           <step>D</step>
           <octave>5</octave>
         </pitch>
-        <duration>8</duration>
-        <type>quarter</type>
-        <notehead color="#DC2626">normal</notehead>
-        <notations>
-          <technical>
-            <fingering>3</fingering>
-          </technical>
-        </notations>
-      </note>
-      <note color="#DC2626">
-        <pitch>
-          <step>B</step>
-          <octave>4</octave>
-        </pitch>
-        <duration>8</duration>
-        <type>quarter</type>
-        <notehead color="#DC2626">normal</notehead>
-        <notations>
-          <technical>
-            <fingering>1</fingering>
-          </technical>
-        </notations>
-      </note>
-      <note color="#DC2626">
-        <pitch>
-          <step>D</step>
-          <octave>5</octave>
-        </pitch>
         <duration>16</duration>
         <type>half</type>
         <notehead color="#DC2626">normal</notehead>
         <notations>
           <technical>
             <fingering>3</fingering>
+          </technical>
+        </notations>
+      </note>
+      <note color="#F0B000">
+        <pitch>
+          <step>F</step>
+          <alter>1</alter>
+          <octave>5</octave>
+        </pitch>
+        <duration>16</duration>
+        <type>half</type>
+        <accidental cautionary="yes">sharp</accidental>
+        <notehead color="#F0B000">normal</notehead>
+        <notations>
+          <technical>
+            <fingering>1</fingering>
           </technical>
         </notations>
       </note>
@@ -14286,137 +14288,109 @@
           </technical>
         </notations>
       </note>
-      <note color="#1D4ED8">
+      <note color="#F0B000">
         <pitch>
           <step>G</step>
-          <octave>4</octave>
-        </pitch>
-        <duration>16</duration>
-        <type>half</type>
-        <notehead color="#1D4ED8">normal</notehead>
-        <notations>
-          <technical>
-            <fingering>3</fingering>
-          </technical>
-        </notations>
-      </note>
-      <note color="#1D4ED8">
-        <pitch>
-          <step>D</step>
-          <octave>4</octave>
+          <octave>5</octave>
         </pitch>
         <duration>8</duration>
         <type>quarter</type>
-        <notehead color="#1D4ED8">normal</notehead>
+        <notehead color="#F0B000">normal</notehead>
         <notations>
           <technical>
-            <fingering>0</fingering>
+            <fingering>↓2</fingering>
+          </technical>
+        </notations>
+      </note>
+      <note color="#DC2626">
+        <pitch>
+          <step>D</step>
+          <octave>5</octave>
+        </pitch>
+        <duration>16</duration>
+        <type>half</type>
+        <notehead color="#DC2626">normal</notehead>
+        <notations>
+          <technical>
+            <fingering>3</fingering>
           </technical>
         </notations>
       </note>
     </measure>
     <measure number="6">
-      <note color="#DC2626">
+      <note color="#F0B000">
         <pitch>
           <step>A</step>
-          <octave>4</octave>
+          <octave>5</octave>
         </pitch>
-        <duration>8</duration>
-        <type>quarter</type>
-        <notehead color="#DC2626">normal</notehead>
-        <notations>
-          <technical>
-            <fingering>0</fingering>
-          </technical>
-        </notations>
-      </note>
-      <note color="#1D4ED8">
-        <pitch>
-          <step>F</step>
-          <alter>1</alter>
-          <octave>4</octave>
-        </pitch>
-        <duration>8</duration>
-        <type>quarter</type>
-        <accidental cautionary="yes">sharp</accidental>
-        <notehead color="#1D4ED8">normal</notehead>
-        <notations>
-          <technical>
-            <fingering>2</fingering>
-          </technical>
-        </notations>
-      </note>
-      <note color="#1D4ED8">
-        <pitch>
-          <step>D</step>
-          <octave>4</octave>
-        </pitch>
-        <duration>8</duration>
-        <type>quarter</type>
-        <notehead color="#1D4ED8">normal</notehead>
-        <notations>
-          <technical>
-            <fingering>0</fingering>
-          </technical>
-        </notations>
-      </note>
-      <note color="#1D4ED8">
-        <pitch>
-          <step>F</step>
-          <alter>1</alter>
-          <octave>4</octave>
-        </pitch>
-        <duration>8</duration>
-        <type>quarter</type>
-        <accidental cautionary="yes">sharp</accidental>
-        <notehead color="#1D4ED8">normal</notehead>
-        <notations>
-          <technical>
-            <fingering>2</fingering>
-          </technical>
-        </notations>
-      </note>
-    </measure>
-    <measure number="7">
-      <note color="#1D4ED8">
-        <pitch>
-          <step>G</step>
-          <octave>4</octave>
-        </pitch>
-        <duration>8</duration>
-        <type>quarter</type>
-        <notehead color="#1D4ED8">normal</notehead>
+        <duration>16</duration>
+        <type>half</type>
+        <notehead color="#F0B000">normal</notehead>
         <notations>
           <technical>
             <fingering>3</fingering>
           </technical>
         </notations>
       </note>
-      <note color="#DC2626">
+      <note color="#F0B000">
         <pitch>
-          <step>B</step>
-          <octave>4</octave>
+          <step>F</step>
+          <alter>1</alter>
+          <octave>5</octave>
         </pitch>
-        <duration>8</duration>
-        <type>quarter</type>
-        <notehead color="#DC2626">normal</notehead>
+        <duration>16</duration>
+        <type>half</type>
+        <accidental cautionary="yes">sharp</accidental>
+        <notehead color="#F0B000">normal</notehead>
         <notations>
           <technical>
             <fingering>1</fingering>
           </technical>
         </notations>
       </note>
-      <note color="#DC2626">
+    </measure>
+    <measure number="7">
+      <note color="#F0B000">
         <pitch>
-          <step>A</step>
-          <octave>4</octave>
+          <step>G</step>
+          <octave>5</octave>
         </pitch>
         <duration>16</duration>
         <type>half</type>
-        <notehead color="#DC2626">normal</notehead>
+        <notehead color="#F0B000">normal</notehead>
         <notations>
           <technical>
-            <fingering>0</fingering>
+            <fingering>↓2</fingering>
+          </technical>
+        </notations>
+      </note>
+      <note color="#F0B000">
+        <pitch>
+          <step>A</step>
+          <octave>5</octave>
+        </pitch>
+        <duration>8</duration>
+        <type>quarter</type>
+        <notehead color="#F0B000">normal</notehead>
+        <notations>
+          <technical>
+            <fingering>3</fingering>
+          </technical>
+        </notations>
+      </note>
+      <note color="#F0B000">
+        <pitch>
+          <step>F</step>
+          <alter>1</alter>
+          <octave>5</octave>
+        </pitch>
+        <duration>8</duration>
+        <type>quarter</type>
+        <accidental cautionary="yes">sharp</accidental>
+        <notehead color="#F0B000">normal</notehead>
+        <notations>
+          <technical>
+            <fingering>1</fingering>
           </technical>
         </notations>
       </note>
@@ -14427,8 +14401,8 @@
           <step>D</step>
           <octave>5</octave>
         </pitch>
-        <duration>8</duration>
-        <type>quarter</type>
+        <duration>16</duration>
+        <type>half</type>
         <notehead color="#DC2626">normal</notehead>
         <notations>
           <technical>
@@ -14436,42 +14410,28 @@
           </technical>
         </notations>
       </note>
-      <note color="#DC2626">
+      <note color="#F0B000">
         <pitch>
-          <step>B</step>
-          <octave>4</octave>
-        </pitch>
-        <duration>8</duration>
-        <type>quarter</type>
-        <notehead color="#DC2626">normal</notehead>
-        <notations>
-          <technical>
-            <fingering>1</fingering>
-          </technical>
-        </notations>
-      </note>
-      <note color="#DC2626">
-        <pitch>
-          <step>D</step>
+          <step>G</step>
           <octave>5</octave>
         </pitch>
         <duration>8</duration>
         <type>quarter</type>
-        <notehead color="#DC2626">normal</notehead>
+        <notehead color="#F0B000">normal</notehead>
         <notations>
           <technical>
-            <fingering>3</fingering>
+            <fingering>↓2</fingering>
           </technical>
         </notations>
       </note>
-      <note color="#DC2626">
+      <note color="#F0B000">
         <pitch>
-          <step>A</step>
-          <octave>4</octave>
+          <step>E</step>
+          <octave>5</octave>
         </pitch>
         <duration>8</duration>
         <type>quarter</type>
-        <notehead color="#DC2626">normal</notehead>
+        <notehead color="#F0B000">normal</notehead>
         <notations>
           <technical>
             <fingering>0</fingering>
@@ -14485,32 +14445,63 @@
           <words font-style="italic">cresc.</words>
         </direction-type>
       </direction>
-      <note color="#DC2626">
+      <note color="#F0B000">
         <pitch>
-          <step>A</step>
-          <octave>4</octave>
+          <step>F</step>
+          <alter>1</alter>
+          <octave>5</octave>
         </pitch>
-        <duration>24</duration>
-        <type>half</type>
-        <dot />
-        <notehead color="#DC2626">normal</notehead>
+        <duration>8</duration>
+        <type>quarter</type>
+        <accidental cautionary="yes">sharp</accidental>
+        <notehead color="#F0B000">normal</notehead>
         <notations>
           <technical>
-            <fingering>0</fingering>
+            <fingering>1</fingering>
+          </technical>
+        </notations>
+      </note>
+      <note color="#F0B000">
+        <pitch>
+          <step>A</step>
+          <octave>5</octave>
+        </pitch>
+        <duration>8</duration>
+        <type>quarter</type>
+        <notehead color="#F0B000">normal</notehead>
+        <notations>
+          <technical>
+            <fingering>3</fingering>
+          </technical>
+        </notations>
+      </note>
+      <note color="#F0B000">
+        <pitch>
+          <step>F</step>
+          <alter>1</alter>
+          <octave>5</octave>
+        </pitch>
+        <duration>8</duration>
+        <type>quarter</type>
+        <accidental cautionary="yes">sharp</accidental>
+        <notehead color="#F0B000">normal</notehead>
+        <notations>
+          <technical>
+            <fingering>1</fingering>
           </technical>
         </notations>
       </note>
       <note color="#DC2626">
         <pitch>
-          <step>B</step>
-          <octave>4</octave>
+          <step>D</step>
+          <octave>5</octave>
         </pitch>
         <duration>8</duration>
         <type>quarter</type>
         <notehead color="#DC2626">normal</notehead>
         <notations>
           <technical>
-            <fingering>1</fingering>
+            <fingering>3</fingering>
           </technical>
         </notations>
       </note>
@@ -14533,13 +14524,43 @@
         </direction-type>
         <sound dynamics="80" />
       </direction>
+      <note color="#F0B000">
+        <pitch>
+          <step>F</step>
+          <alter>1</alter>
+          <octave>5</octave>
+        </pitch>
+        <duration>16</duration>
+        <type>half</type>
+        <accidental cautionary="yes">sharp</accidental>
+        <notehead color="#F0B000">normal</notehead>
+        <notations>
+          <technical>
+            <fingering>1</fingering>
+          </technical>
+        </notations>
+      </note>
       <note color="#DC2626">
         <pitch>
           <step>D</step>
           <octave>5</octave>
         </pitch>
-        <duration>32</duration>
-        <type>whole</type>
+        <duration>8</duration>
+        <type>quarter</type>
+        <notehead color="#DC2626">normal</notehead>
+        <notations>
+          <technical>
+            <fingering>3</fingering>
+          </technical>
+        </notations>
+      </note>
+      <note color="#DC2626">
+        <pitch>
+          <step>D</step>
+          <octave>5</octave>
+        </pitch>
+        <duration>8</duration>
+        <type>quarter</type>
         <notehead color="#DC2626">normal</notehead>
         <notations>
           <technical>
@@ -14580,17 +14601,49 @@
       </note>
     </measure>
     <measure number="12">
+      <note color="#F0B000">
+        <pitch>
+          <step>F</step>
+          <alter>1</alter>
+          <octave>5</octave>
+        </pitch>
+        <duration>16</duration>
+        <type>half</type>
+        <accidental cautionary="yes">sharp</accidental>
+        <notehead color="#F0B000">normal</notehead>
+        <notations>
+          <technical>
+            <fingering>1</fingering>
+          </technical>
+        </notations>
+      </note>
       <note color="#DC2626">
         <pitch>
           <step>D</step>
           <octave>5</octave>
         </pitch>
-        <duration>32</duration>
-        <type>whole</type>
+        <duration>8</duration>
+        <type>quarter</type>
         <notehead color="#DC2626">normal</notehead>
         <notations>
           <technical>
             <fingering>3</fingering>
+          </technical>
+        </notations>
+      </note>
+      <note color="#F0B000">
+        <pitch>
+          <step>F</step>
+          <alter>1</alter>
+          <octave>5</octave>
+        </pitch>
+        <duration>8</duration>
+        <type>quarter</type>
+        <accidental cautionary="yes">sharp</accidental>
+        <notehead color="#F0B000">normal</notehead>
+        <notations>
+          <technical>
+            <fingering>1</fingering>
           </technical>
         </notations>
       </note>
@@ -14610,137 +14663,109 @@
           </technical>
         </notations>
       </note>
-      <note color="#1D4ED8">
+      <note color="#F0B000">
         <pitch>
           <step>G</step>
-          <octave>4</octave>
-        </pitch>
-        <duration>16</duration>
-        <type>half</type>
-        <notehead color="#1D4ED8">normal</notehead>
-        <notations>
-          <technical>
-            <fingering>3</fingering>
-          </technical>
-        </notations>
-      </note>
-      <note color="#1D4ED8">
-        <pitch>
-          <step>D</step>
-          <octave>4</octave>
+          <octave>5</octave>
         </pitch>
         <duration>8</duration>
         <type>quarter</type>
-        <notehead color="#1D4ED8">normal</notehead>
+        <notehead color="#F0B000">normal</notehead>
         <notations>
           <technical>
-            <fingering>0</fingering>
+            <fingering>↓2</fingering>
+          </technical>
+        </notations>
+      </note>
+      <note color="#DC2626">
+        <pitch>
+          <step>D</step>
+          <octave>5</octave>
+        </pitch>
+        <duration>16</duration>
+        <type>half</type>
+        <notehead color="#DC2626">normal</notehead>
+        <notations>
+          <technical>
+            <fingering>3</fingering>
           </technical>
         </notations>
       </note>
     </measure>
     <measure number="14">
-      <note color="#DC2626">
+      <note color="#F0B000">
         <pitch>
           <step>A</step>
-          <octave>4</octave>
+          <octave>5</octave>
         </pitch>
-        <duration>8</duration>
-        <type>quarter</type>
-        <notehead color="#DC2626">normal</notehead>
-        <notations>
-          <technical>
-            <fingering>0</fingering>
-          </technical>
-        </notations>
-      </note>
-      <note color="#1D4ED8">
-        <pitch>
-          <step>F</step>
-          <alter>1</alter>
-          <octave>4</octave>
-        </pitch>
-        <duration>8</duration>
-        <type>quarter</type>
-        <accidental cautionary="yes">sharp</accidental>
-        <notehead color="#1D4ED8">normal</notehead>
-        <notations>
-          <technical>
-            <fingering>2</fingering>
-          </technical>
-        </notations>
-      </note>
-      <note color="#1D4ED8">
-        <pitch>
-          <step>D</step>
-          <octave>4</octave>
-        </pitch>
-        <duration>8</duration>
-        <type>quarter</type>
-        <notehead color="#1D4ED8">normal</notehead>
-        <notations>
-          <technical>
-            <fingering>0</fingering>
-          </technical>
-        </notations>
-      </note>
-      <note color="#1D4ED8">
-        <pitch>
-          <step>F</step>
-          <alter>1</alter>
-          <octave>4</octave>
-        </pitch>
-        <duration>8</duration>
-        <type>quarter</type>
-        <accidental cautionary="yes">sharp</accidental>
-        <notehead color="#1D4ED8">normal</notehead>
-        <notations>
-          <technical>
-            <fingering>2</fingering>
-          </technical>
-        </notations>
-      </note>
-    </measure>
-    <measure number="15">
-      <note color="#1D4ED8">
-        <pitch>
-          <step>G</step>
-          <octave>4</octave>
-        </pitch>
-        <duration>8</duration>
-        <type>quarter</type>
-        <notehead color="#1D4ED8">normal</notehead>
+        <duration>16</duration>
+        <type>half</type>
+        <notehead color="#F0B000">normal</notehead>
         <notations>
           <technical>
             <fingering>3</fingering>
           </technical>
         </notations>
       </note>
-      <note color="#DC2626">
+      <note color="#F0B000">
         <pitch>
-          <step>B</step>
-          <octave>4</octave>
+          <step>F</step>
+          <alter>1</alter>
+          <octave>5</octave>
         </pitch>
-        <duration>8</duration>
-        <type>quarter</type>
-        <notehead color="#DC2626">normal</notehead>
+        <duration>16</duration>
+        <type>half</type>
+        <accidental cautionary="yes">sharp</accidental>
+        <notehead color="#F0B000">normal</notehead>
         <notations>
           <technical>
             <fingering>1</fingering>
           </technical>
         </notations>
       </note>
-      <note color="#DC2626">
+    </measure>
+    <measure number="15">
+      <note color="#F0B000">
         <pitch>
-          <step>A</step>
-          <octave>4</octave>
+          <step>G</step>
+          <octave>5</octave>
         </pitch>
         <duration>16</duration>
         <type>half</type>
-        <notehead color="#DC2626">normal</notehead>
+        <notehead color="#F0B000">normal</notehead>
         <notations>
           <technical>
-            <fingering>0</fingering>
+            <fingering>↓2</fingering>
+          </technical>
+        </notations>
+      </note>
+      <note color="#F0B000">
+        <pitch>
+          <step>A</step>
+          <octave>5</octave>
+        </pitch>
+        <duration>8</duration>
+        <type>quarter</type>
+        <notehead color="#F0B000">normal</notehead>
+        <notations>
+          <technical>
+            <fingering>3</fingering>
+          </technical>
+        </notations>
+      </note>
+      <note color="#F0B000">
+        <pitch>
+          <step>F</step>
+          <alter>1</alter>
+          <octave>5</octave>
+        </pitch>
+        <duration>8</duration>
+        <type>quarter</type>
+        <accidental cautionary="yes">sharp</accidental>
+        <notehead color="#F0B000">normal</notehead>
+        <notations>
+          <technical>
+            <fingering>1</fingering>
           </technical>
         </notations>
       </note>
@@ -14751,8 +14776,8 @@
           <step>D</step>
           <octave>5</octave>
         </pitch>
-        <duration>8</duration>
-        <type>quarter</type>
+        <duration>16</duration>
+        <type>half</type>
         <notehead color="#DC2626">normal</notehead>
         <notations>
           <technical>
@@ -14760,42 +14785,28 @@
           </technical>
         </notations>
       </note>
-      <note color="#DC2626">
+      <note color="#F0B000">
         <pitch>
-          <step>B</step>
-          <octave>4</octave>
-        </pitch>
-        <duration>8</duration>
-        <type>quarter</type>
-        <notehead color="#DC2626">normal</notehead>
-        <notations>
-          <technical>
-            <fingering>1</fingering>
-          </technical>
-        </notations>
-      </note>
-      <note color="#DC2626">
-        <pitch>
-          <step>D</step>
+          <step>G</step>
           <octave>5</octave>
         </pitch>
         <duration>8</duration>
         <type>quarter</type>
-        <notehead color="#DC2626">normal</notehead>
+        <notehead color="#F0B000">normal</notehead>
         <notations>
           <technical>
-            <fingering>3</fingering>
+            <fingering>↓2</fingering>
           </technical>
         </notations>
       </note>
-      <note color="#DC2626">
+      <note color="#F0B000">
         <pitch>
-          <step>A</step>
-          <octave>4</octave>
+          <step>E</step>
+          <octave>5</octave>
         </pitch>
         <duration>8</duration>
         <type>quarter</type>
-        <notehead color="#DC2626">normal</notehead>
+        <notehead color="#F0B000">normal</notehead>
         <notations>
           <technical>
             <fingering>0</fingering>
@@ -14804,34 +14815,19 @@
       </note>
     </measure>
     <measure number="17">
-      <note color="#DC2626">
-        <pitch>
-          <step>A</step>
-          <octave>4</octave>
-        </pitch>
-        <duration>8</duration>
-        <type>quarter</type>
-        <notehead color="#DC2626">normal</notehead>
-        <notations>
-          <technical>
-            <fingering>0</fingering>
-          </technical>
-        </notations>
-      </note>
-      <note color="#1D4ED8">
+      <note color="#F0B000">
         <pitch>
           <step>F</step>
           <alter>1</alter>
-          <octave>4</octave>
+          <octave>5</octave>
         </pitch>
-        <duration>24</duration>
-        <type>half</type>
-        <dot />
+        <duration>32</duration>
+        <type>whole</type>
         <accidental cautionary="yes">sharp</accidental>
-        <notehead color="#1D4ED8">normal</notehead>
+        <notehead color="#F0B000">normal</notehead>
         <notations>
           <technical>
-            <fingering>2</fingering>
+            <fingering>1</fingering>
           </technical>
         </notations>
       </note>
@@ -14883,17 +14879,44 @@
       </note>
     </measure>
     <measure number="2">
-      <note color="#1D4ED8">
+      <note color="#7C3AED">
+        <pitch>
+          <step>D</step>
+          <octave>3</octave>
+        </pitch>
+        <duration>8</duration>
+        <type>quarter</type>
+        <notehead color="#7C3AED">normal</notehead>
+        <notations>
+          <technical>
+            <fingering>1</fingering>
+          </technical>
+        </notations>
+      </note>
+      <note color="#7C3AED">
         <pitch>
           <step>F</step>
           <alter>1</alter>
-          <octave>4</octave>
+          <octave>3</octave>
         </pitch>
-        <duration>24</duration>
-        <type>half</type>
-        <dot />
+        <duration>8</duration>
+        <type>quarter</type>
         <accidental cautionary="yes">sharp</accidental>
-        <notehead color="#1D4ED8">normal</notehead>
+        <notehead color="#7C3AED">normal</notehead>
+        <notations>
+          <technical>
+            <fingering>↑3</fingering>
+          </technical>
+        </notations>
+      </note>
+      <note color="#15803D">
+        <pitch>
+          <step>B</step>
+          <octave>3</octave>
+        </pitch>
+        <duration>8</duration>
+        <type>quarter</type>
+        <notehead color="#15803D">normal</notehead>
         <notations>
           <technical>
             <fingering>2</fingering>
@@ -14921,8 +14944,8 @@
           <step>G</step>
           <octave>4</octave>
         </pitch>
-        <duration>16</duration>
-        <type>half</type>
+        <duration>8</duration>
+        <type>quarter</type>
         <notehead color="#1D4ED8">normal</notehead>
         <notations>
           <technical>
@@ -14930,33 +14953,17 @@
           </technical>
         </notations>
       </note>
-      <note color="#DC2626">
+      <note color="#1D4ED8">
         <pitch>
-          <step>A</step>
+          <step>E</step>
           <octave>4</octave>
         </pitch>
         <duration>16</duration>
         <type>half</type>
-        <notehead color="#DC2626">normal</notehead>
-        <notations>
-          <technical>
-            <fingering>0</fingering>
-          </technical>
-        </notations>
-      </note>
-    </measure>
-    <measure number="4">
-      <note color="#1D4ED8">
-        <pitch>
-          <step>D</step>
-          <octave>4</octave>
-        </pitch>
-        <duration>8</duration>
-        <type>quarter</type>
         <notehead color="#1D4ED8">normal</notehead>
         <notations>
           <technical>
-            <fingering>0</fingering>
+            <fingering>1</fingering>
           </technical>
         </notations>
       </note>
@@ -14970,6 +14977,22 @@
         <type>quarter</type>
         <accidental cautionary="yes">sharp</accidental>
         <notehead color="#1D4ED8">normal</notehead>
+        <notations>
+          <technical>
+            <fingering>2</fingering>
+          </technical>
+        </notations>
+      </note>
+    </measure>
+    <measure number="4">
+      <note color="#15803D">
+        <pitch>
+          <step>B</step>
+          <octave>3</octave>
+        </pitch>
+        <duration>16</duration>
+        <type>half</type>
+        <notehead color="#15803D">normal</notehead>
         <notations>
           <technical>
             <fingering>2</fingering>
@@ -14992,25 +15015,9 @@
       </note>
     </measure>
     <measure number="5">
-      <note color="#1D4ED8">
-        <pitch>
-          <step>D</step>
-          <octave>4</octave>
-        </pitch>
-        <duration>32</duration>
-        <type>whole</type>
-        <notehead color="#1D4ED8">normal</notehead>
-        <notations>
-          <technical>
-            <fingering>0</fingering>
-          </technical>
-        </notations>
-      </note>
-    </measure>
-    <measure number="6">
       <note color="#15803D">
         <pitch>
-          <step>A</step>
+          <step>B</step>
           <octave>3</octave>
         </pitch>
         <duration>8</duration>
@@ -15018,10 +15025,40 @@
         <notehead color="#15803D">normal</notehead>
         <notations>
           <technical>
-            <fingering>1</fingering>
+            <fingering>2</fingering>
           </technical>
         </notations>
       </note>
+      <note color="#15803D">
+        <pitch>
+          <step>G</step>
+          <octave>3</octave>
+        </pitch>
+        <duration>16</duration>
+        <type>half</type>
+        <notehead color="#15803D">normal</notehead>
+        <notations>
+          <technical>
+            <fingering>0</fingering>
+          </technical>
+        </notations>
+      </note>
+      <note color="#15803D">
+        <pitch>
+          <step>B</step>
+          <octave>3</octave>
+        </pitch>
+        <duration>8</duration>
+        <type>quarter</type>
+        <notehead color="#15803D">normal</notehead>
+        <notations>
+          <technical>
+            <fingering>2</fingering>
+          </technical>
+        </notations>
+      </note>
+    </measure>
+    <measure number="6">
       <note color="#15803D">
         <pitch>
           <step>C</step>
@@ -15035,6 +15072,22 @@
         <notations>
           <technical>
             <fingering>↑3</fingering>
+          </technical>
+        </notations>
+      </note>
+      <note color="#1D4ED8">
+        <pitch>
+          <step>F</step>
+          <alter>1</alter>
+          <octave>4</octave>
+        </pitch>
+        <duration>8</duration>
+        <type>quarter</type>
+        <accidental cautionary="yes">sharp</accidental>
+        <notehead color="#1D4ED8">normal</notehead>
+        <notations>
+          <technical>
+            <fingering>2</fingering>
           </technical>
         </notations>
       </note>
@@ -15054,47 +15107,45 @@
       </note>
     </measure>
     <measure number="7">
-      <note color="#1D4ED8">
+      <note color="#15803D">
         <pitch>
           <step>G</step>
-          <octave>4</octave>
-        </pitch>
-        <duration>16</duration>
-        <type>half</type>
-        <notehead color="#1D4ED8">normal</notehead>
-        <notations>
-          <technical>
-            <fingering>3</fingering>
-          </technical>
-        </notations>
-      </note>
-      <note color="#1D4ED8">
-        <pitch>
-          <step>E</step>
-          <octave>4</octave>
+          <octave>3</octave>
         </pitch>
         <duration>8</duration>
         <type>quarter</type>
-        <notehead color="#1D4ED8">normal</notehead>
+        <notehead color="#15803D">normal</notehead>
         <notations>
           <technical>
-            <fingering>1</fingering>
+            <fingering>0</fingering>
           </technical>
         </notations>
       </note>
-      <note color="#1D4ED8">
+      <note color="#15803D">
         <pitch>
-          <step>F</step>
-          <alter>1</alter>
-          <octave>4</octave>
+          <step>B</step>
+          <octave>3</octave>
         </pitch>
         <duration>8</duration>
         <type>quarter</type>
-        <accidental cautionary="yes">sharp</accidental>
-        <notehead color="#1D4ED8">normal</notehead>
+        <notehead color="#15803D">normal</notehead>
         <notations>
           <technical>
             <fingering>2</fingering>
+          </technical>
+        </notations>
+      </note>
+      <note color="#15803D">
+        <pitch>
+          <step>A</step>
+          <octave>3</octave>
+        </pitch>
+        <duration>16</duration>
+        <type>half</type>
+        <notehead color="#15803D">normal</notehead>
+        <notations>
+          <technical>
+            <fingering>1</fingering>
           </technical>
         </notations>
       </note>
@@ -15102,17 +15153,15 @@
     <measure number="8">
       <note color="#1D4ED8">
         <pitch>
-          <step>F</step>
-          <alter>1</alter>
+          <step>D</step>
           <octave>4</octave>
         </pitch>
         <duration>8</duration>
         <type>quarter</type>
-        <accidental cautionary="yes">sharp</accidental>
         <notehead color="#1D4ED8">normal</notehead>
         <notations>
           <technical>
-            <fingering>2</fingering>
+            <fingering>0</fingering>
           </technical>
         </notations>
       </note>
@@ -15132,7 +15181,7 @@
       </note>
       <note color="#1D4ED8">
         <pitch>
-          <step>G</step>
+          <step>D</step>
           <octave>4</octave>
         </pitch>
         <duration>8</duration>
@@ -15140,18 +15189,18 @@
         <notehead color="#1D4ED8">normal</notehead>
         <notations>
           <technical>
-            <fingering>3</fingering>
+            <fingering>0</fingering>
           </technical>
         </notations>
       </note>
-      <note color="#1D4ED8">
+      <note color="#15803D">
         <pitch>
-          <step>E</step>
-          <octave>4</octave>
+          <step>A</step>
+          <octave>3</octave>
         </pitch>
         <duration>8</duration>
         <type>quarter</type>
-        <notehead color="#1D4ED8">normal</notehead>
+        <notehead color="#15803D">normal</notehead>
         <notations>
           <technical>
             <fingering>1</fingering>
@@ -15165,34 +15214,61 @@
           <words font-style="italic">cresc.</words>
         </direction-type>
       </direction>
-      <note color="#1D4ED8">
+      <note color="#15803D">
         <pitch>
-          <step>F</step>
-          <alter>1</alter>
-          <octave>4</octave>
-        </pitch>
-        <duration>24</duration>
-        <type>half</type>
-        <dot />
-        <accidental cautionary="yes">sharp</accidental>
-        <notehead color="#1D4ED8">normal</notehead>
-        <notations>
-          <technical>
-            <fingering>2</fingering>
-          </technical>
-        </notations>
-      </note>
-      <note color="#1D4ED8">
-        <pitch>
-          <step>D</step>
-          <octave>4</octave>
+          <step>A</step>
+          <octave>3</octave>
         </pitch>
         <duration>8</duration>
         <type>quarter</type>
-        <notehead color="#1D4ED8">normal</notehead>
+        <notehead color="#15803D">normal</notehead>
         <notations>
           <technical>
-            <fingering>0</fingering>
+            <fingering>1</fingering>
+          </technical>
+        </notations>
+      </note>
+      <note color="#7C3AED">
+        <pitch>
+          <step>F</step>
+          <alter>1</alter>
+          <octave>3</octave>
+        </pitch>
+        <duration>8</duration>
+        <type>quarter</type>
+        <accidental cautionary="yes">sharp</accidental>
+        <notehead color="#7C3AED">normal</notehead>
+        <notations>
+          <technical>
+            <fingering>↑3</fingering>
+          </technical>
+        </notations>
+      </note>
+      <note color="#15803D">
+        <pitch>
+          <step>A</step>
+          <octave>3</octave>
+        </pitch>
+        <duration>8</duration>
+        <type>quarter</type>
+        <notehead color="#15803D">normal</notehead>
+        <notations>
+          <technical>
+            <fingering>1</fingering>
+          </technical>
+        </notations>
+      </note>
+      <note color="#15803D">
+        <pitch>
+          <step>B</step>
+          <octave>3</octave>
+        </pitch>
+        <duration>8</duration>
+        <type>quarter</type>
+        <notehead color="#15803D">normal</notehead>
+        <notations>
+          <technical>
+            <fingering>2</fingering>
           </technical>
         </notations>
       </note>
@@ -15220,69 +15296,6 @@
           <step>D</step>
           <octave>4</octave>
         </pitch>
-        <duration>32</duration>
-        <type>whole</type>
-        <notehead color="#1D4ED8">normal</notehead>
-        <notations>
-          <technical>
-            <fingering>0</fingering>
-          </technical>
-        </notations>
-      </note>
-    </measure>
-    <measure number="11">
-      <note color="#1D4ED8">
-        <pitch>
-          <step>G</step>
-          <octave>4</octave>
-        </pitch>
-        <duration>24</duration>
-        <type>half</type>
-        <dot />
-        <notehead color="#1D4ED8">normal</notehead>
-        <notations>
-          <technical>
-            <fingering>3</fingering>
-          </technical>
-        </notations>
-      </note>
-      <note color="#1D4ED8">
-        <pitch>
-          <step>E</step>
-          <octave>4</octave>
-        </pitch>
-        <duration>8</duration>
-        <type>quarter</type>
-        <notehead color="#1D4ED8">normal</notehead>
-        <notations>
-          <technical>
-            <fingering>1</fingering>
-          </technical>
-        </notations>
-      </note>
-    </measure>
-    <measure number="12">
-      <note color="#1D4ED8">
-        <pitch>
-          <step>F</step>
-          <alter>1</alter>
-          <octave>4</octave>
-        </pitch>
-        <duration>16</duration>
-        <type>half</type>
-        <accidental cautionary="yes">sharp</accidental>
-        <notehead color="#1D4ED8">normal</notehead>
-        <notations>
-          <technical>
-            <fingering>2</fingering>
-          </technical>
-        </notations>
-      </note>
-      <note color="#1D4ED8">
-        <pitch>
-          <step>D</step>
-          <octave>4</octave>
-        </pitch>
         <duration>16</duration>
         <type>half</type>
         <notehead color="#1D4ED8">normal</notehead>
@@ -15292,116 +15305,6 @@
           </technical>
         </notations>
       </note>
-    </measure>
-    <measure number="13">
-      <note color="#1D4ED8">
-        <pitch>
-          <step>D</step>
-          <octave>4</octave>
-        </pitch>
-        <duration>32</duration>
-        <type>whole</type>
-        <notehead color="#1D4ED8">normal</notehead>
-        <notations>
-          <technical>
-            <fingering>0</fingering>
-          </technical>
-        </notations>
-      </note>
-    </measure>
-    <measure number="14">
-      <note color="#15803D">
-        <pitch>
-          <step>A</step>
-          <octave>3</octave>
-        </pitch>
-        <duration>8</duration>
-        <type>quarter</type>
-        <notehead color="#15803D">normal</notehead>
-        <notations>
-          <technical>
-            <fingering>1</fingering>
-          </technical>
-        </notations>
-      </note>
-      <note color="#15803D">
-        <pitch>
-          <step>C</step>
-          <alter>1</alter>
-          <octave>4</octave>
-        </pitch>
-        <duration>8</duration>
-        <type>quarter</type>
-        <accidental cautionary="yes">sharp</accidental>
-        <notehead color="#15803D">normal</notehead>
-        <notations>
-          <technical>
-            <fingering>↑3</fingering>
-          </technical>
-        </notations>
-      </note>
-      <note color="#1D4ED8">
-        <pitch>
-          <step>D</step>
-          <octave>4</octave>
-        </pitch>
-        <duration>16</duration>
-        <type>half</type>
-        <notehead color="#1D4ED8">normal</notehead>
-        <notations>
-          <technical>
-            <fingering>0</fingering>
-          </technical>
-        </notations>
-      </note>
-    </measure>
-    <measure number="15">
-      <note color="#1D4ED8">
-        <pitch>
-          <step>G</step>
-          <octave>4</octave>
-        </pitch>
-        <duration>16</duration>
-        <type>half</type>
-        <notehead color="#1D4ED8">normal</notehead>
-        <notations>
-          <technical>
-            <fingering>3</fingering>
-          </technical>
-        </notations>
-      </note>
-      <note color="#1D4ED8">
-        <pitch>
-          <step>E</step>
-          <octave>4</octave>
-        </pitch>
-        <duration>8</duration>
-        <type>quarter</type>
-        <notehead color="#1D4ED8">normal</notehead>
-        <notations>
-          <technical>
-            <fingering>1</fingering>
-          </technical>
-        </notations>
-      </note>
-      <note color="#1D4ED8">
-        <pitch>
-          <step>F</step>
-          <alter>1</alter>
-          <octave>4</octave>
-        </pitch>
-        <duration>8</duration>
-        <type>quarter</type>
-        <accidental cautionary="yes">sharp</accidental>
-        <notehead color="#1D4ED8">normal</notehead>
-        <notations>
-          <technical>
-            <fingering>2</fingering>
-          </technical>
-        </notations>
-      </note>
-    </measure>
-    <measure number="16">
       <note color="#1D4ED8">
         <pitch>
           <step>F</step>
@@ -15432,9 +15335,251 @@
           </technical>
         </notations>
       </note>
-      <note color="#1D4ED8">
+    </measure>
+    <measure number="11">
+      <note color="#15803D">
         <pitch>
           <step>G</step>
+          <octave>3</octave>
+        </pitch>
+        <duration>8</duration>
+        <type>quarter</type>
+        <notehead color="#15803D">normal</notehead>
+        <notations>
+          <technical>
+            <fingering>0</fingering>
+          </technical>
+        </notations>
+      </note>
+      <note color="#7C3AED">
+        <pitch>
+          <step>E</step>
+          <octave>3</octave>
+        </pitch>
+        <duration>8</duration>
+        <type>quarter</type>
+        <notehead color="#7C3AED">normal</notehead>
+        <notations>
+          <technical>
+            <fingering>2</fingering>
+          </technical>
+        </notations>
+      </note>
+      <note color="#15803D">
+        <pitch>
+          <step>G</step>
+          <octave>3</octave>
+        </pitch>
+        <duration>8</duration>
+        <type>quarter</type>
+        <notehead color="#15803D">normal</notehead>
+        <notations>
+          <technical>
+            <fingering>0</fingering>
+          </technical>
+        </notations>
+      </note>
+      <note color="#15803D">
+        <pitch>
+          <step>B</step>
+          <octave>3</octave>
+        </pitch>
+        <duration>8</duration>
+        <type>quarter</type>
+        <notehead color="#15803D">normal</notehead>
+        <notations>
+          <technical>
+            <fingering>2</fingering>
+          </technical>
+        </notations>
+      </note>
+    </measure>
+    <measure number="12">
+      <note color="#7C3AED">
+        <pitch>
+          <step>F</step>
+          <alter>1</alter>
+          <octave>3</octave>
+        </pitch>
+        <duration>8</duration>
+        <type>quarter</type>
+        <accidental cautionary="yes">sharp</accidental>
+        <notehead color="#7C3AED">normal</notehead>
+        <notations>
+          <technical>
+            <fingering>↑3</fingering>
+          </technical>
+        </notations>
+      </note>
+      <note color="#15803D">
+        <pitch>
+          <step>A</step>
+          <octave>3</octave>
+        </pitch>
+        <duration>8</duration>
+        <type>quarter</type>
+        <notehead color="#15803D">normal</notehead>
+        <notations>
+          <technical>
+            <fingering>1</fingering>
+          </technical>
+        </notations>
+      </note>
+      <note color="#1D4ED8">
+        <pitch>
+          <step>D</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>16</duration>
+        <type>half</type>
+        <notehead color="#1D4ED8">normal</notehead>
+        <notations>
+          <technical>
+            <fingering>0</fingering>
+          </technical>
+        </notations>
+      </note>
+    </measure>
+    <measure number="13">
+      <note color="#15803D">
+        <pitch>
+          <step>B</step>
+          <octave>3</octave>
+        </pitch>
+        <duration>8</duration>
+        <type>quarter</type>
+        <notehead color="#15803D">normal</notehead>
+        <notations>
+          <technical>
+            <fingering>2</fingering>
+          </technical>
+        </notations>
+      </note>
+      <note color="#15803D">
+        <pitch>
+          <step>G</step>
+          <octave>3</octave>
+        </pitch>
+        <duration>16</duration>
+        <type>half</type>
+        <notehead color="#15803D">normal</notehead>
+        <notations>
+          <technical>
+            <fingering>0</fingering>
+          </technical>
+        </notations>
+      </note>
+      <note color="#15803D">
+        <pitch>
+          <step>B</step>
+          <octave>3</octave>
+        </pitch>
+        <duration>8</duration>
+        <type>quarter</type>
+        <notehead color="#15803D">normal</notehead>
+        <notations>
+          <technical>
+            <fingering>2</fingering>
+          </technical>
+        </notations>
+      </note>
+    </measure>
+    <measure number="14">
+      <note color="#15803D">
+        <pitch>
+          <step>C</step>
+          <alter>1</alter>
+          <octave>4</octave>
+        </pitch>
+        <duration>8</duration>
+        <type>quarter</type>
+        <accidental cautionary="yes">sharp</accidental>
+        <notehead color="#15803D">normal</notehead>
+        <notations>
+          <technical>
+            <fingering>↑3</fingering>
+          </technical>
+        </notations>
+      </note>
+      <note color="#1D4ED8">
+        <pitch>
+          <step>F</step>
+          <alter>1</alter>
+          <octave>4</octave>
+        </pitch>
+        <duration>8</duration>
+        <type>quarter</type>
+        <accidental cautionary="yes">sharp</accidental>
+        <notehead color="#1D4ED8">normal</notehead>
+        <notations>
+          <technical>
+            <fingering>2</fingering>
+          </technical>
+        </notations>
+      </note>
+      <note color="#1D4ED8">
+        <pitch>
+          <step>D</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>16</duration>
+        <type>half</type>
+        <notehead color="#1D4ED8">normal</notehead>
+        <notations>
+          <technical>
+            <fingering>0</fingering>
+          </technical>
+        </notations>
+      </note>
+    </measure>
+    <measure number="15">
+      <note color="#15803D">
+        <pitch>
+          <step>G</step>
+          <octave>3</octave>
+        </pitch>
+        <duration>8</duration>
+        <type>quarter</type>
+        <notehead color="#15803D">normal</notehead>
+        <notations>
+          <technical>
+            <fingering>0</fingering>
+          </technical>
+        </notations>
+      </note>
+      <note color="#15803D">
+        <pitch>
+          <step>B</step>
+          <octave>3</octave>
+        </pitch>
+        <duration>8</duration>
+        <type>quarter</type>
+        <notehead color="#15803D">normal</notehead>
+        <notations>
+          <technical>
+            <fingering>2</fingering>
+          </technical>
+        </notations>
+      </note>
+      <note color="#15803D">
+        <pitch>
+          <step>A</step>
+          <octave>3</octave>
+        </pitch>
+        <duration>16</duration>
+        <type>half</type>
+        <notehead color="#15803D">normal</notehead>
+        <notations>
+          <technical>
+            <fingering>1</fingering>
+          </technical>
+        </notations>
+      </note>
+    </measure>
+    <measure number="16">
+      <note color="#1D4ED8">
+        <pitch>
+          <step>D</step>
           <octave>4</octave>
         </pitch>
         <duration>8</duration>
@@ -15442,18 +15587,46 @@
         <notehead color="#1D4ED8">normal</notehead>
         <notations>
           <technical>
-            <fingering>3</fingering>
+            <fingering>0</fingering>
+          </technical>
+        </notations>
+      </note>
+      <note color="#15803D">
+        <pitch>
+          <step>B</step>
+          <octave>3</octave>
+        </pitch>
+        <duration>8</duration>
+        <type>quarter</type>
+        <notehead color="#15803D">normal</notehead>
+        <notations>
+          <technical>
+            <fingering>2</fingering>
           </technical>
         </notations>
       </note>
       <note color="#1D4ED8">
         <pitch>
-          <step>E</step>
+          <step>D</step>
           <octave>4</octave>
         </pitch>
         <duration>8</duration>
         <type>quarter</type>
         <notehead color="#1D4ED8">normal</notehead>
+        <notations>
+          <technical>
+            <fingering>0</fingering>
+          </technical>
+        </notations>
+      </note>
+      <note color="#15803D">
+        <pitch>
+          <step>A</step>
+          <octave>3</octave>
+        </pitch>
+        <duration>8</duration>
+        <type>quarter</type>
+        <notehead color="#15803D">normal</notehead>
         <notations>
           <technical>
             <fingering>1</fingering>
@@ -15462,19 +15635,17 @@
       </note>
     </measure>
     <measure number="17">
-      <note color="#1D4ED8">
+      <note color="#15803D">
         <pitch>
-          <step>F</step>
-          <alter>1</alter>
-          <octave>4</octave>
+          <step>A</step>
+          <octave>3</octave>
         </pitch>
         <duration>32</duration>
         <type>whole</type>
-        <accidental cautionary="yes">sharp</accidental>
-        <notehead color="#1D4ED8">normal</notehead>
+        <notehead color="#15803D">normal</notehead>
         <notations>
           <technical>
-            <fingering>2</fingering>
+            <fingering>1</fingering>
           </technical>
         </notations>
       </note>
@@ -15541,16 +15712,14 @@
           </technical>
         </notations>
       </note>
-      <note color="#1D4ED8">
+      <note color="#15803D">
         <pitch>
-          <step>F</step>
-          <alter>1</alter>
-          <octave>3</octave>
+          <step>B</step>
+          <octave>2</octave>
         </pitch>
         <duration>8</duration>
         <type>quarter</type>
-        <accidental cautionary="yes">sharp</accidental>
-        <notehead color="#1D4ED8">normal</notehead>
+        <notehead color="#15803D">normal</notehead>
         <notations>
           <technical>
             <fingering>3</fingering>
@@ -15559,15 +15728,28 @@
       </note>
     </measure>
     <measure number="3">
-      <note color="#1D4ED8">
+      <note color="#7C3AED">
         <pitch>
           <step>E</step>
-          <octave>3</octave>
+          <octave>2</octave>
         </pitch>
-        <duration>24</duration>
+        <duration>16</duration>
         <type>half</type>
-        <dot />
-        <notehead color="#1D4ED8">normal</notehead>
+        <notehead color="#7C3AED">normal</notehead>
+        <notations>
+          <technical>
+            <fingering>3</fingering>
+          </technical>
+        </notations>
+      </note>
+      <note color="#15803D">
+        <pitch>
+          <step>A</step>
+          <octave>2</octave>
+        </pitch>
+        <duration>8</duration>
+        <type>quarter</type>
+        <notehead color="#15803D">normal</notehead>
         <notations>
           <technical>
             <fingering>1</fingering>
@@ -15592,28 +15774,13 @@
       </note>
     </measure>
     <measure number="4">
-      <note color="#15803D">
-        <pitch>
-          <step>B</step>
-          <octave>2</octave>
-        </pitch>
-        <duration>8</duration>
-        <type>quarter</type>
-        <notehead color="#15803D">normal</notehead>
-        <notations>
-          <technical>
-            <fingering>3</fingering>
-          </technical>
-        </notations>
-      </note>
       <note color="#1D4ED8">
         <pitch>
           <step>D</step>
           <octave>3</octave>
         </pitch>
-        <duration>24</duration>
-        <type>half</type>
-        <dot />
+        <duration>32</duration>
+        <type>whole</type>
         <notehead color="#1D4ED8">normal</notehead>
         <notations>
           <technical>
@@ -15628,28 +15795,12 @@
           <step>G</step>
           <octave>3</octave>
         </pitch>
-        <duration>32</duration>
-        <type>whole</type>
+        <duration>8</duration>
+        <type>quarter</type>
         <notehead color="#1D4ED8">normal</notehead>
         <notations>
           <technical>
             <fingering>4</fingering>
-          </technical>
-        </notations>
-      </note>
-    </measure>
-    <measure number="6">
-      <note color="#DC2626">
-        <pitch>
-          <step>A</step>
-          <octave>3</octave>
-        </pitch>
-        <duration>16</duration>
-        <type>half</type>
-        <notehead color="#DC2626">normal</notehead>
-        <notations>
-          <technical>
-            <fingering>0</fingering>
           </technical>
         </notations>
       </note>
@@ -15667,19 +15818,33 @@
           </technical>
         </notations>
       </note>
-    </measure>
-    <measure number="7">
       <note color="#1D4ED8">
         <pitch>
-          <step>E</step>
+          <step>G</step>
           <octave>3</octave>
         </pitch>
-        <duration>16</duration>
-        <type>half</type>
+        <duration>8</duration>
+        <type>quarter</type>
         <notehead color="#1D4ED8">normal</notehead>
         <notations>
           <technical>
-            <fingering>1</fingering>
+            <fingering>4</fingering>
+          </technical>
+        </notations>
+      </note>
+    </measure>
+    <measure number="6">
+      <note color="#DC2626">
+        <pitch>
+          <step>A</step>
+          <octave>3</octave>
+        </pitch>
+        <duration>8</duration>
+        <type>quarter</type>
+        <notehead color="#DC2626">normal</notehead>
+        <notations>
+          <technical>
+            <fingering>0</fingering>
           </technical>
         </notations>
       </note>
@@ -15691,6 +15856,50 @@
         <duration>8</duration>
         <type>quarter</type>
         <notehead color="#15803D">normal</notehead>
+        <notations>
+          <technical>
+            <fingering>1</fingering>
+          </technical>
+        </notations>
+      </note>
+      <note color="#15803D">
+        <pitch>
+          <step>B</step>
+          <octave>2</octave>
+        </pitch>
+        <duration>16</duration>
+        <type>half</type>
+        <notehead color="#15803D">normal</notehead>
+        <notations>
+          <technical>
+            <fingering>3</fingering>
+          </technical>
+        </notations>
+      </note>
+    </measure>
+    <measure number="7">
+      <note color="#1D4ED8">
+        <pitch>
+          <step>G</step>
+          <octave>3</octave>
+        </pitch>
+        <duration>8</duration>
+        <type>quarter</type>
+        <notehead color="#1D4ED8">normal</notehead>
+        <notations>
+          <technical>
+            <fingering>4</fingering>
+          </technical>
+        </notations>
+      </note>
+      <note color="#1D4ED8">
+        <pitch>
+          <step>E</step>
+          <octave>3</octave>
+        </pitch>
+        <duration>16</duration>
+        <type>half</type>
+        <notehead color="#1D4ED8">normal</notehead>
         <notations>
           <technical>
             <fingering>1</fingering>
@@ -15715,6 +15924,20 @@
       </note>
     </measure>
     <measure number="8">
+      <note color="#15803D">
+        <pitch>
+          <step>B</step>
+          <octave>2</octave>
+        </pitch>
+        <duration>8</duration>
+        <type>quarter</type>
+        <notehead color="#15803D">normal</notehead>
+        <notations>
+          <technical>
+            <fingering>3</fingering>
+          </technical>
+        </notations>
+      </note>
       <note color="#1D4ED8">
         <pitch>
           <step>D</step>
@@ -15729,31 +15952,17 @@
           </technical>
         </notations>
       </note>
-      <note color="#15803D">
+      <note color="#DC2626">
         <pitch>
-          <step>G</step>
-          <octave>2</octave>
+          <step>A</step>
+          <octave>3</octave>
         </pitch>
         <duration>8</duration>
         <type>quarter</type>
-        <notehead color="#15803D">normal</notehead>
+        <notehead color="#DC2626">normal</notehead>
         <notations>
           <technical>
             <fingering>0</fingering>
-          </technical>
-        </notations>
-      </note>
-      <note color="#15803D">
-        <pitch>
-          <step>A</step>
-          <octave>2</octave>
-        </pitch>
-        <duration>8</duration>
-        <type>quarter</type>
-        <notehead color="#15803D">normal</notehead>
-        <notations>
-          <technical>
-            <fingering>1</fingering>
           </technical>
         </notations>
       </note>
@@ -15764,14 +15973,27 @@
           <words font-style="italic">cresc.</words>
         </direction-type>
       </direction>
+      <note color="#DC2626">
+        <pitch>
+          <step>A</step>
+          <octave>3</octave>
+        </pitch>
+        <duration>8</duration>
+        <type>quarter</type>
+        <notehead color="#DC2626">normal</notehead>
+        <notations>
+          <technical>
+            <fingering>0</fingering>
+          </technical>
+        </notations>
+      </note>
       <note color="#1D4ED8">
         <pitch>
           <step>D</step>
           <octave>3</octave>
         </pitch>
-        <duration>24</duration>
+        <duration>16</duration>
         <type>half</type>
-        <dot />
         <notehead color="#1D4ED8">normal</notehead>
         <notations>
           <technical>
@@ -15818,8 +16040,9 @@
           <alter>1</alter>
           <octave>3</octave>
         </pitch>
-        <duration>16</duration>
+        <duration>24</duration>
         <type>half</type>
+        <dot />
         <accidental cautionary="yes">sharp</accidental>
         <notehead color="#1D4ED8">normal</notehead>
         <notations>
@@ -15833,8 +16056,8 @@
           <step>D</step>
           <octave>3</octave>
         </pitch>
-        <duration>16</duration>
-        <type>half</type>
+        <duration>8</duration>
+        <type>quarter</type>
         <notehead color="#1D4ED8">normal</notehead>
         <notations>
           <technical>
@@ -15875,33 +16098,17 @@
       </note>
     </measure>
     <measure number="12">
-      <note color="#DC2626">
-        <pitch>
-          <step>A</step>
-          <octave>3</octave>
-        </pitch>
-        <duration>16</duration>
-        <type>half</type>
-        <notehead color="#DC2626">normal</notehead>
-        <notations>
-          <technical>
-            <fingering>0</fingering>
-          </technical>
-        </notations>
-      </note>
       <note color="#1D4ED8">
         <pitch>
-          <step>F</step>
-          <alter>1</alter>
+          <step>D</step>
           <octave>3</octave>
         </pitch>
-        <duration>16</duration>
-        <type>half</type>
-        <accidental cautionary="yes">sharp</accidental>
+        <duration>32</duration>
+        <type>whole</type>
         <notehead color="#1D4ED8">normal</notehead>
         <notations>
           <technical>
-            <fingering>3</fingering>
+            <fingering>0</fingering>
           </technical>
         </notations>
       </note>
@@ -15912,28 +16119,12 @@
           <step>G</step>
           <octave>3</octave>
         </pitch>
-        <duration>32</duration>
-        <type>whole</type>
+        <duration>8</duration>
+        <type>quarter</type>
         <notehead color="#1D4ED8">normal</notehead>
         <notations>
           <technical>
             <fingering>4</fingering>
-          </technical>
-        </notations>
-      </note>
-    </measure>
-    <measure number="14">
-      <note color="#DC2626">
-        <pitch>
-          <step>A</step>
-          <octave>3</octave>
-        </pitch>
-        <duration>16</duration>
-        <type>half</type>
-        <notehead color="#DC2626">normal</notehead>
-        <notations>
-          <technical>
-            <fingering>0</fingering>
           </technical>
         </notations>
       </note>
@@ -15951,19 +16142,33 @@
           </technical>
         </notations>
       </note>
-    </measure>
-    <measure number="15">
       <note color="#1D4ED8">
         <pitch>
-          <step>E</step>
+          <step>G</step>
           <octave>3</octave>
         </pitch>
-        <duration>16</duration>
-        <type>half</type>
+        <duration>8</duration>
+        <type>quarter</type>
         <notehead color="#1D4ED8">normal</notehead>
         <notations>
           <technical>
-            <fingering>1</fingering>
+            <fingering>4</fingering>
+          </technical>
+        </notations>
+      </note>
+    </measure>
+    <measure number="14">
+      <note color="#DC2626">
+        <pitch>
+          <step>A</step>
+          <octave>3</octave>
+        </pitch>
+        <duration>8</duration>
+        <type>quarter</type>
+        <notehead color="#DC2626">normal</notehead>
+        <notations>
+          <technical>
+            <fingering>0</fingering>
           </technical>
         </notations>
       </note>
@@ -15975,6 +16180,50 @@
         <duration>8</duration>
         <type>quarter</type>
         <notehead color="#15803D">normal</notehead>
+        <notations>
+          <technical>
+            <fingering>1</fingering>
+          </technical>
+        </notations>
+      </note>
+      <note color="#15803D">
+        <pitch>
+          <step>B</step>
+          <octave>2</octave>
+        </pitch>
+        <duration>16</duration>
+        <type>half</type>
+        <notehead color="#15803D">normal</notehead>
+        <notations>
+          <technical>
+            <fingering>3</fingering>
+          </technical>
+        </notations>
+      </note>
+    </measure>
+    <measure number="15">
+      <note color="#1D4ED8">
+        <pitch>
+          <step>G</step>
+          <octave>3</octave>
+        </pitch>
+        <duration>8</duration>
+        <type>quarter</type>
+        <notehead color="#1D4ED8">normal</notehead>
+        <notations>
+          <technical>
+            <fingering>4</fingering>
+          </technical>
+        </notations>
+      </note>
+      <note color="#1D4ED8">
+        <pitch>
+          <step>E</step>
+          <octave>3</octave>
+        </pitch>
+        <duration>16</duration>
+        <type>half</type>
+        <notehead color="#1D4ED8">normal</notehead>
         <notations>
           <technical>
             <fingering>1</fingering>
@@ -15999,6 +16248,20 @@
       </note>
     </measure>
     <measure number="16">
+      <note color="#15803D">
+        <pitch>
+          <step>B</step>
+          <octave>2</octave>
+        </pitch>
+        <duration>8</duration>
+        <type>quarter</type>
+        <notehead color="#15803D">normal</notehead>
+        <notations>
+          <technical>
+            <fingering>3</fingering>
+          </technical>
+        </notations>
+      </note>
       <note color="#1D4ED8">
         <pitch>
           <step>D</step>
@@ -16013,47 +16276,33 @@
           </technical>
         </notations>
       </note>
-      <note color="#15803D">
+      <note color="#DC2626">
         <pitch>
-          <step>G</step>
-          <octave>2</octave>
+          <step>A</step>
+          <octave>3</octave>
         </pitch>
         <duration>8</duration>
         <type>quarter</type>
-        <notehead color="#15803D">normal</notehead>
+        <notehead color="#DC2626">normal</notehead>
         <notations>
           <technical>
             <fingering>0</fingering>
           </technical>
         </notations>
       </note>
-      <note color="#15803D">
-        <pitch>
-          <step>A</step>
-          <octave>2</octave>
-        </pitch>
-        <duration>8</duration>
-        <type>quarter</type>
-        <notehead color="#15803D">normal</notehead>
-        <notations>
-          <technical>
-            <fingering>1</fingering>
-          </technical>
-        </notations>
-      </note>
     </measure>
     <measure number="17">
-      <note color="#7C3AED">
+      <note color="#1D4ED8">
         <pitch>
           <step>D</step>
-          <octave>2</octave>
+          <octave>3</octave>
         </pitch>
         <duration>32</duration>
         <type>whole</type>
-        <notehead color="#7C3AED">normal</notehead>
+        <notehead color="#1D4ED8">normal</notehead>
         <notations>
           <technical>
-            <fingering>1</fingering>
+            <fingering>0</fingering>
           </technical>
         </notations>
       </note>
@@ -16186,13 +16435,28 @@
       </note>
     </measure>
     <measure number="5">
+      <note color="#F0B000">
+        <pitch>
+          <step>G</step>
+          <octave>2</octave>
+        </pitch>
+        <duration>8</duration>
+        <type>quarter</type>
+        <notehead color="#F0B000">normal</notehead>
+        <notations>
+          <technical>
+            <fingering>2</fingering>
+          </technical>
+        </notations>
+      </note>
       <note color="#DC2626">
         <pitch>
           <step>B</step>
           <octave>2</octave>
         </pitch>
-        <duration>32</duration>
-        <type>whole</type>
+        <duration>24</duration>
+        <type>half</type>
+        <dot />
         <notehead color="#DC2626">normal</notehead>
         <notations>
           <technical>
@@ -16292,17 +16556,17 @@
           </technical>
         </notations>
       </note>
-      <note color="#DC2626">
+      <note color="#F0B000">
         <pitch>
-          <step>B</step>
+          <step>G</step>
           <octave>2</octave>
         </pitch>
         <duration>8</duration>
         <type>quarter</type>
-        <notehead color="#DC2626">normal</notehead>
+        <notehead color="#F0B000">normal</notehead>
         <notations>
           <technical>
-            <fingering>1</fingering>
+            <fingering>2</fingering>
           </technical>
         </notations>
       </note>
@@ -16332,9 +16596,8 @@
           <step>D</step>
           <octave>3</octave>
         </pitch>
-        <duration>24</duration>
+        <duration>16</duration>
         <type>half</type>
-        <dot />
         <notehead color="#1D4ED8">normal</notehead>
         <notations>
           <technical>
@@ -16342,9 +16605,25 @@
           </technical>
         </notations>
       </note>
+      <note color="#1D4ED8">
+        <pitch>
+          <step>F</step>
+          <alter>1</alter>
+          <octave>3</octave>
+        </pitch>
+        <duration>8</duration>
+        <type>quarter</type>
+        <accidental cautionary="yes">sharp</accidental>
+        <notehead color="#1D4ED8">normal</notehead>
+        <notations>
+          <technical>
+            <fingering>4</fingering>
+          </technical>
+        </notations>
+      </note>
       <note color="#15803D">
         <pitch>
-          <step>B</step>
+          <step>G</step>
           <octave>3</octave>
         </pitch>
         <duration>8</duration>
@@ -16352,7 +16631,7 @@
         <notehead color="#15803D">normal</notehead>
         <notations>
           <technical>
-            <fingering>4</fingering>
+            <fingering>0</fingering>
           </technical>
         </notations>
       </note>
@@ -16375,27 +16654,14 @@
         </direction-type>
         <sound dynamics="80" />
       </direction>
-      <note color="#15803D">
-        <pitch>
-          <step>A</step>
-          <octave>3</octave>
-        </pitch>
-        <duration>16</duration>
-        <type>half</type>
-        <notehead color="#15803D">normal</notehead>
-        <notations>
-          <technical>
-            <fingering>1</fingering>
-          </technical>
-        </notations>
-      </note>
       <note color="#1D4ED8">
         <pitch>
           <step>D</step>
           <octave>3</octave>
         </pitch>
-        <duration>8</duration>
-        <type>quarter</type>
+        <duration>24</duration>
+        <type>half</type>
+        <dot />
         <notehead color="#1D4ED8">normal</notehead>
         <notations>
           <technical>
@@ -16419,61 +16685,59 @@
       </note>
     </measure>
     <measure number="11">
-      <note color="#F0B000">
+      <note color="#1D4ED8">
         <pitch>
           <step>E</step>
-          <octave>2</octave>
+          <octave>3</octave>
         </pitch>
-        <duration>24</duration>
+        <duration>8</duration>
+        <type>quarter</type>
+        <notehead color="#1D4ED8">normal</notehead>
+        <notations>
+          <technical>
+            <fingering>1</fingering>
+          </technical>
+        </notations>
+      </note>
+      <note color="#DC2626">
+        <pitch>
+          <step>C</step>
+          <octave>3</octave>
+        </pitch>
+        <duration>8</duration>
+        <type>quarter</type>
+        <accidental>natural</accidental>
+        <notehead color="#DC2626">normal</notehead>
+        <notations>
+          <technical>
+            <fingering>2</fingering>
+          </technical>
+        </notations>
+      </note>
+      <note color="#15803D">
+        <pitch>
+          <step>G</step>
+          <octave>3</octave>
+        </pitch>
+        <duration>16</duration>
         <type>half</type>
-        <dot />
-        <notehead color="#F0B000">normal</notehead>
+        <notehead color="#15803D">normal</notehead>
         <notations>
           <technical>
             <fingering>0</fingering>
           </technical>
         </notations>
       </note>
-      <note color="#DC2626">
-        <pitch>
-          <step>B</step>
-          <octave>2</octave>
-        </pitch>
-        <duration>8</duration>
-        <type>quarter</type>
-        <notehead color="#DC2626">normal</notehead>
-        <notations>
-          <technical>
-            <fingering>1</fingering>
-          </technical>
-        </notations>
-      </note>
     </measure>
     <measure number="12">
-      <note color="#1D4ED8">
+      <note color="#15803D">
         <pitch>
-          <step>F</step>
-          <alter>1</alter>
+          <step>A</step>
           <octave>3</octave>
-        </pitch>
-        <duration>16</duration>
-        <type>half</type>
-        <accidental cautionary="yes">sharp</accidental>
-        <notehead color="#1D4ED8">normal</notehead>
-        <notations>
-          <technical>
-            <fingering>4</fingering>
-          </technical>
-        </notations>
-      </note>
-      <note color="#DC2626">
-        <pitch>
-          <step>B</step>
-          <octave>2</octave>
         </pitch>
         <duration>8</duration>
         <type>quarter</type>
-        <notehead color="#DC2626">normal</notehead>
+        <notehead color="#15803D">normal</notehead>
         <notations>
           <technical>
             <fingering>1</fingering>
@@ -16482,29 +16746,43 @@
       </note>
       <note color="#1D4ED8">
         <pitch>
-          <step>F</step>
-          <alter>1</alter>
+          <step>D</step>
           <octave>3</octave>
         </pitch>
-        <duration>8</duration>
-        <type>quarter</type>
-        <accidental cautionary="yes">sharp</accidental>
+        <duration>24</duration>
+        <type>half</type>
+        <dot />
         <notehead color="#1D4ED8">normal</notehead>
         <notations>
           <technical>
-            <fingering>4</fingering>
+            <fingering>0</fingering>
           </technical>
         </notations>
       </note>
     </measure>
     <measure number="13">
+      <note color="#F0B000">
+        <pitch>
+          <step>G</step>
+          <octave>2</octave>
+        </pitch>
+        <duration>8</duration>
+        <type>quarter</type>
+        <notehead color="#F0B000">normal</notehead>
+        <notations>
+          <technical>
+            <fingering>2</fingering>
+          </technical>
+        </notations>
+      </note>
       <note color="#DC2626">
         <pitch>
           <step>B</step>
           <octave>2</octave>
         </pitch>
-        <duration>32</duration>
-        <type>whole</type>
+        <duration>24</duration>
+        <type>half</type>
+        <dot />
         <notehead color="#DC2626">normal</notehead>
         <notations>
           <technical>
@@ -16604,17 +16882,17 @@
           </technical>
         </notations>
       </note>
-      <note color="#DC2626">
+      <note color="#F0B000">
         <pitch>
-          <step>B</step>
+          <step>G</step>
           <octave>2</octave>
         </pitch>
         <duration>8</duration>
         <type>quarter</type>
-        <notehead color="#DC2626">normal</notehead>
+        <notehead color="#F0B000">normal</notehead>
         <notations>
           <technical>
-            <fingering>1</fingering>
+            <fingering>2</fingering>
           </technical>
         </notations>
       </note>
@@ -21084,58 +21362,12 @@
           <step>D</step>
           <octave>5</octave>
         </pitch>
-        <duration>4</duration>
-        <type>eighth</type>
+        <duration>32</duration>
+        <type>whole</type>
         <notehead color="#DC2626">normal</notehead>
-        <beam number="1">begin</beam>
         <notations>
           <technical>
             <fingering>3</fingering>
-          </technical>
-        </notations>
-      </note>
-      <note color="#F0B000">
-        <pitch>
-          <step>F</step>
-          <alter>1</alter>
-          <octave>5</octave>
-        </pitch>
-        <duration>4</duration>
-        <type>eighth</type>
-        <accidental cautionary="yes">sharp</accidental>
-        <notehead color="#F0B000">normal</notehead>
-        <beam number="1">end</beam>
-        <notations>
-          <technical>
-            <fingering>1</fingering>
-          </technical>
-        </notations>
-      </note>
-      <note color="#F0B000">
-        <pitch>
-          <step>A</step>
-          <octave>5</octave>
-        </pitch>
-        <duration>8</duration>
-        <type>quarter</type>
-        <notehead color="#F0B000">normal</notehead>
-        <notations>
-          <technical>
-            <fingering>3</fingering>
-          </technical>
-        </notations>
-      </note>
-      <note color="#F0B000">
-        <pitch>
-          <step>D</step>
-          <octave>6</octave>
-        </pitch>
-        <duration>16</duration>
-        <type>half</type>
-        <notehead color="#F0B000">normal</notehead>
-        <notations>
-          <technical>
-            <fingering>4</fingering>
           </technical>
         </notations>
       </note>
@@ -23105,58 +23337,12 @@
           <step>D</step>
           <octave>4</octave>
         </pitch>
-        <duration>4</duration>
-        <type>eighth</type>
+        <duration>32</duration>
+        <type>whole</type>
         <notehead color="#1D4ED8">normal</notehead>
-        <beam number="1">begin</beam>
         <notations>
           <technical>
             <fingering>0</fingering>
-          </technical>
-        </notations>
-      </note>
-      <note color="#1D4ED8">
-        <pitch>
-          <step>F</step>
-          <alter>1</alter>
-          <octave>4</octave>
-        </pitch>
-        <duration>4</duration>
-        <type>eighth</type>
-        <accidental cautionary="yes">sharp</accidental>
-        <notehead color="#1D4ED8">normal</notehead>
-        <beam number="1">end</beam>
-        <notations>
-          <technical>
-            <fingering>2</fingering>
-          </technical>
-        </notations>
-      </note>
-      <note color="#DC2626">
-        <pitch>
-          <step>A</step>
-          <octave>4</octave>
-        </pitch>
-        <duration>8</duration>
-        <type>quarter</type>
-        <notehead color="#DC2626">normal</notehead>
-        <notations>
-          <technical>
-            <fingering>0</fingering>
-          </technical>
-        </notations>
-      </note>
-      <note color="#DC2626">
-        <pitch>
-          <step>D</step>
-          <octave>5</octave>
-        </pitch>
-        <duration>16</duration>
-        <type>half</type>
-        <notehead color="#DC2626">normal</notehead>
-        <notations>
-          <technical>
-            <fingering>3</fingering>
           </technical>
         </notations>
       </note>
@@ -25126,58 +25312,12 @@
           <step>D</step>
           <octave>3</octave>
         </pitch>
-        <duration>4</duration>
-        <type>eighth</type>
+        <duration>32</duration>
+        <type>whole</type>
         <notehead color="#1D4ED8">normal</notehead>
-        <beam number="1">begin</beam>
         <notations>
           <technical>
             <fingering>0</fingering>
-          </technical>
-        </notations>
-      </note>
-      <note color="#1D4ED8">
-        <pitch>
-          <step>F</step>
-          <alter>1</alter>
-          <octave>3</octave>
-        </pitch>
-        <duration>4</duration>
-        <type>eighth</type>
-        <accidental cautionary="yes">sharp</accidental>
-        <notehead color="#1D4ED8">normal</notehead>
-        <beam number="1">end</beam>
-        <notations>
-          <technical>
-            <fingering>3</fingering>
-          </technical>
-        </notations>
-      </note>
-      <note color="#DC2626">
-        <pitch>
-          <step>A</step>
-          <octave>3</octave>
-        </pitch>
-        <duration>8</duration>
-        <type>quarter</type>
-        <notehead color="#DC2626">normal</notehead>
-        <notations>
-          <technical>
-            <fingering>0</fingering>
-          </technical>
-        </notations>
-      </note>
-      <note color="#DC2626">
-        <pitch>
-          <step>D</step>
-          <octave>4</octave>
-        </pitch>
-        <duration>16</duration>
-        <type>half</type>
-        <notehead color="#DC2626">normal</notehead>
-        <notations>
-          <technical>
-            <fingering>4</fingering>
           </technical>
         </notations>
       </note>
@@ -27152,58 +27292,12 @@
           <step>D</step>
           <octave>3</octave>
         </pitch>
-        <duration>4</duration>
-        <type>eighth</type>
+        <duration>32</duration>
+        <type>whole</type>
         <notehead color="#1D4ED8">normal</notehead>
-        <beam number="1">begin</beam>
         <notations>
           <technical>
             <fingering>0</fingering>
-          </technical>
-        </notations>
-      </note>
-      <note color="#1D4ED8">
-        <pitch>
-          <step>F</step>
-          <alter>1</alter>
-          <octave>3</octave>
-        </pitch>
-        <duration>4</duration>
-        <type>eighth</type>
-        <accidental cautionary="yes">sharp</accidental>
-        <notehead color="#1D4ED8">normal</notehead>
-        <beam number="1">end</beam>
-        <notations>
-          <technical>
-            <fingering>4</fingering>
-          </technical>
-        </notations>
-      </note>
-      <note color="#15803D">
-        <pitch>
-          <step>A</step>
-          <octave>3</octave>
-        </pitch>
-        <duration>8</duration>
-        <type>quarter</type>
-        <notehead color="#15803D">normal</notehead>
-        <notations>
-          <technical>
-            <fingering>1</fingering>
-          </technical>
-        </notations>
-      </note>
-      <note color="#15803D">
-        <pitch>
-          <step>D</step>
-          <octave>4</octave>
-        </pitch>
-        <duration>16</duration>
-        <type>half</type>
-        <notehead color="#15803D">normal</notehead>
-        <notations>
-          <technical>
-            <fingering>4</fingering>
           </technical>
         </notations>
       </note>
@@ -34234,72 +34328,8 @@
           <step>D</step>
           <octave>4</octave>
         </pitch>
-        <duration>4</duration>
-        <type>eighth</type>
-        <notehead color="#1D4ED8">normal</notehead>
-        <beam number="1">begin</beam>
-        <notations>
-          <technical>
-            <fingering>0</fingering>
-          </technical>
-        </notations>
-      </note>
-      <note color="#1D4ED8">
-        <pitch>
-          <step>F</step>
-          <alter>1</alter>
-          <octave>4</octave>
-        </pitch>
-        <duration>4</duration>
-        <type>eighth</type>
-        <accidental cautionary="yes">sharp</accidental>
-        <notehead color="#1D4ED8">normal</notehead>
-        <beam number="1">end</beam>
-        <notations>
-          <technical>
-            <fingering>2</fingering>
-          </technical>
-        </notations>
-      </note>
-      <note color="#1D4ED8">
-        <pitch>
-          <step>F</step>
-          <alter>1</alter>
-          <octave>4</octave>
-        </pitch>
-        <duration>4</duration>
-        <type>eighth</type>
-        <accidental cautionary="yes">sharp</accidental>
-        <notehead color="#1D4ED8">normal</notehead>
-        <beam number="1">begin</beam>
-        <notations>
-          <technical>
-            <fingering>2</fingering>
-          </technical>
-        </notations>
-      </note>
-      <note color="#15803D">
-        <pitch>
-          <step>A</step>
-          <octave>3</octave>
-        </pitch>
-        <duration>4</duration>
-        <type>eighth</type>
-        <notehead color="#15803D">normal</notehead>
-        <beam number="1">end</beam>
-        <notations>
-          <technical>
-            <fingering>1</fingering>
-          </technical>
-        </notations>
-      </note>
-      <note color="#1D4ED8">
-        <pitch>
-          <step>D</step>
-          <octave>4</octave>
-        </pitch>
-        <duration>16</duration>
-        <type>half</type>
+        <duration>32</duration>
+        <type>whole</type>
         <notehead color="#1D4ED8">normal</notehead>
         <notations>
           <technical>
@@ -36325,72 +36355,8 @@
           <step>D</step>
           <octave>3</octave>
         </pitch>
-        <duration>4</duration>
-        <type>eighth</type>
-        <notehead color="#7C3AED">normal</notehead>
-        <beam number="1">begin</beam>
-        <notations>
-          <technical>
-            <fingering>1</fingering>
-          </technical>
-        </notations>
-      </note>
-      <note color="#7C3AED">
-        <pitch>
-          <step>F</step>
-          <alter>1</alter>
-          <octave>3</octave>
-        </pitch>
-        <duration>4</duration>
-        <type>eighth</type>
-        <accidental cautionary="yes">sharp</accidental>
-        <notehead color="#7C3AED">normal</notehead>
-        <beam number="1">end</beam>
-        <notations>
-          <technical>
-            <fingering>↑3</fingering>
-          </technical>
-        </notations>
-      </note>
-      <note color="#7C3AED">
-        <pitch>
-          <step>F</step>
-          <alter>1</alter>
-          <octave>3</octave>
-        </pitch>
-        <duration>4</duration>
-        <type>eighth</type>
-        <accidental cautionary="yes">sharp</accidental>
-        <notehead color="#7C3AED">normal</notehead>
-        <beam number="1">begin</beam>
-        <notations>
-          <technical>
-            <fingering>↑3</fingering>
-          </technical>
-        </notations>
-      </note>
-      <note color="#15803D">
-        <pitch>
-          <step>A</step>
-          <octave>3</octave>
-        </pitch>
-        <duration>4</duration>
-        <type>eighth</type>
-        <notehead color="#15803D">normal</notehead>
-        <beam number="1">end</beam>
-        <notations>
-          <technical>
-            <fingering>1</fingering>
-          </technical>
-        </notations>
-      </note>
-      <note color="#7C3AED">
-        <pitch>
-          <step>D</step>
-          <octave>3</octave>
-        </pitch>
-        <duration>16</duration>
-        <type>half</type>
+        <duration>32</duration>
+        <type>whole</type>
         <notehead color="#7C3AED">normal</notehead>
         <notations>
           <technical>
@@ -38416,72 +38382,8 @@
           <step>D</step>
           <octave>3</octave>
         </pitch>
-        <duration>4</duration>
-        <type>eighth</type>
-        <notehead color="#1D4ED8">normal</notehead>
-        <beam number="1">begin</beam>
-        <notations>
-          <technical>
-            <fingering>0</fingering>
-          </technical>
-        </notations>
-      </note>
-      <note color="#1D4ED8">
-        <pitch>
-          <step>F</step>
-          <alter>1</alter>
-          <octave>3</octave>
-        </pitch>
-        <duration>4</duration>
-        <type>eighth</type>
-        <accidental cautionary="yes">sharp</accidental>
-        <notehead color="#1D4ED8">normal</notehead>
-        <beam number="1">end</beam>
-        <notations>
-          <technical>
-            <fingering>3</fingering>
-          </technical>
-        </notations>
-      </note>
-      <note color="#7C3AED">
-        <pitch>
-          <step>F</step>
-          <alter>1</alter>
-          <octave>2</octave>
-        </pitch>
-        <duration>4</duration>
-        <type>eighth</type>
-        <accidental cautionary="yes">sharp</accidental>
-        <notehead color="#7C3AED">normal</notehead>
-        <beam number="1">begin</beam>
-        <notations>
-          <technical>
-            <fingering>↑4</fingering>
-          </technical>
-        </notations>
-      </note>
-      <note color="#15803D">
-        <pitch>
-          <step>A</step>
-          <octave>2</octave>
-        </pitch>
-        <duration>4</duration>
-        <type>eighth</type>
-        <notehead color="#15803D">normal</notehead>
-        <beam number="1">end</beam>
-        <notations>
-          <technical>
-            <fingering>1</fingering>
-          </technical>
-        </notations>
-      </note>
-      <note color="#1D4ED8">
-        <pitch>
-          <step>D</step>
-          <octave>3</octave>
-        </pitch>
-        <duration>16</duration>
-        <type>half</type>
+        <duration>32</duration>
+        <type>whole</type>
         <notehead color="#1D4ED8">normal</notehead>
         <notations>
           <technical>
