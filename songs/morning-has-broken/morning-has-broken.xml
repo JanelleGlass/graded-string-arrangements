@@ -50793,29 +50793,12 @@
           <step>D</step>
           <octave>4</octave>
         </pitch>
-        <duration>8</duration>
-        <type>quarter</type>
-        <notehead color="#1D4ED8">normal</notehead>
+        <duration>24</duration>
+        <type>half</type>
+        <dot /><notehead color="#1D4ED8">normal</notehead>
         <notations>
           <technical>
             <fingering>0</fingering>
-          </technical>
-        </notations>
-      </note>
-      <note color="#1D4ED8">
-        <pitch>
-          <step>F</step>
-          <alter>1</alter>
-          <octave>4</octave>
-        </pitch>
-        <duration>16</duration>
-        <type>half</type>
-        <accidental cautionary="yes">sharp</accidental>
-        <notehead color="#1D4ED8">normal</notehead>
-        <notations>
-          <fermata type="upright" />
-          <technical>
-            <fingering>2</fingering>
           </technical>
         </notations>
       </note>

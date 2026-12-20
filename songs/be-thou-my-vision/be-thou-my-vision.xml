@@ -15335,28 +15335,13 @@
           <alter>1</alter>
           <octave>2</octave>
         </pitch>
-        <duration>16</duration>
+        <duration>24</duration>
         <type>half</type>
-        <accidental cautionary="yes">sharp</accidental>
+        <dot /><accidental cautionary="yes">sharp</accidental>
         <notehead color="#7C3AED">normal</notehead>
         <notations>
           <technical>
             <fingering>2</fingering>
-          </technical>
-        </notations>
-      </note>
-      <note color="#1D4ED8">
-        <pitch>
-          <step>D</step>
-          <octave>3</octave>
-        </pitch>
-        <duration>8</duration>
-        <type>quarter</type>
-        <notehead color="#1D4ED8">normal</notehead>
-        <notations>
-          <fermata type="upright" />
-          <technical>
-            <fingering>0</fingering>
           </technical>
         </notations>
       </note>

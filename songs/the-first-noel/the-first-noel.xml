@@ -27660,8 +27660,8 @@
           <alter>1</alter>
           <octave>3</octave>
         </pitch>
-        <duration>8</duration>
-        <type>quarter</type>
+        <duration>16</duration>
+        <type>half</type>
         <accidental cautionary="yes">sharp</accidental>
         <notehead color="#1D4ED8">normal</notehead>
         <notations>
@@ -27670,21 +27670,7 @@
           </technical>
         </notations>
       </note>
-      <note color="#1D4ED8">
-        <pitch>
-          <step>D</step>
-          <octave>3</octave>
-        </pitch>
-        <duration>8</duration>
-        <type>quarter</type>
-        <notehead color="#1D4ED8">normal</notehead>
-        <notations>
-          <technical>
-            <fingering>0</fingering>
-          </technical>
-        </notations>
-      </note>
-    </measure>
+      </measure>
   </part>
   <part id="P24">
     <measure number="1">
@@ -52064,8 +52050,8 @@
           <step>D</step>
           <octave>4</octave>
         </pitch>
-        <duration>8</duration>
-        <type>quarter</type>
+        <duration>16</duration>
+        <type>half</type>
         <notehead color="#1D4ED8">normal</notehead>
         <notations>
           <technical>
@@ -52073,21 +52059,7 @@
           </technical>
         </notations>
       </note>
-      <note color="#15803D">
-        <pitch>
-          <step>A</step>
-          <octave>3</octave>
-        </pitch>
-        <duration>8</duration>
-        <type>quarter</type>
-        <notehead color="#15803D">normal</notehead>
-        <notations>
-          <technical>
-            <fingering>1</fingering>
-          </technical>
-        </notations>
-      </note>
-    </measure>
+      </measure>
   </part>
   <part id="P38">
     <measure number="1">
@@ -54639,8 +54611,8 @@
           <step>D</step>
           <octave>3</octave>
         </pitch>
-        <duration>8</duration>
-        <type>quarter</type>
+        <duration>16</duration>
+        <type>half</type>
         <notehead color="#7C3AED">normal</notehead>
         <notations>
           <technical>
@@ -54648,21 +54620,7 @@
           </technical>
         </notations>
       </note>
-      <note color="#15803D">
-        <pitch>
-          <step>A</step>
-          <octave>3</octave>
-        </pitch>
-        <duration>8</duration>
-        <type>quarter</type>
-        <notehead color="#15803D">normal</notehead>
-        <notations>
-          <technical>
-            <fingering>1</fingering>
-          </technical>
-        </notations>
-      </note>
-    </measure>
+      </measure>
   </part>
   <part id="P39">
     <measure number="1">
@@ -57214,8 +57172,8 @@
           <step>D</step>
           <octave>3</octave>
         </pitch>
-        <duration>8</duration>
-        <type>quarter</type>
+        <duration>16</duration>
+        <type>half</type>
         <notehead color="#1D4ED8">normal</notehead>
         <notations>
           <technical>
@@ -57223,21 +57181,7 @@
           </technical>
         </notations>
       </note>
-      <note color="#15803D">
-        <pitch>
-          <step>A</step>
-          <octave>2</octave>
-        </pitch>
-        <duration>8</duration>
-        <type>quarter</type>
-        <notehead color="#15803D">normal</notehead>
-        <notations>
-          <technical>
-            <fingering>1</fingering>
-          </technical>
-        </notations>
-      </note>
-    </measure>
+      </measure>
   </part>
   <part id="P40">
     <measure number="1">

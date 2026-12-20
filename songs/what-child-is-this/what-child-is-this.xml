@@ -5669,18 +5669,18 @@
       <barline location="right">
         <bar-style>light-heavy</bar-style>
       </barline>
-      <note color="#15803D">
+      <note color="#DC2626">
         <pitch>
-          <step>B</step>
-          <octave>3</octave>
+          <step>A</step>
+          <octave>4</octave>
         </pitch>
         <duration>12</duration>
         <type>quarter</type>
         <dot />
-        <notehead color="#15803D">normal</notehead>
+        <notehead color="#DC2626">normal</notehead>
         <notations>
           <technical>
-            <fingering>2</fingering>
+            <fingering>0</fingering>
           </technical>
         </notations>
       </note>
@@ -13491,7 +13491,7 @@
     <measure number="17">
       <note color="#DC2626">
         <pitch>
-          <step>B</step>
+          <step>A</step>
           <octave>4</octave>
         </pitch>
         <duration>12</duration>
@@ -13500,7 +13500,7 @@
         <notehead color="#DC2626">normal</notehead>
         <notations>
           <technical>
-            <fingering>1</fingering>
+            <fingering>0</fingering>
           </technical>
         </notations>
       </note>
@@ -13949,26 +13949,30 @@
           <octave>4</octave>
         </pitch>
         <duration>12</duration>
+        <tie type="start" />
         <type>quarter</type>
         <dot />
         <notehead color="#DC2626">normal</notehead>
         <notations>
+          <tied type="start" />
           <technical>
             <fingering>1</fingering>
           </technical>
         </notations>
       </note>
-      <note color="#15803D">
+      <note color="#DC2626">
         <pitch>
           <step>B</step>
-          <octave>3</octave>
+          <octave>4</octave>
         </pitch>
         <duration>8</duration>
+        <tie type="stop" />
         <type>quarter</type>
-        <notehead color="#15803D">normal</notehead>
+        <notehead color="#DC2626">normal</notehead>
         <notations>
+          <tied type="stop" />
           <technical>
-            <fingering>2</fingering>
+            <fingering>1</fingering>
           </technical>
         </notations>
       </note>
@@ -14414,18 +14418,20 @@
       <barline location="right">
         <bar-style>light-heavy</bar-style>
       </barline>
-      <note color="#15803D">
+      <note color="#DC2626">
         <pitch>
           <step>B</step>
-          <octave>2</octave>
+          <octave>3</octave>
         </pitch>
         <duration>12</duration>
+        <tie type="start" />
         <type>quarter</type>
         <dot />
-        <notehead color="#15803D">normal</notehead>
+        <notehead color="#DC2626">normal</notehead>
         <notations>
+          <tied type="start" />
           <technical>
-            <fingering>3</fingering>
+            <fingering>1</fingering>
           </technical>
         </notations>
       </note>
@@ -14435,9 +14441,11 @@
           <octave>3</octave>
         </pitch>
         <duration>8</duration>
+        <tie type="stop" />
         <type>quarter</type>
         <notehead color="#DC2626">normal</notehead>
         <notations>
+          <tied type="stop" />
           <technical>
             <fingering>1</fingering>
           </technical>
@@ -24446,29 +24454,13 @@
     <measure number="17">
       <note color="#F0B000">
         <pitch>
-          <step>B</step>
+          <step>A</step>
           <octave>5</octave>
         </pitch>
-        <duration>4</duration>
-        <type>eighth</type>
+        <duration>12</duration>
+        <type>quarter</type>
+        <dot />
         <notehead color="#F0B000">normal</notehead>
-        <beam number="1">begin</beam>
-        <notations>
-          <technical>
-            <fingering>2</fingering>
-          </technical>
-        </notations>
-      </note>
-      <note color="#F0B000">
-        <pitch>
-          <step>C</step>
-          <octave>6</octave>
-        </pitch>
-        <duration>2</duration>
-        <type>16th</type>
-        <notehead color="#F0B000">normal</notehead>
-        <beam number="1">continue</beam>
-        <beam number="2">begin</beam>
         <notations>
           <technical>
             <fingering>3</fingering>
@@ -24477,46 +24469,15 @@
       </note>
       <note color="#F0B000">
         <pitch>
-          <step>D</step>
-          <octave>6</octave>
-        </pitch>
-        <duration>2</duration>
-        <type>16th</type>
-        <notehead color="#F0B000">normal</notehead>
-        <beam number="1">continue</beam>
-        <beam number="2">end</beam>
-        <notations>
-          <technical>
-            <fingering>4</fingering>
-          </technical>
-        </notations>
-      </note>
-      <note color="#F0B000">
-        <pitch>
-          <step>E</step>
-          <octave>6</octave>
-        </pitch>
-        <duration>4</duration>
-        <type>eighth</type>
-        <notehead color="#F0B000">normal</notehead>
-        <beam number="1">end</beam>
-        <notations>
-          <technical>
-            <fingering>4</fingering>
-          </technical>
-        </notations>
-      </note>
-      <note color="#F0B000">
-        <pitch>
-          <step>E</step>
-          <octave>6</octave>
+          <step>G</step>
+          <octave>5</octave>
         </pitch>
         <duration>8</duration>
         <type>quarter</type>
         <notehead color="#F0B000">normal</notehead>
         <notations>
           <technical>
-            <fingering>4</fingering>
+            <fingering>↓2</fingering>
           </technical>
         </notations>
       </note>
@@ -25814,12 +25775,13 @@
           <step>B</step>
           <octave>4</octave>
         </pitch>
-        <duration>6</duration>
-        <type>eighth</type>
+        <duration>12</duration>
+        <tie type="start" />
+        <type>quarter</type>
         <dot />
         <notehead color="#DC2626">normal</notehead>
-        <beam number="1">begin</beam>
         <notations>
+          <tied type="start" />
           <technical>
             <fingering>1</fingering>
           </technical>
@@ -25830,43 +25792,14 @@
           <step>B</step>
           <octave>4</octave>
         </pitch>
-        <duration>2</duration>
-        <type>16th</type>
-        <notehead color="#DC2626">normal</notehead>
-        <beam number="1">continue</beam>
-        <beam number="2">backward hook</beam>
-        <notations>
-          <technical>
-            <fingering>1</fingering>
-          </technical>
-        </notations>
-      </note>
-      <note color="#1D4ED8">
-        <pitch>
-          <step>E</step>
-          <octave>4</octave>
-        </pitch>
-        <duration>4</duration>
-        <type>eighth</type>
-        <notehead color="#1D4ED8">normal</notehead>
-        <beam number="1">end</beam>
-        <notations>
-          <technical>
-            <fingering>1</fingering>
-          </technical>
-        </notations>
-      </note>
-      <note color="#15803D">
-        <pitch>
-          <step>B</step>
-          <octave>3</octave>
-        </pitch>
         <duration>8</duration>
+        <tie type="stop" />
         <type>quarter</type>
-        <notehead color="#15803D">normal</notehead>
+        <notehead color="#DC2626">normal</notehead>
         <notations>
+          <tied type="stop" />
           <technical>
-            <fingering>2</fingering>
+            <fingering>1</fingering>
           </technical>
         </notations>
       </note>
@@ -27013,43 +26946,13 @@
           <step>B</step>
           <octave>3</octave>
         </pitch>
-        <duration>6</duration>
-        <type>eighth</type>
+        <duration>12</duration>
+        <tie type="start" />
+        <type>quarter</type>
         <dot />
         <notehead color="#DC2626">normal</notehead>
-        <beam number="1">begin</beam>
         <notations>
-          <technical>
-            <fingering>1</fingering>
-          </technical>
-        </notations>
-      </note>
-      <note color="#DC2626">
-        <pitch>
-          <step>A</step>
-          <octave>3</octave>
-        </pitch>
-        <duration>2</duration>
-        <type>16th</type>
-        <notehead color="#DC2626">normal</notehead>
-        <beam number="1">continue</beam>
-        <beam number="2">backward hook</beam>
-        <notations>
-          <technical>
-            <fingering>0</fingering>
-          </technical>
-        </notations>
-      </note>
-      <note color="#DC2626">
-        <pitch>
-          <step>B</step>
-          <octave>3</octave>
-        </pitch>
-        <duration>4</duration>
-        <type>eighth</type>
-        <notehead color="#DC2626">normal</notehead>
-        <beam number="1">end</beam>
-        <notations>
+          <tied type="start" />
           <technical>
             <fingering>1</fingering>
           </technical>
@@ -27061,9 +26964,11 @@
           <octave>3</octave>
         </pitch>
         <duration>8</duration>
+        <tie type="stop" />
         <type>quarter</type>
         <notehead color="#DC2626">normal</notehead>
         <notations>
+          <tied type="stop" />
           <technical>
             <fingering>1</fingering>
           </technical>
@@ -28269,45 +28174,13 @@
           <step>E</step>
           <octave>3</octave>
         </pitch>
-        <duration>6</duration>
-        <type>eighth</type>
+        <duration>12</duration>
+        <tie type="start" />
+        <type>quarter</type>
         <dot />
         <notehead color="#1D4ED8">normal</notehead>
-        <beam number="1">begin</beam>
         <notations>
-          <technical>
-            <fingering>1</fingering>
-          </technical>
-        </notations>
-      </note>
-      <note color="#1D4ED8">
-        <pitch>
-          <step>F</step>
-          <alter>1</alter>
-          <octave>3</octave>
-        </pitch>
-        <duration>2</duration>
-        <type>16th</type>
-        <accidental cautionary="yes">sharp</accidental>
-        <notehead color="#1D4ED8">normal</notehead>
-        <beam number="1">continue</beam>
-        <beam number="2">backward hook</beam>
-        <notations>
-          <technical>
-            <fingering>4</fingering>
-          </technical>
-        </notations>
-      </note>
-      <note color="#1D4ED8">
-        <pitch>
-          <step>E</step>
-          <octave>3</octave>
-        </pitch>
-        <duration>4</duration>
-        <type>eighth</type>
-        <notehead color="#1D4ED8">normal</notehead>
-        <beam number="1">end</beam>
-        <notations>
+          <tied type="start" />
           <technical>
             <fingering>1</fingering>
           </technical>
@@ -28319,9 +28192,11 @@
           <octave>3</octave>
         </pitch>
         <duration>8</duration>
+        <tie type="stop" />
         <type>quarter</type>
         <notehead color="#1D4ED8">normal</notehead>
         <notations>
+          <tied type="stop" />
           <technical>
             <fingering>1</fingering>
           </technical>
@@ -29699,43 +29574,15 @@
           <step>E</step>
           <octave>4</octave>
         </pitch>
-        <duration>4</duration>
-        <type>eighth</type>
+        <duration>12</duration>
+        <tie type="start" />
+        <type>quarter</type>
+        <dot />
         <notehead color="#1D4ED8">normal</notehead>
-        <beam number="1">begin</beam>
         <notations>
+          <tied type="start" />
           <technical>
             <fingering>1</fingering>
-          </technical>
-        </notations>
-      </note>
-      <note color="#15803D">
-        <pitch>
-          <step>B</step>
-          <octave>3</octave>
-        </pitch>
-        <duration>4</duration>
-        <type>eighth</type>
-        <notehead color="#15803D">normal</notehead>
-        <beam number="1">continue</beam>
-        <notations>
-          <technical>
-            <fingering>2</fingering>
-          </technical>
-        </notations>
-      </note>
-      <note color="#15803D">
-        <pitch>
-          <step>B</step>
-          <octave>3</octave>
-        </pitch>
-        <duration>4</duration>
-        <type>eighth</type>
-        <notehead color="#15803D">normal</notehead>
-        <beam number="1">end</beam>
-        <notations>
-          <technical>
-            <fingering>2</fingering>
           </technical>
         </notations>
       </note>
@@ -29745,9 +29592,11 @@
           <octave>4</octave>
         </pitch>
         <duration>8</duration>
+        <tie type="stop" />
         <type>quarter</type>
         <notehead color="#1D4ED8">normal</notehead>
         <notations>
+          <tied type="stop" />
           <technical>
             <fingering>1</fingering>
           </technical>
@@ -31122,41 +30971,13 @@
           <step>E</step>
           <octave>3</octave>
         </pitch>
-        <duration>4</duration>
-        <type>eighth</type>
+        <duration>12</duration>
+        <tie type="start" />
+        <type>quarter</type>
+        <dot />
         <notehead color="#7C3AED">normal</notehead>
-        <beam number="1">begin</beam>
         <notations>
-          <technical>
-            <fingering>2</fingering>
-          </technical>
-        </notations>
-      </note>
-      <note color="#15803D">
-        <pitch>
-          <step>B</step>
-          <octave>3</octave>
-        </pitch>
-        <duration>4</duration>
-        <type>eighth</type>
-        <notehead color="#15803D">normal</notehead>
-        <beam number="1">continue</beam>
-        <notations>
-          <technical>
-            <fingering>2</fingering>
-          </technical>
-        </notations>
-      </note>
-      <note color="#15803D">
-        <pitch>
-          <step>B</step>
-          <octave>3</octave>
-        </pitch>
-        <duration>4</duration>
-        <type>eighth</type>
-        <notehead color="#15803D">normal</notehead>
-        <beam number="1">end</beam>
-        <notations>
+          <tied type="start" />
           <technical>
             <fingering>2</fingering>
           </technical>
@@ -31168,9 +30989,11 @@
           <octave>3</octave>
         </pitch>
         <duration>8</duration>
+        <tie type="stop" />
         <type>quarter</type>
         <notehead color="#7C3AED">normal</notehead>
         <notations>
+          <tied type="stop" />
           <technical>
             <fingering>2</fingering>
           </technical>
@@ -32545,57 +32368,31 @@
           <step>E</step>
           <octave>2</octave>
         </pitch>
-        <duration>4</duration>
-        <type>eighth</type>
+        <duration>12</duration>
+        <tie type="start" />
+        <type>quarter</type>
+        <dot />
         <notehead color="#7C3AED">normal</notehead>
-        <beam number="1">begin</beam>
         <notations>
+          <tied type="start" />
           <technical>
             <fingering>3</fingering>
           </technical>
         </notations>
       </note>
-      <note color="#15803D">
-        <pitch>
-          <step>B</step>
-          <octave>2</octave>
-        </pitch>
-        <duration>4</duration>
-        <type>eighth</type>
-        <notehead color="#15803D">normal</notehead>
-        <beam number="1">continue</beam>
-        <notations>
-          <technical>
-            <fingering>3</fingering>
-          </technical>
-        </notations>
-      </note>
-      <note color="#15803D">
-        <pitch>
-          <step>B</step>
-          <octave>2</octave>
-        </pitch>
-        <duration>4</duration>
-        <type>eighth</type>
-        <notehead color="#15803D">normal</notehead>
-        <beam number="1">end</beam>
-        <notations>
-          <technical>
-            <fingering>3</fingering>
-          </technical>
-        </notations>
-      </note>
-      <note color="#1D4ED8">
+      <note color="#7C3AED">
         <pitch>
           <step>E</step>
-          <octave>3</octave>
+          <octave>2</octave>
         </pitch>
         <duration>8</duration>
+        <tie type="stop" />
         <type>quarter</type>
-        <notehead color="#1D4ED8">normal</notehead>
+        <notehead color="#7C3AED">normal</notehead>
         <notations>
+          <tied type="stop" />
           <technical>
-            <fingering>1</fingering>
+            <fingering>3</fingering>
           </technical>
         </notations>
       </note>
@@ -33456,26 +33253,15 @@
           <step>E</step>
           <octave>2</octave>
         </pitch>
-        <duration>8</duration>
+        <duration>12</duration>
+        <tie type="start" />
         <type>quarter</type>
+        <dot />
         <notehead color="#F0B000">normal</notehead>
         <notations>
+          <tied type="start" />
           <technical>
             <fingering>0</fingering>
-          </technical>
-        </notations>
-      </note>
-      <note color="#DC2626">
-        <pitch>
-          <step>B</step>
-          <octave>2</octave>
-        </pitch>
-        <duration>4</duration>
-        <type>eighth</type>
-        <notehead color="#DC2626">normal</notehead>
-        <notations>
-          <technical>
-            <fingering>1</fingering>
           </technical>
         </notations>
       </note>
@@ -33485,9 +33271,11 @@
           <octave>2</octave>
         </pitch>
         <duration>8</duration>
+        <tie type="stop" />
         <type>quarter</type>
         <notehead color="#F0B000">normal</notehead>
         <notations>
+          <tied type="stop" />
           <technical>
             <fingering>0</fingering>
           </technical>
