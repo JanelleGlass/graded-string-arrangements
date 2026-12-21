@@ -145,10 +145,18 @@ class Quiet(SimpleHTTPRequestHandler):
             return
         super().do_GET()
 
+    def end_headers(self):
+        if self.server.revalidate:
+            self.send_header('Cache-Control', 'public, max-age=0, must-revalidate')
+        super().end_headers()
+
 
 class Server(ThreadingHTTPServer):
     asked = None  # paths asked for, in order
     sw = None     # bytes served as /sw.js in place of the built one (to act out a new version)
+    # Send Vercel's Cache-Control (2026-12-20): without it the browser keeps its own copies and, offline, answers from
+    # them where the offline copy has nothing, so a file sw.js doesn't keep (app.js, until then) still loaded in the test.
+    revalidate = False
 
     def handle_error(self, request, client_address):
         if not isinstance(sys.exc_info()[1], ConnectionError):  # a test window closed mid-download
@@ -1873,6 +1881,7 @@ async def app_checks(browser):
     other but the last is opened and closed at once, and the last is never opened."""
     print('App: install, offline, updates')
     base, httpd = serve(keep=True)
+    httpd.revalidate = True
     sw = (ROOT / 'sw.js').read_text(encoding='utf-8')
     files = json.loads(re.search(r'const FILES = (\{.*\});', sw).group(1))
     songs = json.loads(re.search(r'const SONGS = (\{.*\});', sw).group(1))

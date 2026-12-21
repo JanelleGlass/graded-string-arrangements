@@ -588,7 +588,12 @@ def main():
         shared['piano'] = fingerprint(ROOT / PIANO_SOUNDFONT)
     app_rev = fingerprint(ROOT / 'app/app.js')
     together_rev = fingerprint(ROOT / 'app/together.js')
-    offline = {f: fingerprint(ROOT / f) for f in APP_FILES}
+    # Kept under the addresses the pages ask for: app.js and together.js with their fingerprint (app_script), the
+    # manifest and icons by name. (Until 2026-12-20 the two scripts were kept by name only, so offline no page found
+    # them: no iPhone sound with the ringer off, no screen kept awake, and no greyed-out songs on the home page.)
+    offline = {f: fingerprint(ROOT / f) for f in APP_FILES if f not in ('app/app.js', 'app/together.js')}
+    offline[f'app/app.js?v={app_rev}'] = app_rev
+    offline[f'app/together.js?v={together_rev}'] = together_rev
     offline[f"{FONT}?v={shared['font']}"] = shared['font']
     offline[f"{SOUNDFONT}?v={shared['soundfont']}"] = shared['soundfont']
     offline[ALPHATAB] = '1.8.4'

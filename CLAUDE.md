@@ -562,8 +562,13 @@ student has opened.
   every other song but the last is opened and closed at once, a first visit goes straight to the last song in a
   browser of its own, a stand-in for a copy from before 2026-12-20 (`OLD_SW`) is taken over, then an update, then
   offline: every song opened plays, the last song is greyed out on the home page and its page says it isn't here.
+  The app checks' server sends Vercel's `Cache-Control: public, max-age=0, must-revalidate`. Without it the browser
+  keeps its own copies of files and, offline, answers from them where the offline copy has nothing, so a file the copy
+  doesn't keep still loads in the test (that hid the bug below until the first push).
 - Score, font and sound addresses carry their fingerprint (`?v=...`), so a page never mixes an old
-  score with a new page.
+  score with a new page. So do `app/app.js` and `app/together.js`, and the offline copy keeps every file under the
+  exact address the pages ask for. (Until 2026-12-20 it kept the two scripts by their bare names, so offline no page
+  found them: no greyed songs on the home page, no sound with the iPhone ringer off, no screen kept awake.)
 - iPhone: `navigator.audioSession.type = 'playback'` lets the music play with the ringer switch off
   (iOS 17 and later). Older iPhones stay silent on mute; there's nothing more to do there without a
   native app.
