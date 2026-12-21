@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Graded Strings">
 <!-- app:start (filled in by tools/build_site.py: offline copy, iPhone sound; edits here are overwritten) -->
-<script src="app/app.js?v=7ec61290e6"></script>
+<script src="app/app.js?v=b331a2afdb"></script>
 <script src="app/together.js?v=bdf6e2344f"></script>
 <!-- app:end -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -58,6 +58,12 @@ h2 { margin: 0 0 14px; font-family: var(--font-display); font-weight: 600; font-
 .song h3 { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 1.75rem; line-height: 1.1; }
 .song p { margin: 0; color: var(--muted); font-size: 0.93rem; }
 .song .go { margin-top: 10px; justify-self: start; display: inline-flex; align-items: center; gap: 8px; background: var(--accent); color: var(--accent-ink); border-radius: 999px; padding: 8px 16px; font-weight: 700; font-size: 0.92rem; }
+/* Offline, a song that isn't on this device (app/app.js): greyed out in its place; a tap says why. */
+.song[aria-disabled="true"] { opacity: 0.55; filter: grayscale(1); box-shadow: none; cursor: default; }
+.song[aria-disabled="true"]:hover { transform: none; border-color: var(--line); }
+.song[aria-disabled="true"] .go { background: var(--line); color: var(--ink); }
+.toast { position: fixed; left: 50%; bottom: 24px; z-index: 20; width: max-content; max-width: calc(100vw - 32px); padding: 9px 18px; border-radius: 999px; background: #17201C; color: #FFFFFF; font-size: 0.93rem; font-weight: 600; text-align: center; box-shadow: 0 6px 18px -8px rgba(0, 0, 0, 0.5); opacity: 0; pointer-events: none; transform: translate(-50%, 8px); transition: opacity 0.2s, transform 0.2s; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
 .how { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; counter-reset: step; }
 .how li { counter-increment: step; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
 .how li::before { content: counter(step); display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-weight: 800; margin-bottom: 8px; }
@@ -280,7 +286,7 @@ footer p { margin: 0 0 6px; }
       <li><b>Print</b><span>Or save a PDF.</span></li>
     </ol>
     <p class="tip"><b>In class?</b> Tap Follow when your teacher conducts.</p>
-    <p class="tip"><b>Offline:</b> add this site to your home screen.
+    <p class="tip"><b>Offline:</b> add this site to your home screen. Songs you open stay on it.
       <button type="button" id="install" hidden>Install the app</button></p>
   </section>
 

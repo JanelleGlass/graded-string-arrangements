@@ -89,10 +89,13 @@ What it checks
      and the sound itself.)
   3. The Claude preview version (reader/reader.html) with a fake two-person room:
      the teacher conducts, a student follows, and the student's music keeps up with the teacher's.
-  4. The app layer: the browser can install the site (and the Drone on its own), every file is saved after one visit,
-     every song (and the sight-reading page, New exercise too, and the Drone) opens and plays with the server stopped and
-     the network off, and an update reaches the saved
-     copy without downloading the unchanged files (the string sounds) again.
+  4. The app layer: the browser can install the site (and the Drone on its own); one visit saves everything but the
+     songs, and no song; opening a song saves it (its page, score and piano sound, each downloaded once), even one closed
+     at once, and a first visit straight to a song saves that song; an update fetches only the changed files of the songs
+     the device has, nothing of a song never opened, and a copy from before 2026-12-20 (every song saved) keeps them all
+     and fetches nothing again; with the server stopped and the network off, every song opened (and the sight-reading
+     page, New exercise too, and the Drone) opens and plays, the home page greys out the song never opened ("Needs the
+     internet", and a tap says why), and that song's page says it isn't on this device, with "← All songs".
 
 Offline options (only needed where the internet is filtered):
   ALPHATAB_JS=/path/to/alphaTab.min.js   serve alphaTab from a local copy instead of jsdelivr
@@ -1803,7 +1806,7 @@ async def preview_checks(browser, base):
     await ctx.close()
 
 
-# Which of the files listed in sw.js are not saved yet (run in a page of the site).
+# Which of the files every device keeps (FILES in sw.js) are not saved yet (run in a page of the site).
 MISSING_JS = r'''async () => {
   const text = await (await fetch('sw.js', { cache: 'no-store' })).text();
   const files = JSON.parse(text.match(/const FILES = (\{.*\});/)[1]);
@@ -1814,6 +1817,40 @@ MISSING_JS = r'''async () => {
     return !keys.has(url + (url.includes('?') ? '&' : '?') + '__rev=' + rev);
   }).map(([u]) => u);
 }'''
+
+# The songs' files (SONGS in sw.js) saved on this device, any version (run in a page of the site).
+SONG_FILES_JS = r'''async () => {
+  const text = await (await fetch('sw.js', { cache: 'no-store' })).text();
+  const songs = JSON.parse(text.match(/const SONGS = (\{.*\});/)[1]);
+  const root = new URL('sw.js', location).href.replace(/sw\.js$/, '');
+  const files = new Set(Object.values(songs).flatMap((s) => Object.keys(s.files).map((u) => new URL(u, root).href)));
+  return (await (await caches.open('gsa-files')).keys()).map((r) => r.url.replace(/[?&]__rev=[^&]*$/, '')).filter((u) => files.has(u));
+}'''
+
+# The songs that open without the internet, as sw.js tells the home page (run in a page the offline copy controls).
+READY_JS = '''async () => new Promise((done) => {
+  const ch = new MessageChannel();
+  ch.port1.onmessage = (e) => done(e.data.songs);
+  navigator.serviceWorker.controller.postMessage({ type: 'ready-songs' }, [ch.port2]);
+})'''
+
+# A stand-in for an offline copy installed before 2026-12-20, which saved every file of the site, every song too: sw.js
+# as it was then, in short (the same storage and addresses).
+OLD_SW = '''const FILES = %s;
+const root = new URL('./', self.location).href;
+self.addEventListener('install', (event) => event.waitUntil((async () => {
+  const cache = await caches.open('gsa-files');
+  for (const [u, rev] of Object.entries(FILES)) {
+    const url = new URL(u, root).href;
+    const res = await fetch(url, { mode: 'cors', credentials: 'same-origin' });
+    if (!res.ok) throw new Error(url + ': ' + res.status);
+    await cache.put(url + (url.includes('?') ? '&' : '?') + '__rev=' + rev, res);
+  }
+  await self.skipWaiting();
+})()));
+self.addEventListener('activate', (event) => event.waitUntil(self.clients.claim()));
+self.addEventListener('fetch', () => {});
+'''
 
 # Ask the browser to look for a new sw.js, and wait until it has taken over (or say why not).
 UPDATE_JS = '''async () => {
@@ -1831,9 +1868,15 @@ LETTERING_JS = '''() => document.fonts.check('600 16px Figtree') && document.fon
 
 
 async def app_checks(browser):
-    """The installable, offline site: what a student gets from "Add to Home Screen"."""
+    """The installable, offline site: what a student gets from "Add to Home Screen". After one visit everything but the
+    songs is kept, and each song once it is opened (Janelle, 2026-12-20). The first song is opened and played, every
+    other but the last is opened and closed at once, and the last is never opened."""
     print('App: install, offline, updates')
     base, httpd = serve(keep=True)
+    sw = (ROOT / 'sw.js').read_text(encoding='utf-8')
+    files = json.loads(re.search(r'const FILES = (\{.*\});', sw).group(1))
+    songs = json.loads(re.search(r'const SONGS = (\{.*\});', sw).group(1))
+    first, last = SONGS[0]['slug'], SONGS[-1]['slug']
     ctx = await browser.new_context(device_scale_factor=1)
     await setup(ctx)
     errors = []
@@ -1851,7 +1894,9 @@ async def app_checks(browser):
     check(not blockers, 'the browser offers to install it' + (f': {blockers}' if blockers else ''))
     if saved:
         missing = await pg.evaluate(MISSING_JS)
-        check(not missing, 'every file in sw.js is saved' + (f' (missing {missing})' if missing else ''))
+        check(not missing, 'one visit saves everything but the songs' + (f' (missing {missing})' if missing else ''))
+        early = await pg.evaluate(SONG_FILES_JS)
+        check(not early, 'one visit saves no song' + (f' (saved {early})' if early else ''))
         dp = await ctx.new_page()
         await dp.goto(base + '/drone/')
         await dp.wait_for_function('() => window.drone', timeout=30000)
@@ -1859,19 +1904,89 @@ async def app_checks(browser):
         check(not blockers, 'the browser offers to install the Drone as an app of its own' + (f': {blockers}' if blockers else ''))
         await dp.close()
 
-        # A new version where one song page changed: only that page is fetched again, the string sounds stay.
-        sw = (ROOT / 'sw.js').read_text(encoding='utf-8')
-        files = json.loads(re.search(r'const FILES = (\{.*\});', sw).group(1))
-        first = f"songs/{SONGS[0]['slug']}/"
-        files[first] = 'new-build'
-        httpd.sw = re.sub(r'const FILES = \{.*\};', lambda m: 'const FILES = ' + json.dumps(files) + ';', sw).encode('utf-8')
+        # Opening a song saves it: its page, score and piano sound, each downloaded once (the reader's own request for
+        # the score waits for the download that opening the song started).
+        httpd.asked.clear()
+        sp = await open_reader(ctx, f'{base}/songs/{first}/', errors, first)
+        await sp.close()
+        times = {'/' + u: httpd.asked.count('/' + u) for u in songs[first]['files']}
+        check(all(n == 1 for n in times.values()), f'opening {first} saves it, each of its files downloaded once ({times})')
+        ready = await pg.evaluate(READY_JS)
+        check(ready == [first], f'{first} is saved, and no other song ({ready})')
+
+        # Every other song but the last, each page closed as soon as it starts to come: saved all the same.
+        rest = [s['slug'] for s in SONGS[1:-1] + UNLISTED]
+        for slug in rest:
+            q = await ctx.new_page()
+            await q.goto(f'{base}/songs/{slug}/', wait_until='commit')
+            await q.close()
+        opened = sorted([first] + rest)
+        for _ in range(240):
+            ready = sorted(await pg.evaluate(READY_JS))
+            if ready == opened:
+                break
+            await pg.wait_for_timeout(500)
+        check(ready == opened, f'a song closed as soon as it opens is saved too ({len(ready)} of {len(opened)}; '
+                               f'missing {sorted(set(opened) - set(ready))}, never opened but saved {sorted(set(ready) - set(opened))})')
+
+        # A first visit straight to a song (a link from the teacher) saves that song too: the page came before the
+        # offline copy, so the page tells it once it runs.
+        fctx = await browser.new_context(device_scale_factor=1)
+        await setup(fctx)
+        fp = await open_reader(fctx, f'{base}/songs/{last}/', errors, last)
+        try:
+            await fp.wait_for_function('() => !!navigator.serviceWorker.controller', timeout=120000)
+            for _ in range(120):
+                got = await fp.evaluate(READY_JS)
+                if got:
+                    break
+                await fp.wait_for_timeout(500)
+        except Exception as e:
+            got = e.__class__.__name__
+        check(got == [last], f'a first visit straight to a song saves that song, and no other ({got})')
+        await fctx.close()
+
+        # An offline copy installed before 2026-12-20 saved every song. Taken over by this one, it keeps them all and
+        # fetches nothing again.
+        octx = await browser.new_context(device_scale_factor=1)
+        await setup(octx)
+        everything = {**files, **{u: rev for s in songs.values() for u, rev in s['files'].items()}}
+        httpd.sw = (OLD_SW % json.dumps(everything)).encode('utf-8')
+        op = await octx.new_page()
+        op.on('pageerror', lambda e: errors.append(str(e)))
+        await op.goto(base + '/')
+        try:
+            await op.wait_for_function('() => !!navigator.serviceWorker.controller', timeout=120000)
+            httpd.sw = sw.encode('utf-8')
+            httpd.asked.clear()
+            result = await op.evaluate(UPDATE_JS)
+            again = [a for a in httpd.asked if a.split('?')[0] != '/sw.js']
+            kept = sorted(await op.evaluate(READY_JS))
+        except Exception as e:
+            result, again, kept = e.__class__.__name__, [], []
+        check(result == 'ok' and not again and kept == sorted(songs),
+              f'a copy from before 2026-12-20 keeps every song and fetches nothing again ({result}; fetched {again}; '
+              f'{len(kept)} of {len(songs)} songs kept)')
+        await octx.close()
+
+        # A new version where a saved song's page changed, the page and score of the song never opened changed, and a
+        # song was added: only the saved song's page is fetched again, nothing of the other two, and the string sounds
+        # stay.
+        newer = json.loads(json.dumps(songs))
+        newer[first]['files'][f'songs/{first}/'] = 'new-build'
+        newer[last]['files'] = {u: 'new-build' for u in newer[last]['files']}
+        newer['not-on-the-server'] = {'title': 'Not on the server', 'page': 'songs/not-on-the-server/',
+                                      'files': {'songs/not-on-the-server/': 'new', 'songs/not-on-the-server/not-on-the-server.xml?v=new': 'new'}}
+        httpd.sw = re.sub(r'const SONGS = \{.*\};', lambda m: 'const SONGS = ' + json.dumps(newer) + ';', sw).encode('utf-8')
         httpd.asked.clear()
         result = await pg.evaluate(UPDATE_JS)
         check(result == 'ok', f'a new version takes over the saved copy ({result})')
         again = [a for a in httpd.asked if a.split('?')[0] != '/sw.js']
-        check(again == [f'/{first}'], f'only the changed file is fetched again (fetched {again})')
+        check(again == [f'/songs/{first}/'], f'only the changed file of a song on the device is fetched again (fetched {again})')
         missing = await pg.evaluate(MISSING_JS)
-        check(not missing, 'the new version has every file saved' + (f' (missing {missing})' if missing else ''))
+        check(not missing, 'the new version has everything but the songs saved' + (f' (missing {missing})' if missing else ''))
+        ready = sorted(await pg.evaluate(READY_JS))
+        check(ready == opened, f'the new version keeps every song opened, and only those ({len(ready)} of {len(opened)})')
 
     # Network off, server gone.
     httpd.shutdown()
@@ -1885,7 +2000,25 @@ async def app_checks(browser):
     except Exception as e:
         cards = e.__class__.__name__
     check(cards == len(SONGS), f'offline: home page shows {len(SONGS)} cards (got {cards})')
-    for song in SONGS:
+    # The song never opened is greyed out in its place, its button says so, and a tap says why instead of opening it.
+    try:
+        await home.wait_for_function("() => document.querySelector('a.song[aria-disabled=\"true\"]')", timeout=10000)
+    except Exception:
+        pass
+    grey = await home.evaluate("""() => [...document.querySelectorAll('a.song[aria-disabled="true"]')]
+      .map(a => [a.getAttribute('href'), a.querySelector('.go').textContent])""")
+    check(grey == [[f'songs/{last}/', 'Needs the internet']],
+          f'offline: only the song never opened is greyed out, its button saying "Needs the internet" ({grey})')
+    try:
+        await home.click(f'a.song[href="songs/{last}/"]', force=True)  # Playwright won't tap a greyed-out card; a finger can
+        await home.wait_for_function("() => document.querySelector('.toast.show')", timeout=5000)
+        told = await home.evaluate("() => document.querySelector('.toast.show').textContent")
+    except Exception as e:
+        told = e.__class__.__name__
+    check(told.startswith('Not on this device yet') and home.url == base + '/',
+          f'offline: a tap on it says why ("{told}") and stays on the home page ({home.url})')
+    await home.close()
+    for song in SONGS[:-1]:  # every song opened above (the last never was)
         slug = song['slug']
         try:
             sp = await open_reader(ctx, f'{base}/songs/{slug}/', errors, slug, 844, 390)
@@ -1902,6 +2035,20 @@ async def app_checks(browser):
         if not os.environ.get('NO_WEBFONTS'):
             check(await sp.evaluate(LETTERING_JS), f'offline: {slug} has its lettering')
         await sp.close()
+    # The song never opened, opened anyway (a link, a bookmark): its page says it isn't here, with the way back.
+    nh = await ctx.new_page()
+    nh.on('pageerror', lambda e: errors.append(str(e)))
+    try:
+        await nh.goto(f'{base}/songs/{last}/')
+        said = await nh.evaluate("() => (document.getElementById('notHere') || {}).innerText || ''")
+        check(SONGS[-1]['title'] in said and 'Not on this device yet' in said and 'All songs' in said,
+              f'offline: the song never opened says it is not on this device yet, with "← All songs" ({said!r})')
+        await nh.click('text=All songs')
+        await nh.wait_for_function("() => document.querySelectorAll('section a.song').length > 0", timeout=10000)
+        check(nh.url == base + '/', f'offline: its "← All songs" goes back to the home page ({nh.url})')
+    except Exception as e:
+        check(False, f'offline: the song never opened says it is not on this device yet ({e.__class__.__name__})')
+    await nh.close()
     try:
         sp = await open_reader(ctx, f'{base}/sight-reading/?page=v1-03&n=12', errors, 'sight-reading', 844, 390)
         drawn = await sp.evaluate("() => document.querySelectorAll('#sheet .at-surface > *').length")

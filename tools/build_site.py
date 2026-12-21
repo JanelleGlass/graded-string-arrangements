@@ -12,8 +12,9 @@ Writes
   index.html                   only the tabs and song sections (a heading and its cards) between
                                <!-- songs:start --> and <!-- songs:end -->, and the app script between
                                <!-- app:start --> and <!-- app:end -->
-  sw.js                        the offline copy (from tools/sw_template.js): every page and file the site
-                               needs, each with a fingerprint, so a change reaches copies already on phones
+  sw.js                        the offline copy (from tools/sw_template.js): the files every device keeps after
+                               one visit, and each song's files (saved on a device once the song is opened there),
+                               each with a fingerprint, so a change reaches copies already on phones
   sight-reading/index.html     the sight-reading page (unlisted): the reader with music made by
                                sight-reading/generator.js for the book pages in sight-reading/pages.json
   drone/index.html             the Drone page (unlisted), from tools/drone_template.html: drone/drone.js makes the
@@ -124,6 +125,17 @@ def fingerprint(data):
     elif isinstance(data, str):
         data = data.encode('utf-8')
     return hashlib.sha256(data).hexdigest()[:10]
+
+
+def offline_song(s, page, score_rev, piano_rev=None):
+    """A song's entry in the offline copy (SONGS in sw.js): its page and score, and the piano sound for a song with a
+    Piano part. A device saves them when the song is opened there (Janelle, 2026-12-20: once the whole site passed about
+    50 MB, keep only the songs a student has opened)."""
+    slug = s['slug']
+    files = {f'songs/{slug}/': fingerprint(page), f'songs/{slug}/{slug}.xml?v={score_rev}': score_rev}
+    if piano_rev:
+        files[f'{PIANO_SOUNDFONT}?v={piano_rev}'] = piano_rev
+    return {'title': s['title'], 'page': f'songs/{slug}/', 'files': files}
 
 
 def app_script(up, app_rev, together_rev=None):
@@ -580,6 +592,7 @@ def main():
     offline[f"{FONT}?v={shared['font']}"] = shared['font']
     offline[f"{SOUNDFONT}?v={shared['soundfont']}"] = shared['soundfont']
     offline[ALPHATAB] = '1.8.4'
+    song_files = {}  # each song's files in the offline copy, saved on a device once the song is opened there
     seen, facts = set(), {}
     for s in songs:
         slug = s.get('slug', '')
@@ -600,15 +613,13 @@ def main():
             if k in s and str(s[k]) != str(got[k]):
                 fail(f'{slug}: songs.json says {k} = {s[k]!r} but the score says {got[k]!r}')
         facts[slug] = {**got, **{k: s[k] for k in ('key', 'time', 'bars') if k in s}}
-        if got['layout'].endswith(PIANO):  # the piano sound goes in the offline copy once a song needs it
-            if 'piano' not in shared:
-                fail(f'{slug} has a Piano part but {PIANO_SOUNDFONT} is missing (make it with tools/sf2_subset.py)')
-            offline[f"{PIANO_SOUNDFONT}?v={shared['piano']}"] = shared['piano']
+        piano = got['layout'].endswith(PIANO)  # the piano sound goes in the offline copy with each song that needs it
+        if piano and 'piano' not in shared:
+            fail(f'{slug} has a Piano part but {PIANO_SOUNDFONT} is missing (make it with tools/sf2_subset.py)')
         score_rev = fingerprint(score)
         page = song_page(reader, s, facts[slug], app_script('../../', app_rev, together_rev), {**shared, 'score': score_rev})
         (ROOT / 'songs' / slug / 'index.html').write_text(page, encoding='utf-8', newline='\n')
-        offline[f'songs/{slug}/'] = fingerprint(page)
-        offline[f'songs/{slug}/{slug}.xml?v={score_rev}'] = score_rev
+        song_files[slug] = offline_song(s, page, score_rev, shared['piano'] if piano else None)
         print(f"  {slug}: {facts[slug]['key']}, {facts[slug]['time']}, {facts[slug]['bars']} bars, "
               f"quarter = {got['tempo']}, {got['parts']} parts ({got['layout']}){', Buy link' if s.get('pdf_url') else ''}")
         if not got['tempo_marked']:
@@ -644,8 +655,8 @@ def main():
             page = replace(page, "k ? 'A second part on the same chords, to play with Part 1.' : 'The exercise from the book page.'",
                            json.dumps(s['part_notes'], ensure_ascii=False) + '[k]')
         (ROOT / 'songs' / slug / 'index.html').write_text(page, encoding='utf-8', newline='\n')
-        offline[f'songs/{slug}/'] = fingerprint(page)
-        offline[f'songs/{slug}/{slug}.xml?v={score_rev}'] = score_rev
+        piano = got['layout'].endswith(PIANO) and 'piano' in shared
+        song_files[slug] = offline_song(s, page, score_rev, shared['piano'] if piano else None)
         print(f"  {slug}: {got['key']}, {got['time']}, {got['bars']} bars, quarter = {got['tempo']}, "
               f"{got['parts']} parts ({got['layout']}), under the {UNLISTED_BUTTON!r} button")
 
@@ -709,21 +720,34 @@ def main():
     (ROOT / 'index.html').write_text(home, encoding='utf-8', newline='\n')
     offline['./'] = fingerprint(home)
 
-    # The offline copy: every file above with its fingerprint, and the Google Fonts lettering the pages use.
+    # The offline copy: the files every device keeps after one visit (FILES), each song's files, saved on a device once
+    # the song is opened there (SONGS), each with its fingerprint, and the Google Fonts lettering the pages use.
     fonts = sorted(set(re.findall(r'href="(https://fonts\.googleapis\.com/css2\?[^"]+)"', reader + home)))
     files = dict(sorted(offline.items()))
+    in_songs = {f for x in song_files.values() for f in x['files']}
+    if in_songs & set(files):
+        fail(f'the offline copy has {sorted(in_songs & set(files))} both on every device and with a song')
     sw = SW_TEMPLATE.read_text(encoding='utf-8')
-    version = fingerprint(sw + json.dumps(files) + json.dumps(fonts))
+    version = fingerprint(sw + json.dumps(files) + json.dumps(song_files) + json.dumps(fonts))
     sw = sw.replace('// sw.js is written by tools/build_site.py from tools/sw_template.js: edit the template, never sw.js.',
                     '// Written by tools/build_site.py from tools/sw_template.js. Do not edit by hand.')
-    for old, new in [('__VERSION__', version), ('__FILES__', json.dumps(files)), ('__FONT_CSS__', json.dumps(fonts))]:
+    for old, new in [('__VERSION__', version), ('__FILES__', json.dumps(files)), ('__SONGS__', json.dumps(song_files)),
+                     ('__FONT_CSS__', json.dumps(fonts))]:
         if sw.count(old) != 1:
             fail(f'tools/sw_template.js: expected one {old}')
         sw = sw.replace(old, new)
     (ROOT / 'sw.js').write_text(sw, encoding='utf-8', newline='\n')
-    size = sum((ROOT / f.split('?')[0]).stat().st_size for f in files if not f.startswith('http') and not f.endswith('/'))
+
+    def size(f):  # a file's size on disk; a folder address (a page) is its index.html
+        path = f.split('?')[0]
+        return (ROOT / (path + 'index.html' if path.endswith('/') else path)).stat().st_size
+
+    every = sum(size(f) for f in files if not f.startswith('http'))
+    each = [sum(size(f) for f in x['files']) for x in song_files.values()]
     print(f'built {len(songs)} song page(s) and the home page list')
-    print(f'offline copy {version}: {len(files)} files, {size / 1e6:.1f} MB (plus the pages and the music reader)')
+    print(f'offline copy {version}: {every / 1e6:.1f} MB on every device after one visit (plus the music reader); '
+          f'each song {min(each) / 1e6:.1f} to {max(each) / 1e6:.1f} MB more once opened there '
+          f'({sum(size(f) for f in in_songs) / 1e6:.1f} MB for all {len(song_files)})')
 
 
 if __name__ == '__main__':

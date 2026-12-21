@@ -1,6 +1,7 @@
-// The app layer: keeps the site on the device so it works without the internet (with sw.js), offers an
-// "Install the app" button on the home page, lets iPhones play the music with the ringer switch off, and keeps the
-// screen on while music plays or a class plays together (window.gsaKeepAwake).
+// The app layer: keeps the site on the device so it works without the internet (with sw.js: everything but the songs
+// after one visit, and each song once it is opened), greys out the songs that aren't on the device on the home page
+// while it is offline, offers an "Install the app" button on the home page, lets iPhones play the music with the
+// ringer switch off, and keeps the screen on while music plays or a class plays together (window.gsaKeepAwake).
 // Every page loads it in its <head>. It is kept apart from the reader so the reader stays the same
 // everywhere it runs (the website, the Claude preview, a future app-store version).
 (() => {
@@ -41,10 +42,20 @@
   const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 
   // Offline copy. Not inside an app-store wrapper (Capacitor), which carries its own files.
-  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && !window.Capacitor) {
+  const offlineCopy = 'serviceWorker' in navigator && /^https?:$/.test(location.protocol) && !window.Capacitor;
+  if (offlineCopy) {
     addEventListener('load', () => {
       navigator.serviceWorker.register(new URL('sw.js', root).href, { scope: root.href }).catch(() => {});
     });
+    // The offline copy keeps a song once it is opened (sw.js sees it opened). It can't see the page that a first visit
+    // opened, which came before it ran, or a song an older copy didn't know yet, so the page says it is open whenever a
+    // copy takes it over (and once now). On a page that isn't a song, sw.js does nothing.
+    const opened = () => {
+      const sw = navigator.serviceWorker.controller;
+      if (sw) sw.postMessage({ type: 'opened' });
+    };
+    navigator.serviceWorker.addEventListener('controllerchange', opened);
+    opened();
     // Once added to the home screen, ask the browser not to clear the saved music when space runs low.
     // (Not in Firefox, which asks the player about it.)
     if (standalone && navigator.storage && navigator.storage.persist && !/Firefox\//.test(navigator.userAgent)) {
@@ -89,6 +100,61 @@
     };
     for (const ev of ['pointerdown', 'pointerup', 'keydown']) addEventListener(ev, tap, { capture: true, passive: true });
   })();
+
+  // Home page without the internet (Janelle, 2026-12-20): the offline copy has only the songs this device has opened,
+  // so each song that isn't here is greyed out in its place, its button says "Needs the internet", and a tap says why
+  // instead of opening it. Songs that are here open as usual. Back online, every card is as it was. The list of songs
+  // here comes from sw.js (only it knows which songs have every file saved).
+  if (offlineCopy) document.addEventListener('DOMContentLoaded', () => {
+    const cards = [...document.querySelectorAll('a.song')];
+    if (!cards.length) return;
+    const slugOf = (a) => (new URL(a.href, location.href).pathname.match(/\/songs\/([^/]+)\/?$/) || [])[1];
+    const ask = (sw) => new Promise((done) => {
+      const ch = new MessageChannel();
+      const late = setTimeout(() => done(null), 3000);
+      ch.port1.onmessage = (e) => { clearTimeout(late); done((e.data && e.data.songs) || null); };
+      sw.postMessage({ type: 'ready-songs' }, [ch.port2]);
+    });
+    let asked = 0;
+    const mark = async () => {
+      const turn = ++asked;
+      const sw = navigator.serviceWorker.controller;
+      const here = navigator.onLine === false && sw ? await ask(sw) : null; // null: online, or no answer
+      if (turn !== asked) return; // a newer look is under way
+      for (const a of cards) {
+        const away = !!here && !here.includes(slugOf(a));
+        if (away) a.setAttribute('aria-disabled', 'true'); else a.removeAttribute('aria-disabled');
+        const go = a.querySelector('.go');
+        if (!go) continue;
+        if (!go.dataset.text) go.dataset.text = go.textContent;
+        go.textContent = away ? 'Needs the internet' : go.dataset.text;
+      }
+    };
+    let toast = null, hide = 0;
+    const say = (text) => {
+      if (!toast) {
+        toast = document.createElement('div');
+        toast.className = 'toast';
+        toast.setAttribute('role', 'status');
+        document.body.appendChild(toast);
+      }
+      toast.textContent = text;
+      toast.classList.add('show');
+      clearTimeout(hide);
+      hide = setTimeout(() => toast.classList.remove('show'), 4000);
+    };
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest && e.target.closest('a.song[aria-disabled="true"]');
+      if (!a) return;
+      e.preventDefault();
+      say('Not on this device yet. Open it once with the internet on, and it stays.');
+    });
+    addEventListener('online', mark);
+    addEventListener('offline', mark);
+    addEventListener('pageshow', mark); // back to the home page from a song
+    navigator.serviceWorker.addEventListener('controllerchange', mark);
+    mark();
+  });
 
   // Home page: an "Install the app" button, shown only where the browser can install it in one tap
   // (Chrome, Edge, Android). iPhones and iPads have no such button; the tip next to it says how.
