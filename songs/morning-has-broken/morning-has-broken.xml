@@ -32696,18 +32696,20 @@
         </direction-type>
         <sound dynamics="64" />
       </direction>
-      <note color="#1D4ED8">
+      <note color="#DC2626">
         <pitch>
-          <step>E</step>
-          <octave>3</octave>
+          <step>B</step>
+          <alter>1</alter>
+          <octave>2</octave>
         </pitch>
         <duration>24</duration>
         <type>half</type>
         <dot />
-        <notehead color="#1D4ED8">normal</notehead>
+        <accidental>sharp</accidental>
+        <notehead color="#DC2626">normal</notehead>
         <notations>
           <technical>
-            <fingering>1</fingering>
+            <fingering>2</fingering>
           </technical>
         </notations>
       </note>
@@ -33951,20 +33953,22 @@
           </technical>
         </notations>
       </note>
-      <note color="#1D4ED8">
+      <note color="#DC2626">
         <pitch>
-          <step>E</step>
-          <octave>3</octave>
+          <step>B</step>
+          <alter>1</alter>
+          <octave>2</octave>
         </pitch>
         <duration>8</duration>
         <type>quarter</type>
-        <notehead color="#1D4ED8">normal</notehead>
+        <accidental>sharp</accidental>
+        <notehead color="#DC2626">normal</notehead>
         <notations>
           <articulations>
             <accent />
           </articulations>
           <technical>
-            <fingering>1</fingering>
+            <fingering>2</fingering>
           </technical>
         </notations>
       </note>
@@ -34256,21 +34260,23 @@
           <words font-style="italic">cresc.</words>
         </direction-type>
       </direction>
-      <note color="#1D4ED8">
+      <note color="#DC2626">
         <pitch>
-          <step>E</step>
-          <octave>3</octave>
+          <step>B</step>
+          <alter>1</alter>
+          <octave>2</octave>
         </pitch>
         <duration>24</duration>
         <type>half</type>
         <dot />
-        <notehead color="#1D4ED8">normal</notehead>
+        <accidental>sharp</accidental>
+        <notehead color="#DC2626">normal</notehead>
         <notations>
           <articulations>
             <accent />
           </articulations>
           <technical>
-            <fingering>1</fingering>
+            <fingering>2</fingering>
           </technical>
         </notations>
       </note>
@@ -115819,20 +115825,19 @@
           </technical>
         </notations>
       </note>
-      <note color="#DC2626">
+      <note color="#1D4ED8">
         <pitch>
-          <step>C</step>
+          <step>E</step>
           <octave>3</octave>
         </pitch>
         <duration>2</duration>
         <type>16th</type>
-        <accidental>natural</accidental>
-        <notehead color="#DC2626">normal</notehead>
+        <notehead color="#1D4ED8">normal</notehead>
         <beam number="1">begin</beam>
         <beam number="2">begin</beam>
         <notations>
           <technical>
-            <fingering>2</fingering>
+            <fingering>1</fingering>
           </technical>
         </notations>
       </note>

@@ -37083,17 +37083,17 @@
       </note>
     </measure>
     <measure number="3">
-      <note color="#1D4ED8">
+      <note color="#DC2626">
         <pitch>
-          <step>E</step>
+          <step>C</step>
           <octave>3</octave>
         </pitch>
         <duration>32</duration>
         <type>whole</type>
-        <notehead color="#1D4ED8">normal</notehead>
+        <notehead color="#DC2626">normal</notehead>
         <notations>
           <technical>
-            <fingering>1</fingering>
+            <fingering>2</fingering>
           </technical>
         </notations>
       </note>
@@ -37698,18 +37698,18 @@
           </technical>
         </notations>
       </note>
-      <note color="#1D4ED8">
+      <note color="#DC2626">
         <pitch>
-          <step>E</step>
+          <step>C</step>
           <octave>3</octave>
         </pitch>
         <duration>12</duration>
         <type>quarter</type>
         <dot />
-        <notehead color="#1D4ED8">normal</notehead>
+        <notehead color="#DC2626">normal</notehead>
         <notations>
           <technical>
-            <fingering>1</fingering>
+            <fingering>2</fingering>
           </technical>
         </notations>
       </note>
@@ -37796,18 +37796,18 @@
           </technical>
         </notations>
       </note>
-      <note color="#1D4ED8">
+      <note color="#DC2626">
         <pitch>
-          <step>E</step>
+          <step>C</step>
           <octave>3</octave>
         </pitch>
         <duration>12</duration>
         <type>quarter</type>
         <dot />
-        <notehead color="#1D4ED8">normal</notehead>
+        <notehead color="#DC2626">normal</notehead>
         <notations>
           <technical>
-            <fingering>1</fingering>
+            <fingering>2</fingering>
           </technical>
         </notations>
       </note>
@@ -38768,18 +38768,18 @@
       </note>
     </measure>
     <measure number="66">
-      <note color="#1D4ED8">
+      <note color="#DC2626">
         <pitch>
-          <step>E</step>
+          <step>C</step>
           <octave>3</octave>
         </pitch>
         <duration>24</duration>
         <type>half</type>
         <dot />
-        <notehead color="#1D4ED8">normal</notehead>
+        <notehead color="#DC2626">normal</notehead>
         <notations>
           <technical>
-            <fingering>1</fingering>
+            <fingering>2</fingering>
           </technical>
         </notations>
       </note>
@@ -126037,17 +126037,17 @@
           </technical>
         </notations>
       </note>
-      <note color="#DC2626">
+      <note color="#1D4ED8">
         <pitch>
-          <step>C</step>
+          <step>E</step>
           <octave>3</octave>
         </pitch>
         <duration>8</duration>
         <type>quarter</type>
-        <notehead color="#DC2626">normal</notehead>
+        <notehead color="#1D4ED8">normal</notehead>
         <notations>
           <technical>
-            <fingering>2</fingering>
+            <fingering>1</fingering>
           </technical>
         </notations>
       </note>
@@ -126377,17 +126377,17 @@
           </technical>
         </notations>
       </note>
-      <note color="#DC2626">
+      <note color="#1D4ED8">
         <pitch>
-          <step>C</step>
+          <step>E</step>
           <octave>3</octave>
         </pitch>
         <duration>8</duration>
         <type>quarter</type>
-        <notehead color="#DC2626">normal</notehead>
+        <notehead color="#1D4ED8">normal</notehead>
         <notations>
           <technical>
-            <fingering>2</fingering>
+            <fingering>1</fingering>
           </technical>
         </notations>
       </note>
@@ -128943,18 +128943,18 @@
       </note>
     </measure>
     <measure number="66">
-      <note color="#DC2626">
+      <note color="#1D4ED8">
         <pitch>
-          <step>C</step>
+          <step>E</step>
           <octave>3</octave>
         </pitch>
         <duration>12</duration>
         <type>quarter</type>
         <dot />
-        <notehead color="#DC2626">normal</notehead>
+        <notehead color="#1D4ED8">normal</notehead>
         <notations>
           <technical>
-            <fingering>2</fingering>
+            <fingering>1</fingering>
           </technical>
         </notations>
       </note>

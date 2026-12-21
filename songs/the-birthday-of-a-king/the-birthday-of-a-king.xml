@@ -10081,17 +10081,17 @@
       </note>
     </measure>
     <measure number="2">
-      <note color="#1D4ED8">
+      <note color="#DC2626">
         <pitch>
-          <step>E</step>
+          <step>C</step>
           <octave>3</octave>
         </pitch>
         <duration>16</duration>
         <type>half</type>
-        <notehead color="#1D4ED8">normal</notehead>
+        <notehead color="#DC2626">normal</notehead>
         <notations>
           <technical>
-            <fingering>1</fingering>
+            <fingering>2</fingering>
           </technical>
         </notations>
       </note>
@@ -10518,17 +10518,17 @@
           </technical>
         </notations>
       </note>
-      <note color="#1D4ED8">
+      <note color="#DC2626">
         <pitch>
-          <step>E</step>
+          <step>C</step>
           <octave>3</octave>
         </pitch>
         <duration>8</duration>
         <type>quarter</type>
-        <notehead color="#1D4ED8">normal</notehead>
+        <notehead color="#DC2626">normal</notehead>
         <notations>
           <technical>
-            <fingering>1</fingering>
+            <fingering>2</fingering>
           </technical>
         </notations>
       </note>
