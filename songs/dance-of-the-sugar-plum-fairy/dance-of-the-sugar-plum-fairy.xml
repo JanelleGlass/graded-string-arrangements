@@ -8331,11 +8331,9 @@
           <octave>4</octave>
         </pitch>
         <duration>2</duration>
-        <tie type="start" />
         <type>16th</type>
         <notehead color="#1D4ED8">normal</notehead>
         <notations>
-          <tied type="start" />
           <technical>
             <fingering>3</fingering>
           </technical>
@@ -8349,15 +8347,11 @@
           <octave>4</octave>
         </pitch>
         <duration>2</duration>
-        <tie type="stop" />
-        <tie type="start" />
         <type>16th</type>
         <notehead color="#DC2626">normal</notehead>
         <beam number="1">begin</beam>
         <beam number="2">forward hook</beam>
         <notations>
-          <tied type="stop" />
-          <tied type="start" />
           <technical>
             <fingering>0</fingering>
           </technical>
@@ -8369,13 +8363,11 @@
           <octave>4</octave>
         </pitch>
         <duration>2</duration>
-        <tie type="stop" />
         <type>16th</type>
         <notehead color="#DC2626">normal</notehead>
         <beam number="1">end</beam>
         <beam number="2">backward hook</beam>
         <notations>
-          <tied type="stop" />
           <technical>
             <fingering>0</fingering>
           </technical>
@@ -11805,11 +11797,9 @@
           <octave>4</octave>
         </pitch>
         <duration>2</duration>
-        <tie type="start" />
         <type>16th</type>
         <notehead color="#1D4ED8">normal</notehead>
         <notations>
-          <tied type="start" />
           <technical>
             <fingering>3</fingering>
           </technical>
@@ -11823,15 +11813,11 @@
           <octave>4</octave>
         </pitch>
         <duration>2</duration>
-        <tie type="stop" />
-        <tie type="start" />
         <type>16th</type>
         <notehead color="#DC2626">normal</notehead>
         <beam number="1">begin</beam>
         <beam number="2">forward hook</beam>
         <notations>
-          <tied type="stop" />
-          <tied type="start" />
           <technical>
             <fingering>0</fingering>
           </technical>
@@ -11843,13 +11829,11 @@
           <octave>4</octave>
         </pitch>
         <duration>2</duration>
-        <tie type="stop" />
         <type>16th</type>
         <notehead color="#DC2626">normal</notehead>
         <beam number="1">end</beam>
         <beam number="2">backward hook</beam>
         <notations>
-          <tied type="stop" />
           <technical>
             <fingering>0</fingering>
           </technical>
@@ -18767,11 +18751,9 @@
           <octave>3</octave>
         </pitch>
         <duration>2</duration>
-        <tie type="start" />
         <type>16th</type>
         <notehead color="#15803D">normal</notehead>
         <notations>
-          <tied type="start" />
           <technical>
             <fingering>0</fingering>
           </technical>
@@ -18785,15 +18767,11 @@
           <octave>3</octave>
         </pitch>
         <duration>2</duration>
-        <tie type="stop" />
-        <tie type="start" />
         <type>16th</type>
         <notehead color="#15803D">normal</notehead>
         <beam number="1">begin</beam>
         <beam number="2">forward hook</beam>
         <notations>
-          <tied type="stop" />
-          <tied type="start" />
           <technical>
             <fingering>1</fingering>
           </technical>
@@ -18805,13 +18783,11 @@
           <octave>3</octave>
         </pitch>
         <duration>2</duration>
-        <tie type="stop" />
         <type>16th</type>
         <notehead color="#15803D">normal</notehead>
         <beam number="1">end</beam>
         <beam number="2">backward hook</beam>
         <notations>
-          <tied type="stop" />
           <technical>
             <fingering>1</fingering>
           </technical>
