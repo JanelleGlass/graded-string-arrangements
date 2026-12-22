@@ -446,6 +446,9 @@ html.small .rep-tabs button { height: 30px; }
    the page"). It stays at the top of the window as the page scrolls, like Print and the size of the music on the
    right; the Strings key sits just after it (placeRep). */
 .left-tools { position: absolute; left: 10px; top: 5px; pointer-events: auto; }
+/* Jump to (the kids' show; Janelle, 2026-12-22): the device's own list, in a button that always reads "Jump to" */
+.jump-to { width: 6.9em; padding-right: 1.7em !important; -webkit-appearance: none; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%231D5B72' stroke-width='1.6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 0.75em center; background-size: 0.65em; }
+.jump-to option { color: #17201C; background: #FFFFFF; font-weight: 500; }
 .time-seg { display: inline-flex; align-items: stretch; height: 36px; border-radius: 999px; border: 1px solid #CDD5D1; background: rgba(255, 255, 255, 0.96); box-shadow: 0 1px 2px rgba(20, 30, 26, 0.10), 0 4px 14px -6px rgba(20, 30, 26, 0.38); overflow: hidden; }
 .time-seg[hidden] { display: none; }
 .time-seg .ts-ico { display: grid; place-items: center; padding: 0 4px 0 10px; color: #1D5B72; }
@@ -740,7 +743,7 @@ body.following .host-only { display: none !important; }
   <p class="err" id="err" role="alert"></p>
 
   <div class="sheet-wrap">
-    <div class="tools-dock"><div class="left-tools"><div class="time-seg" id="timeSeg" role="radiogroup" aria-label="Time through the song" hidden></div></div><div class="top-tools" id="topTools"><button class="fab-btn round" id="g-class" type="button" hidden aria-expanded="false" aria-controls="pop-class" aria-label="Class settings: lock settings for everyone" title="Class settings: lock settings for everyone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 9h-1V7a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2zm-7-2a2 2 0 0 1 4 0v2h-4V7zm2 10.2a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4z"/></svg></button><button class="fab-btn follow-btn" id="g-follow" type="button" aria-pressed="false" hidden>Follow</button><button class="fab-btn round host-only" id="printBtn" type="button" aria-label="Print the music" title="Print the music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z"/></svg></button><button class="fab-btn round host-only" id="pdfBtn" type="button" aria-label="Download the music as a PDF" title="Download a PDF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg></button><div class="zoom-pill" role="group" aria-label="Size of the music"><button type="button" id="zoomOut" aria-label="Smaller music" title="Smaller">−</button><button type="button" id="zoomIn" aria-label="Bigger music" title="Bigger">+</button></div><button class="fab-btn big-only cyc" id="g-layout" type="button"></button></div></div>
+    <div class="tools-dock"><div class="left-tools"><div class="time-seg" id="timeSeg" role="radiogroup" aria-label="Time through the song" hidden></div></div><div class="top-tools" id="topTools"><button class="fab-btn round" id="g-class" type="button" hidden aria-expanded="false" aria-controls="pop-class" aria-label="Class settings: lock settings for everyone" title="Class settings: lock settings for everyone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 9h-1V7a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2zm-7-2a2 2 0 0 1 4 0v2h-4V7zm2 10.2a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4z"/></svg></button><button class="fab-btn follow-btn" id="g-follow" type="button" aria-pressed="false" hidden>Follow</button><select class="fab-btn jump-to" id="jumpTo" aria-label="Jump to a part of the show" title="Jump to a song" hidden></select><button class="fab-btn round host-only" id="printBtn" type="button" aria-label="Print the music" title="Print the music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z"/></svg></button><button class="fab-btn round host-only" id="pdfBtn" type="button" aria-label="Download the music as a PDF" title="Download a PDF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg></button><div class="zoom-pill" role="group" aria-label="Size of the music"><button type="button" id="zoomOut" aria-label="Smaller music" title="Smaller">−</button><button type="button" id="zoomIn" aria-label="Bigger music" title="Bigger">+</button></div><button class="fab-btn big-only cyc" id="g-layout" type="button"></button></div></div>
     <div class="key-dock"><div class="key" id="legend" role="note" aria-label="String colors"></div></div>
     <div class="sheet" id="sheet"></div>
     <div class="loading" id="loading">Setting out the music…</div>
@@ -3794,6 +3797,25 @@ body.following .host-only { display: none !important; }
     $('count').hidden = true;
     drawStartMark();
   }
+  // A long score made of many pieces (the kids' show) says where each starts: <miscellaneous-field name="jump-to">
+  // "bar|name". They fill the Jump to list at the top of the music; choosing one goes there, and Play starts there (or
+  // carries on from there, if the music is playing).
+  function fillJump(doc) {
+    const list = $('jumpTo'), at = [...doc.querySelectorAll('miscellaneous-field[name="jump-to"]')].map(f => /^(\d+)\|([^]+)$/.exec(f.textContent)).filter(Boolean);
+    list.hidden = !at.length;
+    list.replaceChildren(...[['', 'Jump to'], ...at.map(m => [m[1], m[2]])].map(([v, name]) => new Option(name, v)));
+    if (at.length) list.options[0].hidden = true;
+  }
+  $('jumpTo').addEventListener('change', (e) => {
+    const mb = score && score.masterBars[+e.target.value - 1];
+    e.target.selectedIndex = 0; e.target.blur(); // the button goes on reading "Jump to"
+    if (!mb || !api) return;
+    if (conductor.following) { toast('Your teacher chooses the place while you follow', 2000); return; }
+    setPop(null); endTag();
+    if (loop) setLoop(null);
+    markBeat = null;
+    seekTo(mb.start);
+  });
   $('restart').addEventListener('click', () => {
     if (!api || conductor.following) return;
     endTag();
@@ -6369,6 +6391,7 @@ body.following .host-only { display: none !important; }
     if (padded || tied) xmlBuf = new TextEncoder().encode(new XMLSerializer().serializeToString(xmlDoc)).buffer;
     marks = readMarks(xmlDoc);
     words = readWords(xmlDoc);
+    fillJump(xmlDoc);
     // The six levels, levels and voices, or one line, from the part names; the Parts table follows.
     const found = layoutOf([...xmlDoc.querySelectorAll('part-list > score-part')].map(p => p.querySelector('part-name')?.textContent.trim() || ''));
     if (found !== layout) {

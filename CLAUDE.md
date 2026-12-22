@@ -129,7 +129,9 @@ only: 28 parts, `LAYOUTS.levels28` in the reader and `THREE_LEVELS` in the build
 `../tools/kids-show/to_site.py <this folder>` writes it (playback slows on each spoken line, so there is time to say it).
 Each spoken line is words over a bar of rest; the reader wraps them into short rows and widens the bar to fit
 (`wrapLine`, `lineRoomFor`), on this layout only (`isShow`). Only this file goes on the site: never the script, the
-outline or the chord sketches.
+outline or the chord sketches. "Jump to", at the top of the music left of Print, lists every segment and song (Janelle,
+2026-12-22): `to_site.py` writes each place into the score (`<miscellaneous-field name="jump-to">`, "bar|name") and
+`fillJump` reads them, so any score with such a list gets the button and the rest have none (`jump_checks` in the test).
 
 ## Changing the reader
 

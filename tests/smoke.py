@@ -2424,6 +2424,51 @@ async def piano_checks(browser, base):
         await ctx.close()
 
 
+async def jump_checks(browser, base):
+    """Jump to (the kids' show; Janelle, 2026-12-22): the list of a score made of many pieces goes to each one's first bar,
+    stopped and while playing, and drops a loop; a song without such a list has no button."""
+    import xml.etree.ElementTree as ET
+    slug = next((s['slug'] for s in SONGS if 'name="jump-to"' in (ROOT / 'songs' / s['slug'] / f"{s['slug']}.xml").read_text(encoding='utf-8')[:20000]), None)
+    if not slug:
+        print('Jump to: no score with a list, skipped')
+        return
+    print(f'Jump to ({slug})')
+    want = [f.text.split('|', 1) for f in ET.parse(ROOT / 'songs' / slug / f'{slug}.xml').getroot().iter('miscellaneous-field') if f.get('name') == 'jump-to']
+    for label, w, h, mobile in (('laptop', 1366, 860, False), ('phone landscape', 844, 390, True), ('iPhone SE landscape', 667, 375, True)):
+        ctx = await browser.new_context(viewport={'width': w, 'height': h}, is_mobile=mobile, has_touch=mobile)
+        await setup(ctx)
+        errors = []
+        pg = await open_reader(ctx, f'{base}/songs/{slug}/', errors, label, w, h)
+        listed = await pg.evaluate("() => [...document.getElementById('jumpTo').options].slice(1).map(o => [o.value, o.text.trim()])")
+        check(listed == [[b, n.strip()] for b, n in want], f'{label}: the list has all {len(want)} places ({len(listed)})')
+        clear = await pg.evaluate("""() => { const j = document.getElementById('jumpTo').getBoundingClientRect(), k = document.getElementById('legend').getBoundingClientRect(), t = document.getElementById('topTools').getBoundingClientRect();
+          return j.width > 60 && j.left >= k.right && t.right <= innerWidth && j.top >= 0; }""")
+        check(clear, f'{label}: the Jump to button is in sight, clear of the string colors')
+        bad = []
+        for b, name in (want if label == 'laptop' else want[::6]):
+            await pg.select_option('#jumpTo', b)
+            await pg.wait_for_timeout(150)
+            got = await pg.evaluate("b => Math.abs(reader.api.tickPosition - reader.api.score.masterBars[b - 1].start)", int(b))
+            if got > 2: bad.append(name)
+        check(not bad, f'{label}: each choice sets Play to that place' + (f' (not {bad})' if bad else ''))
+        b = int(want[-3][0])
+        await pg.select_option('#jumpTo', str(b)); await pg.wait_for_timeout(1500)
+        seen = await pg.evaluate("""() => { const m = document.querySelector('.start-mark'), r = m && m.getBoundingClientRect(), v = document.getElementById('jumpTo');
+          return [!!r && r.left > 0 && r.right < innerWidth && r.top > 0 && r.bottom < innerHeight, v.options[v.selectedIndex].text]; }""")
+        check(seen == [True, 'Jump to'], f'{label}: the place is on the screen, and the button still reads Jump to ({seen})')
+        if label == 'laptop':
+            await pg.click('#play'); await pg.wait_for_timeout(6500)
+            await pg.select_option('#jumpTo', want[3][0]); await pg.wait_for_timeout(1500)
+            now = await pg.evaluate("b => { const m = reader.api.score.masterBars; const t = reader.api.tickPosition - m[b - 1].start; return [t > 0 && t < 12000, reader.api.playerState]; }", int(want[3][0]))
+            check(now == [True, 1], f'{label}: while playing, the music carries on from the place chosen ({now})')
+        check(not errors, f'{label}: no script errors' + (f': {errors[:3]}' if errors else ''))
+        await ctx.close()
+    ctx = await browser.new_context(); await setup(ctx)
+    pg = await open_reader(ctx, f"{base}/songs/{SONGS[0]['slug']}/", [], 'other song')
+    check(await pg.evaluate("() => document.getElementById('jumpTo').hidden && !document.getElementById('jumpTo').offsetParent"), f"no Jump to on {SONGS[0]['title']}")
+    await ctx.close()
+
+
 async def main():
     began = time.monotonic()
     base = serve()
@@ -2442,6 +2487,7 @@ async def main():
         await flash_checks(browser, base)
         await listen_checks(browser, base)
         await drone_checks(browser, base)
+        await jump_checks(browser, base)
         await print_checks(browser, base)
         await extras_checks(browser, base)
         await piano_checks(browser, base)
