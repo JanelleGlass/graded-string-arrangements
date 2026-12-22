@@ -2008,6 +2008,52 @@ body.following .host-only { display: none !important; }
     });
     return true;
   }
+  // Ties. The music reader matches a tie's two ends by pitch, and in a part written an octave above its sound (every
+  // double bass part) it compares the sounding pitch at one end with the written pitch at the other: no tie joined, so
+  // a held note was drawn as two and struck twice, or was joined to one many bars later. It joins ends that carry the
+  // same number whatever their pitch, so each tie gets a number of its own here: a tie's end belongs to the note of
+  // the same pitch that stops just where it starts. An end with no such note (left behind in the file) is taken off.
+  function joinTies(doc) {
+    if (!doc.querySelector('tied')) return false;
+    let ties = 0;
+    for (const part of doc.querySelectorAll('part')) {
+      if (!part.querySelector('tied')) continue;
+      const from = [], to = [];
+      let barStart = 0, divisions = 1; // times in quarter notes
+      for (const m of part.querySelectorAll(':scope > measure')) {
+        let pos = 0, at = 0, most = 0;
+        for (const el of m.children) {
+          if (el.tagName === 'attributes') divisions = Number(el.querySelector('divisions')?.textContent) || divisions;
+          const len = (Number(el.querySelector(':scope > duration')?.textContent) || 0) / divisions;
+          if (el.tagName === 'backup') pos -= len;
+          else if (el.tagName === 'forward') pos += len;
+          else if (el.tagName === 'note') {
+            if (!el.querySelector(':scope > chord')) { at = pos; pos += len; }
+            const pitch = ['step', 'alter', 'octave'].map(k => el.querySelector('pitch > ' + k)?.textContent.trim() || '0').join();
+            const voice = el.querySelector(':scope > voice')?.textContent.trim() || '1';
+            for (const mark of el.querySelectorAll(':scope > notations > tied')) {
+              const type = mark.getAttribute('type');
+              if (type === 'start') from.push({ mark, pitch, voice, time: barStart + at + len });
+              else if (type === 'stop') to.push({ mark, pitch, voice, time: barStart + at });
+            }
+          }
+          most = Math.max(most, pos);
+        }
+        barStart += most;
+      }
+      for (const b of to) {
+        const near = from.filter(a => !a.used && a.pitch === b.pitch && Math.abs(a.time - b.time) < 1e-6);
+        const a = near.find(a => a.voice === b.voice) || near[0];
+        if (!a) continue;
+        a.used = b.used = true;
+        const id = 'tie' + (++ties);
+        a.mark.setAttribute('number', id);
+        b.mark.setAttribute('number', id);
+      }
+      for (const e of [...from, ...to]) if (!e.used) e.mark.remove();
+    }
+    return true;
+  }
   // The score's words (a tempo word, a section name, "dolce", "rit."), per part, by bar and where in the bar they
   // fall. The music reader keeps only the last words before a note, so a tempo word followed by a section name
   // would lose the tempo word; reading them here keeps both. A tempo word is one written with a tempo change.
@@ -6281,7 +6327,8 @@ body.following .host-only { display: none !important; }
   // its parts (the Parts table follows), then alphaTab's own reading of it.
   function readScore(xmlBuf, settings) {
     const xmlDoc = new DOMParser().parseFromString(new TextDecoder().decode(xmlBuf), 'application/xml');
-    if (padPickup(xmlDoc)) xmlBuf = new TextEncoder().encode(new XMLSerializer().serializeToString(xmlDoc)).buffer;
+    const padded = padPickup(xmlDoc), tied = joinTies(xmlDoc);
+    if (padded || tied) xmlBuf = new TextEncoder().encode(new XMLSerializer().serializeToString(xmlDoc)).buffer;
     marks = readMarks(xmlDoc);
     words = readWords(xmlDoc);
     // The six levels, levels and voices, or one line, from the part names; the Parts table follows.

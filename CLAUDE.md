@@ -141,6 +141,16 @@ facts, `SCORE_URL`, `BASE_TEMPO`, `TEMPO_PERCENT`, the storage key, the Buy-note
 `TEMPLATE` and `song_page()` in `tools/build_site.py` too. The build stops with a clear message if
 one goes missing.
 
+## Ties (2026-12-22)
+
+alphaTab 1.8.4 matches a MusicXML tie's two ends by pitch, and in a part with an octave `<transpose>` (every double bass
+part) the two pitches it compares are an octave apart. Until 2026-12-22 no double bass tie joined on any song: held notes were
+drawn untied and struck twice, and five bars had a note joined to one many bars before and moved up an octave (Morning Has Broken
+20, 44, 68; The Birthday of a King 10; the Epic 68). `joinTies()` in the reader (called by `readScore()`, beside `padPickup()`)
+pairs the ends itself, by pitch and time, and gives each tie its own number, which alphaTab matches whatever the pitch. An end with no
+partner is taken off, so a leftover tie mark in a score can't tie anything. The score files are left as they are; the smoke
+test checks that every tie in every song joins.
+
 ## The two versions of the reader
 
 - **Claude preview** (the artifact above): plays The First Noel (four levels, 40 parts), and has the conductor ("Play

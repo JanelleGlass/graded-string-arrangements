@@ -17,6 +17,7 @@ What it checks
      app file and icons load, no script errors.
   2. Every song page, at laptop and phone-landscape size: the score loads with all parts,
      notes are drawn, Play moves the music forward, nothing scrolls sideways, no script errors.
+     Every tie in the score file joins on the page, to the note just before it at the same pitch, and no others do.
      The page settings are separate buttons in the strip; On the note steps through its five looks,
      each drawn as it says; on a laptop the music button switches between pages and one long line.
      On pages every line names its parts, and scrolled down the size buttons stay at the top of the
@@ -102,6 +103,7 @@ Offline options (only needed where the internet is filtered):
   NO_WEBFONTS=1                           skip Google Fonts
 """
 import asyncio, json, os, re, sys, threading, time
+import xml.etree.ElementTree as ET
 from functools import partial
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from pathlib import Path
@@ -265,6 +267,56 @@ LINE_HEAD_JS = '''async () => {
 }'''
 
 
+# The ties the page joined, by part: right (the same pitch, straight after the note it is tied from) and wrong.
+TIES_JS = '''() => reader.api.score.tracks.map(t => {
+  let right = 0, wrong = 0;
+  for (const st of t.staves) for (const bar of st.bars) for (const v of bar.voices) for (const b of v.beats) for (const n of b.notes) {
+    if (!n.isTieDestination) continue;
+    const a = n.tieOrigin;
+    if (a && a !== n && a.realValue === n.realValue && Math.abs(a.beat.absolutePlaybackStart + a.beat.playbackDuration - b.absolutePlaybackStart) < 2) right++; else wrong++;
+  }
+  return [right, wrong];
+})'''
+
+
+def ties_in_file(slug):
+    """The ties a score file asks for, by part: a tie's end counts when a note of its pitch with a tie's start stops
+    just where it begins (worked out here on its own, not with the reader's joinTies)."""
+    root = ET.parse(ROOT / 'songs' / slug / f'{slug}.xml').getroot()
+    out = []
+    for part in root.findall('part'):
+        starts, stops, bar, div = {}, [], 0.0, 1
+        for m in part.findall('measure'):
+            pos = at = most = 0.0
+            for e in m:
+                if e.tag == 'attributes':
+                    div = int(e.findtext('divisions') or div)
+                d = float(e.findtext('duration') or 0) / div
+                if e.tag == 'backup':
+                    pos -= d
+                elif e.tag == 'forward':
+                    pos += d
+                elif e.tag == 'note':
+                    if e.find('chord') is None:
+                        at, pos = pos, pos + d
+                    pitch = tuple(e.findtext(f'pitch/{k}') or '0' for k in ('step', 'alter', 'octave'))
+                    for t in e.iterfind('notations/tied'):
+                        if t.get('type') == 'start':
+                            k = (pitch, round(bar + at + d, 4))
+                            starts[k] = starts.get(k, 0) + 1
+                        elif t.get('type') == 'stop':
+                            stops.append((pitch, round(bar + at, 4)))
+                most = max(most, pos)
+            bar += most
+        n = 0
+        for k in stops:
+            if starts.get(k):
+                starts[k] -= 1
+                n += 1
+        out.append(n)
+    return out
+
+
 async def song_checks(browser, base):
     for song in SONGS:
         slug = song['slug']
@@ -288,6 +340,10 @@ async def song_checks(browser, base):
             check(tracks > 0, f'{label}: score has parts ({tracks})')
             drawn = await pg.evaluate("() => document.querySelectorAll('#sheet .at-surface > *').length")
             check(drawn > 0, f'{label}: notes are drawn')
+            if label == 'laptop':
+                ties, joined = ties_in_file(slug), await pg.evaluate(TIES_JS)
+                off = [f'part {i + 1}: {r} of {n}, {w} wrong' for i, (n, (r, w)) in enumerate(zip(ties, joined)) if r != n or w]
+                check(len(ties) == len(joined) and not off, f'{label}: every tie joins ({sum(ties)} in the score{"; " + "; ".join(off[:6]) if off else ""})')
             wide = await pg.evaluate('() => document.documentElement.scrollWidth - window.innerWidth')
             check(wide <= 1, f'{label}: no sideways scrolling ({wide}px extra)')
             # What's drawn on the page: one tap-to-change button per setting in the strip, no "On the page" panel.
