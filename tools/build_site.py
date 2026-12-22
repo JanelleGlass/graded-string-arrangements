@@ -73,7 +73,7 @@ ALPHATAB = 'https://cdn.jsdelivr.net/npm/@coderline/alphatab@1.8.4/dist/alphaTab
 APP_FILES = ['app/app.js', 'app/together.js', 'manifest.webmanifest', 'assets/icon.svg', 'assets/apple-touch-icon.png',
              'assets/icon-192.png', 'assets/icon-512.png', 'assets/icon-maskable-512.png']
 # The home page's sections, in page order. A section with no songs is left off the page.
-SECTIONS = ['Christmas', 'Hymns', 'Solos', 'Other']
+SECTIONS = ['Christmas', 'Hymns', 'Solos', 'Other', 'Kids Show']
 
 # The reader is written for The First Noel (that is what the Claude preview plays).
 # These are the song-specific strings in it; each must appear exactly the stated number of times.
@@ -204,6 +204,7 @@ def voices(inner):
     return out
 
 
+THREE_LEVELS = 'three levels and voices'
 LAYOUTS = {
     'six tiers': [(inst, tier) for tier in TIERS for inst in INSTRUMENTS],  # 24 parts, songs built before 2026-10-16
     'levels and voices, no cello or bass Inner': voices(INSTRUMENTS[:2]),  # 34 parts, built 2026-10-16
@@ -213,6 +214,7 @@ LAYOUTS = {
     'levels and voices, with concert': voices(INSTRUMENTS) + [(i, 'Concert') for i in INSTRUMENTS[:2]],  # 42 parts
     'levels and voices, with countermelody and concert':
         voices(INSTRUMENTS) + [(i, v) for v in ('Countermelody', 'Concert') for i in INSTRUMENTS[:2]],  # 44 parts
+    THREE_LEVELS: voices(INSTRUMENTS)[:28],  # 28 parts, the kids' show: Levels 1 to 3 (Janelle, 2026-12-22)
 }
 EXTRAS = {'levels and voices, with countermelody': ', plus a countermelody for violin and viola',
           'levels and voices, with concert': ', plus a concert part for violin and viola',
@@ -287,7 +289,7 @@ def part_layout(slug, names):
         if duet(names):
             return duet(names)
         fail(f'{slug}: {len(names)} parts; the reader needs 44 (levels and voices with a countermelody and a concert '
-             'part), 42 (with a countermelody, or with a concert part), 40 (levels and voices), 34 (levels and voices '
+             'part), 42 (with a countermelody, or with a concert part), 40 (levels and voices), 28 (Levels 1 to 3), 34 (levels and voices '
              'with no cello or bass Inner, built 2026-10-16), 24 (six tiers, built before 2026-10-16), or one line on '
              'up to four instruments, each part named "<instrument> — <the line\'s name>" in violin-viola-cello-bass '
              'order, or a duet ("<instrument> — Part 1", "<instrument> — Part 2", and "— Part 3" for a trio) '
@@ -325,7 +327,7 @@ def song_page(reader, song, facts, app, revs):
     # A piece with no levels says who plays it instead ("one line for viola and cello").
     one = facts['layout'].removeprefix('one line ') if facts['layout'].startswith('one line ') else None
     pair = facts['layout'] if facts['layout'].startswith(('a duet ', 'a trio ')) else None
-    levels = ('as ' + pair) if pair else one or ('in six levels' if facts['layout'] == 'six tiers' else 'in four levels') + ' for violin, viola, cello and bass'
+    levels = ('as ' + pair) if pair else one or ('in six levels' if facts['layout'] == 'six tiers' else 'in three levels' if facts['layout'] == THREE_LEVELS else 'in four levels') + ' for violin, viola, cello and bass'
     head = replace(head, f"play along with {t['title']} in six levels for violin, viola, cello and bass",
                    f"play along with {e(song['title'])} {levels}")
 
@@ -336,7 +338,7 @@ def song_page(reader, song, facts, app, revs):
         extras += ', and a piano part' if extras else ', plus a piano part'
     b = replace(b, t['lede'], t['lede'] if facts['layout'] == 'six tiers' else f'One line, {one}.' if one else
                 f'{pair[0].upper()}{pair[1:]}, in {"three" if pair.startswith("a trio") else "two"} parts.' if pair else
-                'Four levels for violin, viola, cello and bass, each with a melody, an inner part and a bass line'
+                ('Three' if facts['layout'] == THREE_LEVELS else 'Four') + ' levels for violin, viola, cello and bass, each with a melody, an inner part and a bass line'
                 + extras + '.')
     b = replace(b, f">{t['title']}<span class=\"info-i\"", f">{e(song['title'])}<span class=\"info-i\"")
     b = replace(b, f"<p class=\"info-title\">{t['title']}</p>", f"<p class=\"info-title\">{e(song['title'])}</p>")

@@ -112,6 +112,8 @@ footer p { margin: 0 0 6px; }
 /* Four tabs (All songs and three sections): two to a row where three to a row would leave the last one alone.
    Four fit in one row from about 440 px. */
 @media (max-width: 459px) { .tabs:has(> button:nth-child(4):last-child) { grid-template-columns: 1fr 1fr; } }
+/* Five tabs (Kids Show, 2026-12-22): three and two, where four to a row would leave the last one alone. */
+@media (max-width: 560px) { .tabs:has(> button:nth-child(5):last-child) { grid-template-columns: repeat(3, 1fr); } }
 </style>
 </head>
 <body>
@@ -130,6 +132,7 @@ footer p { margin: 0 0 6px; }
     <button type="button" data-section="christmas" aria-pressed="false">Christmas</button>
     <button type="button" data-section="hymns" aria-pressed="false">Hymns</button>
     <button type="button" data-section="other" aria-pressed="false">Other</button>
+    <button type="button" data-section="kids-show" aria-pressed="false">Kids Show</button>
   </div>
 
   <section data-section="christmas" aria-labelledby="h-christmas">
@@ -275,6 +278,18 @@ footer p { margin: 0 0 6px; }
         <span class="eyebrow">New Year&#x27;s</span>
         <h3>Auld Lang Syne</h3>
         <p>Traditional Scottish melody, words by Robert Burns · D major · 4/4</p>
+        <span class="go">Open and play along →</span>
+      </a>
+    </div>
+  </section>
+
+  <section data-section="kids-show" aria-labelledby="h-kids-show">
+    <h2 id="h-kids-show">Kids Show</h2>
+    <div class="songs">
+      <a class="song" href="songs/everybody-starts-somewhere/">
+        <span class="eyebrow">The whole show</span>
+        <h3>Everybody Starts Somewhere</h3>
+        <p>A show for kids: the narration and every song, start to finish · D major · 4/4, 3/4</p>
         <span class="go">Open and play along →</span>
       </a>
     </div>

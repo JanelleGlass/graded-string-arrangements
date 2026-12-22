@@ -873,6 +873,8 @@ body.following .host-only { display: none !important; }
     { name: 'Level 4 Inner', short: 'L4 inner', was: 'Advanced Inner', old: 5, note: 'Its own line on each instrument: a descant on violin, a countermelody on viola. ' + B34 },
     { name: 'Level 4 Bass Line', short: 'L4 bass line', was: 'Advanced Bass Line', old: 5, note: 'The hymn’s bass on every beat, with broken chords and runs. ' + B34 },
   ];
+  // The kids' show (Janelle, 2026-12-22: Levels 1 to 3 only): the same rows without Level 4 (28 parts).
+  const SHOW = LEVELS.slice(0, 7).map(row => ({ ...row }));
   const canon = (name) => LEVELS.find(r => r.name === name)?.was ?? name;
   // Songs built on 2026-10-16 (34 parts) have no cello or bass Inner part: those cells are greyed out.
   const VOICES34 = VOICES.map(row => row.name.endsWith('Inner') ? { ...row, insts: [0, 1],
@@ -886,7 +888,7 @@ body.following .host-only { display: none !important; }
   const LAYOUTS = { tiers: TIERS, voices: VOICES34, voices40: VOICES, 'voices40+counter': [...VOICES, COUNTER],
     'voices40+concert': [...VOICES, CONCERT], 'voices40+counter+concert': [...VOICES, COUNTER, CONCERT],
     levels40: LEVELS, 'levels40+counter': [...LEVELS, COUNTER], 'levels40+concert': [...LEVELS, CONCERT],
-    'levels40+counter+concert': [...LEVELS, COUNTER, CONCERT] };
+    'levels40+counter+concert': [...LEVELS, COUNTER, CONCERT], levels28: SHOW };
   // A Piano part, last (Silent Night, 2026-11-02): the hymn as the hymnal prints it, on two staves. One part, not one
   // per instrument, so its row has a single eye across the instrument columns; named "Piano" in the score.
   const PIANO = { name: 'Piano', short: 'Piano', insts: [0], level: true, extra: true, plain: true, piano: true,
@@ -2056,7 +2058,13 @@ body.following .host-only { display: none !important; }
           else if (el.tagName === 'direction') {
             const tempo = !!el.querySelector('sound[tempo]');
             const at = pos + (Number(el.querySelector(':scope > offset')?.textContent) || 0);
-            for (const w of el.querySelectorAll('direction-type > words')) {
+            const all = [...el.querySelectorAll('direction-type > words')];
+            // The kids' show: a spoken line is one direction, the speaker's name and then the line (and "(daycare: cut)").
+            if (all.length > 1 && (/:\s*$/.test(all[0].textContent) || /^\s*\(daycare: cut\)$/.test(all[all.length - 1].textContent))) {
+              found.push({ text: all.map(w => w.textContent).join('').replace(/\s+/g, ' ').trim(), tempo: false, italic: all[0].getAttribute('font-style') === 'italic', tick: Math.round(at * 960 / divisions) });
+              continue;
+            }
+            for (const w of all) {
               const text = w.textContent.trim();
               if (text) found.push({ text, tempo, italic: w.getAttribute('font-style') === 'italic', tick: Math.round(at * 960 / divisions) });
             }
@@ -2164,8 +2172,31 @@ body.following .host-only { display: none !important; }
   const stack = (top, low) => (top || '') + ZW + (low ? '\n' + low : '');
   const twoRows = new Set(); // parts drawn with a tempo row
   let italicWords = new Set(); // lines the score writes in italics
+  // The kids' show (Janelle, 2026-12-22): its spoken lines are written over bars of rest. Each is wrapped into short
+  // lines, and its bar is given the room for them (lineRoomFor), so a line never runs into the next bar's.
+  const isShow = () => layout === 'levels28';
+  let lineRoom = new Map(); // the bar's first beat (its tick) -> the room its words need, in alphaTab's units
+  function wrapLine(text, most = 38) {
+    if (text.length <= most) return text;
+    const n = Math.ceil(text.length / most), out = [''];
+    const full = Math.min(most, Math.ceil(text.length / n) + 5); // lines about as long as each other
+    for (const w of text.split(' ')) {
+      const k = out.length - 1;
+      if (out[k] && out[k].length + 1 + w.length > full) out.push(w); else out[k] += (out[k] ? ' ' : '') + w;
+    }
+    return out.map(l => l + ZW).join('\n'); // the zero-width space keeps the rows evenly apart (see ZW)
+  }
+  const wordsPen = document.createElement('canvas').getContext('2d');
+  function wordsWidth(text) {
+    wordsPen.font = 'bold 12px Figtree, "Segoe UI", Arial, sans-serif';
+    return Math.max(...text.split('\n').map(l => wordsPen.measureText(l).width));
+  }
+  function lineRoomFor(spring) {
+    const w = isShow() ? lineRoom.get(spring.timePosition) || 0 : 0;
+    if (w > spring.postSpringWidth) spring.postSpringWidth = w;
+  }
   function placeWords() {
-    italicWords = new Set();
+    italicWords = new Set(); lineRoom = new Map();
     score.tracks.forEach((track, ti) => {
       const byBeat = new Map();
       (words[ti] || []).forEach((list, bi) => {
@@ -2182,10 +2213,11 @@ body.following .host-only { display: none !important; }
       const two = [...byBeat.values()].some(g => g.tempo.length && g.other.length);
       if (two) twoRows.add(ti); else twoRows.delete(ti);
       for (const [beat, g] of byBeat) {
-        const top = g.tempo.join(' '), low = g.other.join(' · ');
+        const top = g.tempo.join(' '), low = isShow() ? wrapLine(g.other.join(' · ')) : g.other.join(' · ');
+        if (isShow() && low && beat.isRest && beat.voice.beats.length === 1) lineRoom.set(beat.absoluteDisplayStart, Math.max(lineRoom.get(beat.absoluteDisplayStart) || 0, wordsWidth(low) + 14));
         beat.tempoText = top;
         beat.text = two ? stack(top, low) : top || low;
-        if (low && g.italic) italicWords.add(low);
+        if (low && g.italic) for (const l of low.split('\n')) italicWords.add(l);
       }
       // Any other words the music reader found go in the lower row too.
       if (two) for (const bar of track.staves[0].bars) for (const beat of bar.voices[0].beats) {
@@ -4290,14 +4322,19 @@ body.following .host-only { display: none !important; }
     if (!surf || !countRows.length) return;
     const base = surf.getBoundingClientRect();
     const found = [];
+    // Words sung under the notes (the kids' show's Try Again, the first song with any) hang where the counts go too, so
+    // they move down the same way.
+    const sung = new Set();
+    for (const ti of shownIndexes()) for (const bar of score.tracks[ti].staves[0].bars) for (const v of bar.voices) for (const b of v.beats) for (const l of b.lyrics || []) if (l && l.trim()) sung.add(l.trim());
     for (const t of surf.querySelectorAll('svg text')) {
       const c = (t.textContent || '').codePointAt(0);
-      if (!(c >= 0xE520 && c <= 0xE54F)) continue;
+      const lyric = sung.size > 0 && !t.classList.contains('fin') && sung.has(t.textContent.trim());
+      if (!(c >= 0xE520 && c <= 0xE54F) && !lyric) continue;
       try {
         const m = t.getScreenCTM(), p = t.getStartPositionOfChar(0);
         const em = parseFloat(getComputedStyle(t).fontSize) * m.d;
         const yb = m.b * p.x + m.d * p.y + m.f - base.top, r = t.getBoundingClientRect();
-        const ext = dynExtent(t, em);
+        const ext = lyric ? { up: em * 0.8, down: em * 0.25 } : dynExtent(t, em);
         const box = { x: r.left - base.left, r: r.right - base.left, y: yb - ext.up, b: yb + ext.down, base: yb };
         let row = null; // the row of the staff this dynamic hangs under
         for (const w of countRows) if (box.x < w.sr && box.r > w.sx && w.line < box.base && (!row || w.line > row.line)) row = w;
@@ -4675,7 +4712,7 @@ body.following .host-only { display: none !important; }
   }
   // True when the formula has just been replaced, so the music must be drawn again with it.
   function evenSpacingReady() {
-    if (evenSpacing || !evenSpacingOn() || !api || !api.renderer) return false;
+    if (evenSpacing || !(evenSpacingOn() || (isShow() && lineRoom.size)) || !api || !api.renderer) return false;
     return springHook();
   }
   // Replaces the formula (once): the even spacing, and on phones the room after a bar line (startRoomFor).
@@ -4688,6 +4725,7 @@ body.following .host-only { display: none !important; }
     found.proto[found.name] = function (spring, duration, minDuration) {
       const k = orig.call(this, spring, duration, minDuration);
       startRoomFor(spring);
+      lineRoomFor(spring);
       if (!evenSpacingOn() || !(duration > 0) || !(minDuration > 0)) return k;
       const give = 1 + 0.85 * Math.log2(duration / minDuration), quarter = 1 + 0.85 * Math.log2(960 / minDuration);
       // evenRoom(): every note a little wider than alphaTab's quarter, so a short note has room for the next note's
